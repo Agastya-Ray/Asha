@@ -4,8 +4,9 @@ import { apiTts } from "@/lib/asha/api";
 import { AshaNative, isNative } from "@/lib/asha/native";
 import { todayKey } from "@/lib/asha/time";
 import { useAsha } from "@/lib/asha/store";
-import { clipSegments } from "@/lib/asha/clip-segments";
+import { clipSegments, spokenPart } from "@/lib/asha/clip-segments";
 import { appShown, fairyDrawn, whenHidden } from "@/lib/asha/onscreen";
+import { fairySound, type Sfx } from "@/lib/asha/sfx";
 
 /**
  * Asha's voice, in order of preference:
@@ -110,11 +111,13 @@ function keep(key: string, b64: string) {
 
 /** "Phone voice" chosen in Settings: Titli uses the phone's own voice, free and offline. */
 export const PHONE_VOICE = "phone";
-/** Her voice until one is chosen: Jessica, one of ElevenLabs' own voices, free on its free plan. */
+/** Her voice until one is chosen: the recorded clips that ship in the app. A line with no clip (a name, a medicine,
+ * a family note) is said live in Jessica, one of ElevenLabs' own voices, free on its free plan, then by the phone. */
 export const DEFAULT_FAIRY_ID = "cgSgspJ2msm6clMCkdW9";
 const DEFAULT_FAIRY = { id: DEFAULT_FAIRY_ID, owner: "" };
 
-// Recorded ahead of time by scripts/fairy-clips: "lang|line" -> file in fairy-clips/. Read once, when first needed.
+// Titli's own child voice, recorded ahead of time (scripts/fairy-clips/README.md): "lang|line" -> file in
+// fairy-clips/. Shipped inside the app, so these lines cost nothing and work offline. Read once, when first needed.
 let shippedIndex: Promise<Record<string, string>> | null = null;
 function shippedClip(text: string, lang: Lang): Promise<string | null> {
   shippedIndex ??= fetch(`${import.meta.env.BASE_URL}fairy-clips/index.json`)
@@ -251,8 +254,14 @@ function report(what: string, text: string) {
   }
 }
 
+// "*yawn* Good night!": what is between stars is something she does (spokenPart, in clip-segments.ts). The bubble
+// shows it; out loud it is her recorded sound, then the words.
+const ACTION_SFX: Record<string, Sfx> = { yawn: "yawn", stretch: "stretch", sniff: "sad", giggle: "giggle" };
+
 export async function speak(text: string, lang: Lang, prefer: "warm" | "device" | "fairy", loud = false) {
-  const clean = text.replace(/\s+/g, " ").trim();
+  const { words, acts } = spokenPart(text);
+  if (prefer === "fairy") for (const a of acts) fairySound(ACTION_SFX[a]);
+  const clean = words;
   if (!clean || (!loud && hushUntil > Date.now())) return;
   // never a voice from nowhere: not while Asha is in the background (her timers keep running there)
   if (!appShown()) {
@@ -281,8 +290,13 @@ export async function speak(text: string, lang: Lang, prefer: "warm" | "device" 
     try {
       // Titli's name is said on its own, so the rest of the line is one clip the phone keeps for good
       const parts = fairyVoice ? clipSegments(clean, knownNames()) : [clean];
-      const clips = await Promise.all(parts.map((p) => warmClip(p, lang, fairyVoice ?? undefined)));
-      for (const b64 of clips) {
+      // a piece with no clip (her recorded lines don't have the user's name, say) is said by the phone on its own,
+      // so the rest of the line still comes in her recorded voice
+      const clips = await Promise.all(
+        parts.map((p) => warmClip(p, lang, fairyVoice ?? undefined).catch((e: unknown) => (fairyVoice ? null : Promise.reject(e)))),
+      );
+      if (clips.every((c) => c === null)) throw new Error("no clips");
+      for (const [i, b64] of clips.entries()) {
         if (mine !== generation) return;
         // the clip took a moment to arrive; if Asha left the screen meanwhile, stay silent
         if (!appShown()) {
@@ -290,7 +304,11 @@ export async function speak(text: string, lang: Lang, prefer: "warm" | "device" 
           if (mine === generation) set({ active: false });
           return;
         }
-        await playClip(b64);
+        if (b64) await playClip(b64);
+        else {
+          await phoneVoice(parts[i], lang, mine, true);
+          if (mine === generation) set({ active: true, lastSaid: clean });
+        }
       }
       if (mine === generation) set({ active: false });
       return;

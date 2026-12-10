@@ -83,7 +83,9 @@ export function VoicePicker() {
           <p className="text-base text-quiet">
             {phone
               ? t(lang, { en: "Phone voice (free, works offline)", hi: "फ़ोन की आवाज़ (मुफ़्त, बिना इंटरनेट)" })
-              : (chosen?.name ?? "Jessica")}
+              : !chosen || chosen.id === DEFAULT_FAIRY_ID
+                ? t(lang, { en: "Her own voice (built in, works offline)", hi: "उसकी अपनी आवाज़ (ऐप में, बिना इंटरनेट)" })
+                : chosen.name}
           </p>
         </div>
       </div>
