@@ -2,11 +2,13 @@
 # Run from the repo root:  python3 scripts/fairy-clips/build-pack.py PACK NEEDED.json OUT [EXCLUDE.txt]
 #   NEEDED.json: the lines the app says, from render.mjs with DRY=json (see README.md)
 #   EXCLUDE.txt: pack files not to use (one path per line), e.g. takes with a stutter
+#   SKIP_LANGS=hi (environment): leave a language out entirely (its lines are then said live)
 # Writes OUT/public/fairy-clips/{0001.mp3…, index.json, sfx/*.mp3} and OUT/missing.json (lines with no clip yet).
 import csv, json, os, re, shutil, subprocess, sys
 
 pack, needed_path, out = sys.argv[1:4]
 exclude = set(open(sys.argv[4]).read().split()) if len(sys.argv) > 4 else set()
+skip = set(filter(None, os.environ.get("SKIP_LANGS", "").split(",")))
 clips = f"{out}/public/fairy-clips"
 shutil.rmtree(out, ignore_errors=True)
 os.makedirs(f"{clips}/sfx")
@@ -18,6 +20,7 @@ rows = [
     for r in csv.DictReader(open(f"{pack}/audio-manifest.csv", encoding="utf-8-sig"))
     # example takes have made-up names and medicines in them, so they are never played
     if r["type"] != "sound effect" and not r["file"].startswith("runtime-examples") and r["file"] not in exclude
+    and r["language"] not in skip
 ]
 by_text = {}
 for r in rows:

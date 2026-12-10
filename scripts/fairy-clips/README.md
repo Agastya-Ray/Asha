@@ -5,6 +5,9 @@ nothing, need no internet and sound the same every time.
 
 - **Where the clips come from:** a voice pack made with ChatGPT (December 2026): XTTS-v2 (coqui-tts 0.27.2) with a
   synthetic child voice reference, 24 kHz mono MP3, about -18 LUFS. The pack's own README and manifest list every take.
+- **Hindi is left out for now** (built with `SKIP_LANGS=hi`): in the December 2026 pack about half the Hindi takes
+  came back garbled from a speech-recognition check (mispronounced consonants, extra mumbled syllables at the end),
+  while English was near perfect. Hindi lines are said live until a better Hindi take exists.
 - **Licence:** XTTS-v2 is under the Coqui Public Model License, which allows **non-commercial use only**. Asha is not
   commercial today. If that changes, her voice must be re-made with a voice whose licence allows it.
 - **How the app finds a clip:** `public/fairy-clips/index.json` maps `"lang|line"` to a file. `speak()` in
