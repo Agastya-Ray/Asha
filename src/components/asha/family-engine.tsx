@@ -178,7 +178,7 @@ export function FairyDock() {
     // at night: she stirs and stretches on the floor, slowly rises rubbing her eyes, then says hello
     setWokeAt(Date.now());
     setEar("stir");
-    fairySound("yawn");
+    fairySound("stretch");
     later(1800, () => {
       setEar("wake");
       sayLine({ en: `Oh… hello${you.en}! I was having the sweetest little dream.`, hi: `ओह… नमस्ते${you.hi}! मैं एक बहुत प्यारा सपना देख रही थी.` });
@@ -252,13 +252,19 @@ export function FairyDock() {
       });
       // she grows drowsy, sinks down to the floor, then curls up
       later(9800, () => setBye("settle"));
-      later(11000, () => setBye("lie"));
+      later(11000, () => {
+        setBye("lie");
+        fairySound("breathe");
+      });
     } else {
       setBye("yawn");
       fairySound("yawn");
       sayLine({ en: `Okay, well I wanted to sleep anyway. Good night${name ? `, ${name}` : ""}! See you soon.`, hi: `ठीक है, मुझे वैसे भी नींद आ रही थी. शुभ रात्रि${name ? ` ${name} जी` : ""}! जल्दी मिलेंगे.` });
       later(4200, () => setBye("settle"));
-      later(5400, () => setBye("lie"));
+      later(5400, () => {
+        setBye("lie");
+        fairySound("breathe");
+      });
     }
     later(sadFirst ? 15000 : 9500, () => {
       const until = Date.now() + 3 * 60 * 60 * 1000;

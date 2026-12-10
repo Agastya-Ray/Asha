@@ -18,14 +18,14 @@ export function DoseSpotlight() {
   const now = useNow();
   const [, bump] = useState(0);
   const s = useAsha();
-  if (s.quietUntil > Date.now()) return null;
   const agenda = buildAgenda(s, now);
   const due = agenda.filter((i) => i.kind === "med" && i.state === "now" && !closed.has(i.key));
   const item = due[0];
   const med = item ? s.meds.find((m) => m.id === item.id) : undefined;
   // with no photo yet there is nothing to look at, so the name is the thing, said plainly, and the picture stays small
   const photo = usePhoto(med?.id ?? "", med?.photoAt);
-  if (!item || !med) return null;
+  // only after every hook: returning before usePhoto made React crash (blank app) the moment she went quiet
+  if (s.quietUntil > Date.now() || !item || !med) return null;
   const lang = s.lang;
   const who = s.name.trim();
   const close = () => {

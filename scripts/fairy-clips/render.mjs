@@ -1,3 +1,5 @@
+// NOT USED NOW: public/fairy-clips holds Titli's recorded child voice (README.md); recording Jessica into it would mix
+// two voices. Kept for its line finder (DRY=json lists every line the app says).
 // Records Titli's fixed lines once, in Jessica (the default voice), into public/fairy-clips/ so the app plays
 // them without a call. Lines with a name in them are cut around the name (src/lib/asha/clip-segments.ts), so only
 // the name is left out. Run with: node --experimental-strip-types scripts/fairy-clips/render.mjs
@@ -6,7 +8,7 @@
 import ts from "typescript";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { clipSegments } from "../../src/lib/asha/clip-segments.ts";
+import { clipSegments, spokenPart } from "../../src/lib/asha/clip-segments.ts";
 
 const VOICE = "cgSgspJ2msm6clMCkdW9"; // Jessica, same as DEFAULT_FAIRY_VOICE in api/_eleven.ts
 const SERVER = process.env.ASHA_API ?? "https://asha-rho.vercel.app";
@@ -49,7 +51,8 @@ const first = (f) => (/fairy-intro|onboarding/.test(f) ? 1 : 0);
 function lines() {
   const found = new Map();
   const add = (lang, raw, names) => {
-    const clean = raw.replace(/\s+/g, " ").trim();
+    // "*yawn*" is a sound she makes, not words (spokenPart)
+    const clean = spokenPart(raw).words;
     // a label ("Settings") is not something she says; a sentence is
     if (clean.split(" ").length < 3) return;
     for (const piece of clipSegments(clean, names)) found.set(`${lang}|${piece}`, { lang, text: piece });
@@ -104,6 +107,10 @@ async function say(text) {
   return Buffer.from(body.audio, "base64");
 }
 
+if (process.env.DRY === "json") {
+  console.log(JSON.stringify(lines(), null, 1));
+  process.exit(0);
+}
 if (process.env.DRY) {
   const all = lines();
   console.log(all.length, all.reduce((n, l) => n + l.text.length, 0));

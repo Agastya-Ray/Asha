@@ -1,0 +1,36 @@
+name: Bring in Titli's voice pack
+
+# Titli's recorded clips are made outside GitHub (ChatGPT voice pack, sorted into app lines by
+# scripts/fairy-clips/README.md). To bring a new pack in: put its download address and SHA-256 in
+# scripts/fairy-clips/pack.txt ("<url> <sha256>") and push. This job downloads it, checks it, replaces
+# public/fairy-clips with it, and commits the result to the same branch (pack.txt is removed again).
+on:
+  push:
+    paths: [scripts/fairy-clips/pack.txt]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and check
+        run: |
+          read -r URL SUM < scripts/fairy-clips/pack.txt
+          curl -fsSL --retry 3 -o /tmp/pack.tgz "$URL"
+          echo "$SUM  /tmp/pack.tgz" | sha256sum -c -
+          mkdir -p /tmp/pack && tar xzf /tmp/pack.tgz -C /tmp/pack
+          test -f /tmp/pack/public/fairy-clips/index.json
+          rm -rf public/fairy-clips
+          cp -r /tmp/pack/public/fairy-clips public/fairy-clips
+          if [ -f /tmp/pack/missing.json ]; then cp /tmp/pack/missing.json scripts/fairy-clips/missing-lines.json; fi
+          git rm -q scripts/fairy-clips/pack.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public/fairy-clips scripts/fairy-clips
+          git commit -m "Bring in Titli's recorded voice pack"
+          git push

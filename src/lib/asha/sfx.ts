@@ -3,7 +3,8 @@ import { useAsha } from "@/lib/asha/store";
 import { appShown, whenHidden } from "@/lib/asha/onscreen";
 
 /**
- * The fairy's little sounds, made on the spot with Web Audio (no sound files to ship or license):
+ * The fairy's little sounds. Recorded ones ship in public/fairy-clips/sfx/ (from Titli's voice pack); until a file
+ * has loaded, or if it can't, the same sound is made on the spot with Web Audio:
  *   chime   — a sparkle when she waves hello or cheers
  *   giggle  — "hee hee" when she is shy or blushing
  *   yawn    — before she curls up to sleep
@@ -11,10 +12,27 @@ import { appShown, whenHidden } from "@/lib/asha/onscreen";
  *   pop     — Chintu tumbling in with a love note
  *   flutter — her wings when she flies by
  *   open    — the Asha logo drawing itself when the app opens: a soft swell and four rising bells
+ *   stretch — waking up: a little stretch and "mmm"
+ *   breathe — soft sleepy breathing as she curls up on the floor (recorded only)
  * Soft and short, on the media volume. Silent in quiet hours (bedtime to wake-up) and when switched off in Settings.
  */
 
-export type Sfx = "chime" | "giggle" | "yawn" | "sad" | "pop" | "flutter" | "open";
+export type Sfx = "chime" | "giggle" | "yawn" | "sad" | "pop" | "flutter" | "open" | "stretch" | "breathe";
+
+const RECORDED: Sfx[] = ["chime", "giggle", "yawn", "sad", "pop", "flutter", "open", "stretch", "breathe"];
+const recorded = new Map<Sfx, AudioBuffer>();
+let loading = false;
+// read the recorded sounds once the audio is awake; each one replaces its made-up stand-in as soon as it is ready
+function loadRecorded(ac: AudioContext) {
+  if (loading || typeof fetch === "undefined") return;
+  loading = true;
+  for (const name of RECORDED)
+    void fetch(`${import.meta.env.BASE_URL}fairy-clips/sfx/${name}.mp3`)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+      .then((b) => ac.decodeAudioData(b))
+      .then((buf) => void recorded.set(name, buf))
+      .catch(() => undefined);
+}
 
 let ctx: AudioContext | null = null;
 let noise: AudioBuffer | null = null;
@@ -27,6 +45,7 @@ function context() {
   if (!AC) return null;
   ctx ??= new AC();
   if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
+  loadRecorded(ctx);
   return ctx;
 }
 
@@ -57,7 +76,15 @@ export function fairySound(name: Sfx, anyHour = false) {
     const out = ac.createGain();
     out.gain.value = 0.22;
     out.connect(ac.destination);
-    PLAY[name](ac, out, ac.currentTime + 0.01);
+    const buf = recorded.get(name);
+    if (buf) {
+      // the recordings are already at a gentle level, so they play louder than the made-up tones
+      out.gain.value = 0.8;
+      const src = ac.createBufferSource();
+      src.buffer = buf;
+      src.connect(out);
+      src.start(ac.currentTime + 0.01);
+    } else PLAY[name](ac, out, ac.currentTime + 0.01);
     return true;
   } catch {
     // a sound is a nicety; never let it break the app
@@ -149,6 +176,9 @@ function voice(
 }
 
 const PLAY: Record<Sfx, Play> = {
+  // stand-ins for the two that are only recorded: a stretch is a gentle yawn, breathing is left silent
+  stretch: (ac, out, t) => PLAY.yawn(ac, out, t),
+  breathe: () => undefined,
   // a quick rising sparkle: four bell notes
   // opening the app: a low warm swell under C–E–G–C bells, timed with the leaf drawing itself
   open: (ac, out, t) => {
