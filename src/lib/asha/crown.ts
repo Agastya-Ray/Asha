@@ -33,7 +33,7 @@ export const SLOTS = [0, -0.5, 0.5, -0.88, 0.88, -0.25, 0.25];
 export const CROWNS: Partial<
   Record<PixieMood, { x: number; y: number; span: number; tilt: number; w: number; h: number }>
 > = {
-  idle: { x: 0.5, y: 0.046, span: 0.22, tilt: 0, w: 1066, h: 1400 },
+  idle: { x: 0.504, y: 0.052, span: 0.22, tilt: 0, w: 996, h: 1400 },
   happy: { x: 0.5, y: 0.048, span: 0.22, tilt: 0, w: 1050, h: 1400 },
   talk: { x: 0.5, y: 0.046, span: 0.22, tilt: 0, w: 1064, h: 1400 },
   thinking: { x: 0.5, y: 0.046, span: 0.22, tilt: 0, w: 1065, h: 1400 },
@@ -47,14 +47,17 @@ export const CROWNS: Partial<
   stretch: { x: 0.5, y: 0.041, span: 0.22, tilt: 0, w: 1071, h: 1400 },
   blush: { x: 0.5, y: 0.046, span: 0.22, tilt: 0, w: 1062, h: 1400 },
   tired: { x: 0.5, y: 0.047, span: 0.22, tilt: 0, w: 1062, h: 1400 },
-  wakeup: { x: 0.38, y: 0.07, span: 0.24, tilt: 0, w: 294, h: 342 },
+  wakeup: { x: 0.525, y: 0.065, span: 0.22, tilt: 0, w: 996, h: 1400 },
   flower: { x: 0.5, y: 0.047, span: 0.22, tilt: 0, w: 1061, h: 1400 },
   book: { x: 0.48, y: 0.066, span: 0.22, tilt: 0, w: 1237, h: 1400 },
   bag: { x: 0.51, y: 0.047, span: 0.23, tilt: 0, w: 1054, h: 1400 },
-  butterfly: { x: 0.33, y: 0.11, span: 0.2, tilt: -35, w: 279, h: 366 },
-  flyside: { x: 0.5, y: 0.08, span: 0.15, tilt: 20, w: 402, h: 489 },
+  butterfly: { x: 0.507, y: 0.041, span: 0.22, tilt: -8, w: 996, h: 1400 },
+  flyside: { x: 0.66, y: 0.06, span: 0.15, tilt: 15, w: 1100, h: 846 },
   flyup: { x: 0.45, y: 0.06, span: 0.2, tilt: -20, w: 507, h: 522 },
-  behind: { x: 0.4, y: 0.06, span: 0.3, tilt: 0, w: 288, h: 507 },
+  behind: { x: 0.538, y: 0.032, span: 0.22, tilt: 0, w: 997, h: 1400 },
+  heart: { x: 0.509, y: 0.049, span: 0.22, tilt: 0, w: 997, h: 1400 },
+  idea: { x: 0.519, y: 0.037, span: 0.22, tilt: 0, w: 996, h: 1400 },
+  worried: { x: 0.504, y: 0.052, span: 0.22, tilt: 0, w: 997, h: 1400 },
 };
 
 /** Did the person do anything with Asha today: a dose taken, a meal, water, or how they feel? */

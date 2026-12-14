@@ -295,7 +295,7 @@ export function RememberSheet() {
 
   if (step === "when" || step === "plan")
     return (
-      <Bubble mood={step === "plan" ? "happy" : "thinking"}>
+      <Bubble mood={step === "plan" ? "idea" : "thinking"}>
         <p className="mt-1 text-lg leading-snug">{line && t(lang, line)}</p>
         {step === "plan" ? <p className="mt-1 text-base text-quiet">“{m.said}”</p> : null}
         <WhenPicker m={m} onPick={pick} />

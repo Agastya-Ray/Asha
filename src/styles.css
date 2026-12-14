@@ -1181,3 +1181,46 @@ html.pet-out .fairy-perched {
     animation: none;
   }
 }
+
+/* ---------- Titli's wings and face layers (pixie.tsx PoseArt) ---------- */
+/* four drawn wing frames shown one after another: up, open, down, half, then up again */
+.pose-art .wing-f {
+  opacity: 0;
+  animation: wing-frames 0.72s steps(1, end) infinite;
+}
+.pose-art .wing-f1 { animation-delay: -0.54s; }
+.pose-art .wing-f2 { animation-delay: -0.36s; }
+.pose-art .wing-f3 { animation-delay: -0.18s; }
+@keyframes wing-frames {
+  0% { opacity: 1; }
+  25% { opacity: 0; }
+}
+/* calmer when she rests, quicker when she flies */
+.pixie-idle .wing-f, .pixie-sit .wing-f, .pixie-book .wing-f, .pixie-tired .wing-f, .pixie-sad .wing-f, .pixie-shy .wing-f,
+.pixie-thinking .wing-f, .pixie-heart .wing-f, .pixie-worried .wing-f { animation-duration: 1.2s; }
+.pixie-idle .wing-f1, .pixie-sit .wing-f1, .pixie-book .wing-f1, .pixie-tired .wing-f1, .pixie-sad .wing-f1, .pixie-shy .wing-f1,
+.pixie-thinking .wing-f1, .pixie-heart .wing-f1, .pixie-worried .wing-f1 { animation-delay: -0.9s; }
+.pixie-idle .wing-f2, .pixie-sit .wing-f2, .pixie-book .wing-f2, .pixie-tired .wing-f2, .pixie-sad .wing-f2, .pixie-shy .wing-f2,
+.pixie-thinking .wing-f2, .pixie-heart .wing-f2, .pixie-worried .wing-f2 { animation-delay: -0.6s; }
+.pixie-idle .wing-f3, .pixie-sit .wing-f3, .pixie-book .wing-f3, .pixie-tired .wing-f3, .pixie-sad .wing-f3, .pixie-shy .wing-f3,
+.pixie-thinking .wing-f3, .pixie-heart .wing-f3, .pixie-worried .wing-f3 { animation-delay: -0.3s; }
+.pixie-fly .wing-f, .pixie-flyside .wing-f, .pixie-jump .wing-f { animation-duration: 0.4s; }
+.pixie-fly .wing-f1, .pixie-flyside .wing-f1, .pixie-jump .wing-f1 { animation-delay: -0.3s; }
+.pixie-fly .wing-f2, .pixie-flyside .wing-f2, .pixie-jump .wing-f2 { animation-delay: -0.2s; }
+.pixie-fly .wing-f3, .pixie-flyside .wing-f3, .pixie-jump .wing-f3 { animation-delay: -0.1s; }
+/* a blink every few seconds */
+.pose-art .pose-blink {
+  opacity: 0;
+  animation: pose-blink 4.6s linear infinite;
+}
+@keyframes pose-blink {
+  0%, 93.5% { opacity: 0; }
+  94%, 97% { opacity: 1; }
+  97.5%, 100% { opacity: 0; }
+}
+.pixie-was .wing-f, .pixie-was .pose-blink { animation: none; }
+.pixie-was .wing-f1 { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .pose-art .wing-f, .pose-art .pose-blink { animation: none; }
+  .pose-art .wing-f1 { opacity: 1; }
+}

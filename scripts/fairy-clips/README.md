@@ -3,13 +3,14 @@
 Titli speaks in a recorded child voice that ships inside the app (`public/fairy-clips/`), so her fixed lines cost
 nothing, need no internet and sound the same every time.
 
-- **Where the clips come from:** a voice pack made with ChatGPT (December 2026): XTTS-v2 (coqui-tts 0.27.2) with a
-  synthetic child voice reference, 24 kHz mono MP3, about -18 LUFS. The pack's own README and manifest list every take.
-- **Hindi is left out for now** (built with `SKIP_LANGS=hi`): in the December 2026 pack about half the Hindi takes
-  came back garbled from a speech-recognition check (mispronounced consonants, extra mumbled syllables at the end),
-  while English was near perfect. Hindi lines are said live until a better Hindi take exists.
-- **Licence:** XTTS-v2 is under the Coqui Public Model License, which allows **non-commercial use only**. Asha is not
-  commercial today. If that changes, her voice must be re-made with a voice whose licence allows it.
+- **Where the clips come from:** the second ChatGPT voice pack (December 2026, "Titli reviewed audio"): Kokoro 1.0
+  (voice hf_alpha, speed 0.94, pitch factor 1.38), one voice for both English and Hindi, re-encoded here to 24 kHz
+  mono MP3 at 64 kbps to keep the app small (about 24 MB for 600 lines). It replaced the first pack's XTTS voice.
+- **How it was checked (2026-12-14):** every distinct take was transcribed with Whisper large-v3 and compared with
+  its line. English: median 0 word errors; the misses were one-word fragments, numbers written as digits and names.
+  Hindi: median 5% letter difference, mostly spelling noise and some soft consonants (प heard as ब, छ as च); no
+  garbled takes like the first pack. A fluent Hindi speaker should still listen before a public release.
+- **Licence:** Kokoro is Apache 2.0, so the voice may be used commercially too.
 - **How the app finds a clip:** `public/fairy-clips/index.json` maps `"lang|line"` to a file. `speak()` in
   `src/lib/asha/voice.ts` cuts each line around names (`clipSegments`) and drops actions like `*yawn*`
   (`spokenPart`, played as her recorded yawn instead). Each piece with a clip plays from the app; a piece without

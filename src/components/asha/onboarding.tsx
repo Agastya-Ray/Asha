@@ -35,7 +35,7 @@ const GUIDE = (name: string): { mood: PixieMood; line: Localized }[] => [
     },
   },
   {
-    mood: "talk",
+    mood: "heart",
     line: {
       en: `I'm here to take care of you${name ? `, ${name}` : ""}, every single day. But some days are harder than others. That's why I'd love the number of someone who loves you. So if you ever feel unwell, for any reason, I can call them for you straight away. Who should that be?`,
       hi: `मैं हर दिन आपका ख्याल रखने के लिए हूँ${name ? `, ${name}` : ""}. पर कुछ दिन बाकी दिनों से मुश्किल होते हैं. इसलिए मुझे किसी अपने का नंबर चाहिए, जो आपसे प्यार करता हो. ताकि कभी भी, किसी भी वजह से तबीयत ठीक न लगे, तो मैं उसी पल उन्हें फ़ोन कर सकूँ. वह कौन हो?`,
