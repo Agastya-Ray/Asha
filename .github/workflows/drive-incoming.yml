@@ -18,7 +18,7 @@ jobs:
       - name: Download and unzip
         run: |
           while read -r ID DIR; do
-            [ -z "$ID" ] && continue
+            case "$ID" in ""|\#*) continue;; esac
             curl -fsSL --retry 3 -o "/tmp/$DIR.zip" "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t"
             file "/tmp/$DIR.zip"; ls -l "/tmp/$DIR.zip"
             rm -rf "incoming/$DIR" && mkdir -p "incoming/$DIR"
