@@ -13,3 +13,4 @@ for r in rows:
                 "spoken": r["spoken_text"], "heard": text, "dur": r["duration_sec"]})
     print(r["id"], "|", r["spoken_text"], "|", text, flush=True)
 json.dump(out, open(f"asr-{i}.json", "w"), ensure_ascii=False, indent=0)
+# run 2
