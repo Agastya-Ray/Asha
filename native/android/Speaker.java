@@ -40,7 +40,12 @@ public final class Speaker {
     }
 
     public static synchronized Speaker get(Context ctx) {
-        if (instance == null) instance = new Speaker(ctx);
+        if (instance == null) {
+            instance = new Speaker(ctx);
+            // read her clip list once, off the main thread, so the first reminder doesn't wait for it
+            final Speaker s = instance;
+            new Thread(s::clipIndex, "asha-clips").start();
+        }
         return instance;
     }
 
@@ -293,8 +298,10 @@ public final class Speaker {
         return map;
     }
 
+    private static final java.util.regex.Pattern NOT_KEY = java.util.regex.Pattern.compile("[^\\p{L}\\p{N}\\p{M}]");
+
     private static String norm(String s) {
-        return s.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}\\p{M}]", "");
+        return NOT_KEY.matcher(s.toLowerCase(Locale.ROOT)).replaceAll("");
     }
 
     private static final java.util.regex.Pattern WORDY = java.util.regex.Pattern.compile("[\\p{L}\\p{N}]");
@@ -339,26 +346,29 @@ public final class Speaker {
         Map<String, String> index = clipIndex();
         List<String[]> out = new ArrayList<>();
         if (index.isEmpty()) { out.add(new String[] { text, null }); return out; }
-        String whole = index.get(lang + "|" + norm(text));
-        if (whole == null) whole = index.get(lang + "|~" + norm(text));
-        if (whole != null) { out.add(new String[] { text, whole }); return out; }
-        // the app cuts at pauses and around names first (clip-segments.ts); a pause is a fine place to cut here too
-        String[] words = text.replace("\u2026", " \u2026 ").trim().split("\\s+");
+        String head = lang + "|";
+        String whole = norm(text);
+        String wholeFile = index.get(head + whole);
+        if (wholeFile == null) wholeFile = index.get(head + "~" + whole);
+        if (wholeFile != null) { out.add(new String[] { text, wholeFile }); return out; }
+        String[] words = text.trim().split("\\s+");
+        // each word's key part once: a run's key is its words' parts joined (a long line on a slow phone stalled
+        // the app when every run was rebuilt and cleaned with a regex: run 206)
+        String[] part = new String[words.length];
+        for (int w = 0; w < words.length; w++) part[w] = norm(words[w]);
         StringBuilder gap = new StringBuilder();
         int recorded = 0, counted = 0;
         for (int i = 0; i < words.length; ) {
             int hitJ = -1;
             String file = null;
-            for (int j = words.length; j > i; j--) {
-                StringBuilder run = new StringBuilder();
-                for (int w = i; w < j; w++) { if (w > i) run.append(' '); run.append(words[w]); }
-                String r = run.toString();
-                if (!WORDY.matcher(r).find()) continue;
-                if (r.contains("\u2026")) continue; // never across a pause
-                String n = norm(r);
-                file = j - i == 1 ? index.get(lang + "|~" + n) : index.get(lang + "|" + n);
-                if (file == null && j - i > 1) file = index.get(lang + "|~" + n);
-                if (file != null) { hitJ = j; break; }
+            StringBuilder key = new StringBuilder();
+            for (int j = i + 1; j <= Math.min(words.length, i + MAX_RUN); j++) {
+                key.append(part[j - 1]);
+                if (key.length() == 0) continue;
+                String k = key.toString();
+                String f = j - i == 1 ? index.get(head + "~" + k) : index.get(head + k);
+                if (f == null && j - i > 1) f = index.get(head + "~" + k);
+                if (f != null) { hitJ = j; file = f; }
             }
             if (hitJ > 0) {
                 if (gap.length() > 0) { out.add(new String[] { gap.toString(), null }); gap.setLength(0); }
@@ -369,11 +379,9 @@ public final class Speaker {
                 counted += hitJ - i;
                 i = hitJ;
             } else {
-                if (!"\u2026".equals(words[i])) {
-                    if (gap.length() > 0) gap.append(' ');
-                    gap.append(words[i]);
-                } else if (gap.length() > 0) { out.add(new String[] { gap.toString(), null }); gap.setLength(0); }
-                if (WORDY.matcher(words[i]).find()) counted++;
+                if (gap.length() > 0) gap.append(' ');
+                gap.append(words[i]);
+                if (!part[i].isEmpty()) counted++;
                 i++;
             }
         }
@@ -384,6 +392,9 @@ public final class Speaker {
         }
         return out;
     }
+
+    /** No clip is longer than this many words (clip-stitch.ts MAX_RUN). */
+    private static final int MAX_RUN = 64;
 
     private volatile String current;
     private final Handler watcher = new Handler(Looper.getMainLooper());

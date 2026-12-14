@@ -28,27 +28,29 @@ export const MIN_SHARE = 0.5;
  * `has(key)` returns the clip file for a key (see clipKey), or undefined.
  */
 export function stitch(text: string, lang: string, has: (key: string) => string | undefined): Stitched[] {
-  const whole = has(clipKey(lang, text)) ?? has(`${lang}|~${clipKey(lang, text).slice(lang.length + 1)}`);
-  if (whole) return [{ text, file: whole }];
+  const head = `${lang}|`;
+  const whole = clipKey(lang, text).slice(head.length);
+  const wholeFile = has(head + whole) ?? has(`${head}~${whole}`);
+  if (wholeFile) return [{ text, file: wholeFile }];
   const words = text.split(/\s+/).filter(Boolean);
   if (!words.length) return [];
+  // each word's key part once: a run's key is its words' parts joined, so no run is cut or cleaned twice
+  // (a long line on a slow phone stalled the app when every run was rebuilt and cleaned: run 206)
+  const part = words.map((w) => clipKey(lang, w).slice(head.length));
   const out: Stitched[] = [];
   let gap: string[] = [];
   let recorded = 0;
   let counted = 0;
   for (let i = 0; i < words.length; ) {
     let hit: { j: number; file: string } | null = null;
-    for (let j = words.length; j > i; j--) {
-      const run = words.slice(i, j).join(" ");
+    let key = "";
+    for (let j = i + 1; j <= Math.min(words.length, i + MAX_RUN); j++) {
+      key += part[j - 1];
       // a run of only punctuation ("—") is not a clip
-      if (!/[\p{L}\p{N}]/u.test(run)) continue;
-      const k = clipKey(lang, run);
+      if (!key) continue;
       // one word alone only from a word piece (indexKey); a longer run from any clip
-      const file = j - i === 1 ? has(`${lang}|~${k.slice(lang.length + 1)}`) : (has(k) ?? has(`${lang}|~${k.slice(lang.length + 1)}`));
-      if (file) {
-        hit = { j, file };
-        break;
-      }
+      const file = j - i === 1 ? has(`${head}~${key}`) : (has(head + key) ?? has(`${head}~${key}`));
+      if (file) hit = { j, file };
     }
     if (hit) {
       if (gap.length) out.push({ text: gap.join(" "), file: null });
@@ -59,7 +61,7 @@ export function stitch(text: string, lang: string, has: (key: string) => string 
       i = hit.j;
     } else {
       gap.push(words[i]);
-      if (/[\p{L}\p{N}]/u.test(words[i])) counted++;
+      if (part[i]) counted++;
       i++;
     }
   }
@@ -67,3 +69,6 @@ export function stitch(text: string, lang: string, has: (key: string) => string 
   if (!recorded || recorded / Math.max(counted, 1) < MIN_SHARE) return [{ text, file: null }];
   return out;
 }
+
+/** No clip is longer than this many words, so a run never needs to be. */
+const MAX_RUN = 64;
