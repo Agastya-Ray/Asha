@@ -1,0 +1,35 @@
+name: Fetch Drive files (incoming)
+
+# Scratch helper, only on incoming/* branches: downloads link-shared Drive zips listed in
+# incoming/drive.txt ("<file id> <folder>"), unzips each into incoming/<folder>/ and commits them here.
+on:
+  push:
+    branches: ["incoming/**"]
+    paths: [incoming/drive.txt]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unzip
+        run: |
+          while read -r ID DIR; do
+            [ -z "$ID" ] && continue
+            curl -fsSL --retry 3 -o "/tmp/$DIR.zip" "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t"
+            file "/tmp/$DIR.zip"; ls -l "/tmp/$DIR.zip"
+            rm -rf "incoming/$DIR" && mkdir -p "incoming/$DIR"
+            unzip -q "/tmp/$DIR.zip" -d "incoming/$DIR"
+          done < incoming/drive.txt
+          du -sh incoming/*; find incoming -type f | wc -l
+          find incoming -type f -size +95M -print -delete
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A incoming
+          git commit -m "Fetch incoming Drive files"
+          git push
