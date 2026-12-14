@@ -118,13 +118,25 @@ const DEFAULT_FAIRY = { id: DEFAULT_FAIRY_ID, owner: "" };
 
 // Titli's own child voice, recorded ahead of time (scripts/fairy-clips/README.md): "lang|line" -> file in
 // fairy-clips/. Shipped inside the app, so these lines cost nothing and work offline. Read once, when first needed.
-let shippedIndex: Promise<Record<string, string>> | null = null;
+// Lines match whatever their punctuation and spacing, as the pack was sorted (build-pack.py): a piece cut around a
+// name ("! I love it!") finds the clip recorded as "I love it!".
+const clipKey = (lang: Lang, text: string) => `${lang}|${text.toLowerCase().replace(/[^\p{L}\p{N}\p{M}]/gu, "")}`;
+let shippedIndex: Promise<Map<string, string>> | null = null;
 function shippedClip(text: string, lang: Lang): Promise<string | null> {
   shippedIndex ??= fetch(`${import.meta.env.BASE_URL}fairy-clips/index.json`)
     .then((r) => (r.ok ? (r.json() as Promise<Record<string, string>>) : {}))
-    .catch(() => ({}));
+    .catch(() => ({}) as Record<string, string>)
+    .then((raw) => {
+      const map = new Map<string, string>();
+      for (const [k, file] of Object.entries(raw)) {
+        const bar = k.indexOf("|");
+        const key = clipKey(k.slice(0, bar) as Lang, k.slice(bar + 1));
+        if (!map.has(key)) map.set(key, file);
+      }
+      return map;
+    });
   return shippedIndex.then(async (index) => {
-    const file = index[`${lang}|${text}`];
+    const file = index.get(clipKey(lang, text));
     if (!file) return null;
     try {
       const res = await fetch(`${import.meta.env.BASE_URL}fairy-clips/${file}`);
@@ -237,7 +249,10 @@ function playClip(b64: string) {
 
 const knownNames = () => {
   const s = useAsha.getState();
-  return [s.name, s.fairyName].map((n) => n?.trim() ?? "").filter((n) => n.length >= 2);
+  // the people she names in a line (the person, herself, whoever Help rings) are said live; the rest is recorded
+  return [s.name, s.fairyName, ...s.contacts.map((c) => c.name), s.emergencyNumber]
+    .map((n) => n?.trim() ?? "")
+    .filter((n) => n.length >= 2);
 };
 
 // Asha left the screen: she stops mid-sentence rather than talk from nowhere

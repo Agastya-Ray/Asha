@@ -65,6 +65,16 @@ jobs:
         continue-on-error: true
         run: npx --yes @capacitor/assets@3 generate --android --assetPath assets --iconBackgroundColor '#E07B24' --iconBackgroundColorDark '#E07B24' --splashBackgroundColor '#FEF8EB' --splashBackgroundColorDark '#1C203E'
 
+      # the picture splash screens come out as ~17 MB of PNGs; the same pictures as WebP are about 1 MB
+      - name: Shrink the splash screens
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -qq webp > /dev/null
+          for f in android/app/src/main/res/drawable*/splash.png; do
+            cwebp -quiet -q 82 "$f" -o "${f%.png}.webp" && rm "$f"
+          done
+          du -ch android/app/src/main/res/drawable*/splash.webp | tail -1
+
       - name: Add Asha's native code (voice, alarms, help)
         run: scripts/ci-step.sh "Prepare android" node scripts/prepare-android.mjs
 

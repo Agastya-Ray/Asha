@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { App as NativeApp } from "@capacitor/app";
-import { HeartHandshake, Leaf, MessageCircle, Pill, Settings, Sun } from "lucide-react";
+import { HeartHandshake, MessageCircle, Pill, Settings, Sun } from "lucide-react";
+import logo from "@/assets/fairy/logo.webp";
 import { CareScreen } from "@/components/asha/care";
 import { ReminderEngine } from "@/components/asha/engine";
 import { runBack } from "@/lib/asha/back";
@@ -153,8 +154,8 @@ function Header() {
   return (
     <header className="safe-top sticky top-0 z-20 border-b border-line bg-linen/95 px-4 py-3 backdrop-blur-sm">
       <div className="mx-auto flex w-full max-w-lg items-center gap-3">
-        <span className="inline-flex size-11 shrink-0 items-center justify-center logo-badge rounded-full bg-sage text-paper">
-          <Leaf className="size-5" aria-hidden />
+        <span className="inline-flex size-11 shrink-0 items-center justify-center overflow-hidden logo-badge rounded-full bg-sage text-paper">
+          <img src={logo} alt="" className="size-full object-cover" draggable={false} />
         </span>
         <div className="min-w-0 flex-1">
           <p className="display text-2xl leading-none">Asha</p>
