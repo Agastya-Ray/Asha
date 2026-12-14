@@ -1,0 +1,15 @@
+Titli • reviewed audio edition
+Extract this entire archive before opening Listen.html in a browser. Start with the safety list. The priority view combines all 20 specified safety prompts, 36 revised recordings and 52 uncertain matches. Categories overlap. Voice-review.csv lists one file for each distinct original recording.
+
+All 1,518 speech paths were mapped to 1,288 distinct audio recordings by checksum. Each distinct recording was screened with speech recognition in short groups against the expected wording. Higher-discrepancy groups and selected safety prompts received another recognition pass. The uncertainty tag includes high text disagreement in the original screen plus selected pronunciation risks. Numbers, very short words and language changes can trigger false alarms. Repaired items stay on the listening list. No human listening approval is implied.
+39 speech paths updated, including their duplicate uses. Changes include a nonverbal hush in place of spoken letters, removing a spoken yawn direction, the pronunciation of Titli, clearer word openings and expanded dates. All final MP3s were decoded and tested for non-silence, sample rate, finite samples and peak amplitude. Archive checksums and both lookup tables were verified. The effects are unchanged.
+The spoken_text column is a reading guide, not a literal phoneme transcript. The 389-line gap list is included. Avoid mixing this pack with earlier voice ZIPs.
+
+Titli | One voice across Hindi and English
+Every dialogue clip uses Kokoro 1.0 hf_alpha with speed 0.94 and pitch factor 1.38, rendered as mono 24 kHz MP3. Language and punctuation affect delivery. No previous XTTS speech is included.
+Use line-index.json for the 389 numbered files or clip-lookup.json for language|exact text. Paths are relative to this folder. Merge relevant keys into your existing index, giving this pack priority. Hindi 090 and 098 are identical, so the text lookup points to 090.
+The CSV distinguishes display text from synthesis input. EN 060 uses “your medicine” for the empty name. HI 211 is a suffix and needs the medicine name before it. Split phrases such as EN 014–015 and HI 125–126 need their surrounding app context.
+A live fallback to another voice will still sound different. For names, changing data and free-form speech, use the same voice settings or keep the entire utterance in one available voice. Do not splice in a phone voice mid-sentence.
+Each speech file was decoded and checked for signal, format and checksum. No clinical review or in-app playback test was performed. Have a fluent speaker check pronunciation before release, especially HI 043, 259, 264, 278–282, 287, 292 and EN 075–079, 084.
+
+Full edition includes all 389 numbered paths and all 1,129 prior speech paths. Matching text reuses the same recording across paths. The 12 original non-dialogue effects remain unchanged and include vocal effects such as yawning and giggling. Audition these separately. Original runtime template and fragment maps are included for reference. The full lookup includes examples with sample data. Keep examples out of live playback. The CSV records original sources for older entries.
