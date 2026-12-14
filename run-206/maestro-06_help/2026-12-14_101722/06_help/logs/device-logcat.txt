@@ -1,0 +1,937 @@
+--------- beginning of kernel
+12-15 08:06:46.475 I/logd    (    0): start watching /data/system/packages.list ...
+12-15 08:06:46.483 I/logd    (    0): ReadPackageList, total packages: 202
+--------- beginning of system
+12-15 08:06:46.393 W/ProcessStats(  522): Tracking association SourceState{dc06fe1 com.google.android.gms.persistent/10131 BTop #18032} whose proc state 2 is better than process ProcessState{e962b2b com.google.android.gms/10131 pkg=com.google.android.gms} proc state 14 (993 skipped)
+--------- beginning of main
+12-15 08:06:46.405 D/BoundBrokerSvc( 6511): onUnbind: Intent { act=com.google.android.contextmanager.service.ContextManagerService.START pkg=com.google.android.gms }
+12-15 08:06:46.866 W/FileUtils(  522): Failed to chmod(AtomicFile[/data/system_de/0/system/game-manager-service.xml]): android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+12-15 08:06:46.868 I/ActivityManager(  522): Force stopping com.agastyaray.asha appid=10193 user=0: from pid 11120
+12-15 08:06:46.869 D/DisplayManagerService(  522): Drop pending events for gone uid 10193
+12-15 08:06:46.869 I/ActivityManager(  522): Killing 10648:com.agastyaray.asha/u0a193 (adj 0): stop com.agastyaray.asha due to from pid 11120
+12-15 08:06:46.870 I/ActivityManager(  522): Killing 10688:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a193i6 (adj 0): isolated not needed
+12-15 08:06:46.871 W/ActivityTaskManager(  522): Force removing ActivityRecord{7b9ec6 u0 com.agastyaray.asha/.MainActivity t15 f}}: app died, no saved state
+12-15 08:06:46.876 I/libprocessgroup(  522): Successfully killed process cgroup uid 99006 pid 10688 in 5ms
+12-15 08:06:46.881 V/WindowManagerShell(  837): Transition requested: android.os.BinderProxy@1518c7c TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=15 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.agastyaray.asha cmp=com.agastyaray.asha/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.agastyaray.asha/com.agastyaray.asha.MainActivity} numActivities=0 lastActiveTime=879295 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@c6ec905} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-15 08:06:47.091 I/binder_alloc(    0): 10648: binder_alloc_buf, no vma
+12-15 08:06:47.092 I/binder  (    0): cannot allocate buffer: vma cleared, target dead or dying
+12-15 08:06:47.092 I/binder  (    0): 522:2412 transaction async to 10648:0 failed 1180624/29189/-3, size 1500-16 line 3406
+12-15 08:06:47.094 I/binder  (    0): undelivered transaction 1180539, process died.
+12-15 08:06:46.897 E/IPCThreadState(  522): Binder transaction failure: 1180624/29189/-3
+12-15 08:06:46.898 W/WindowManager(  522): Failed to deliver inset control state change to w=Window{c530671 u0 com.agastyaray.asha/com.agastyaray.asha.MainActivity}
+12-15 08:06:46.898 W/WindowManager(  522): android.os.DeadObjectException
+12-15 08:06:46.898 W/WindowManager(  522): 	at android.os.BinderProxy.transactNative(Native Method)
+12-15 08:06:46.898 W/WindowManager(  522): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-15 08:06:46.898 W/WindowManager(  522): 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:479)
+12-15 08:06:46.898 W/WindowManager(  522): 	at com.android.server.wm.WindowState.notifyInsetsControlChanged(WindowState.java:3802)
+12-15 08:06:46.898 W/WindowManager(  522): 	at com.android.server.wm.InsetsStateController.lambda$notifyPendingInsetsControlChanged$3(InsetsStateController.java:343)
+12-15 08:06:46.898 W/WindowManager(  522): 	at com.android.server.wm.InsetsStateController.$r8$lambda$8yykPRG1GyNq_J17QvL9d5xANMc(InsetsStateController.java:0)
+12-15 08:06:46.898 W/WindowManager(  522): 	at com.android.server.wm.InsetsStateController$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+12-15 08:06:46.898 W/WindowManager(  522): 	at com.android.server.wm.WindowAnimator.executeAfterPrepareSurfacesRunnables(WindowAnimator.java:294)
+12-15 08:06:46.898 W/WindowManager(  522): 	at com.android.server.wm.RootWindowContainer.performSurfacePlacementNoTrace(RootWindowContainer.java:811)
+12-15 08:06:46.898 W/WindowManager(  522): 	at com.android.server.wm.RootWindowContainer.performSurfacePlacement(RootWindowContainer.java:756)
+12-15 08:06:46.898 W/WindowManager(  522): 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacementLoop(WindowSurfacePlacer.java:177)
+12-15 08:06:46.898 W/WindowManager(  522): 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:126)
+12-15 08:06:46.898 W/WindowManager(  522): 	at com.android.server.wm.WindowManagerService.relayoutWindow(WindowManagerService.java:2410)
+12-15 08:06:46.898 W/WindowManager(  522): 	at com.android.server.wm.Session.relayout(Session.java:249)
+12-15 08:06:46.898 W/WindowManager(  522): 	at android.view.IWindowSession$Stub.onTransact(IWindowSession.java:701)
+12-15 08:06:46.898 W/WindowManager(  522): 	at com.android.server.wm.Session.onTransact(Session.java:178)
+12-15 08:06:46.898 W/WindowManager(  522): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-15 08:06:46.898 W/WindowManager(  522): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-15 08:06:47.098 I/binder  (    0): undelivered transaction 1180540, process died.
+12-15 08:06:46.904 I/Zygote  (  338): Process 10648 exited due to signal 9 (Killed)
+12-15 08:06:46.904 I/BpBinder(  402): onLastStrongRef automatically unlinking death recipients: 
+12-15 08:06:46.906 I/Zygote  (  994): Process 10688 exited due to signal 9 (Killed)
+12-15 08:06:47.099 I/binder  (    0): undelivered transaction 1180541, process died.
+12-15 08:06:46.932 D/CarrierSvcBindHelper( 1063): onHandleForceStop: [com.agastyaray.asha]
+12-15 08:06:46.934 I/WindowManager(  522): WIN DEATH: Window{c530671 u0 com.agastyaray.asha/com.agastyaray.asha.MainActivity}
+12-15 08:06:46.934 W/InputManager-JNI(  522): Input channel object 'c530671 com.agastyaray.asha/com.agastyaray.asha.MainActivity (client)' was disposed without first being removed with the input manager!
+12-15 08:06:46.951 D/ConnectivityService(  522): releasing NetworkRequest [ REQUEST id=194, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.agastyaray.asha UnderlyingNetworks: Null] ] (release request)
+12-15 08:06:46.962 I/ImeTracker(  522): com.agastyaray.asha:99d48456: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-15 08:06:46.962 I/ImeTracker(  522): com.agastyaray.asha:99d48456: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-15 08:06:46.972 V/ActivityManager(  522): Got obituary of 10648:com.agastyaray.asha
+12-15 08:06:46.973 V/WindowManager(  522): Unknown focus tokens, dropping reportFocusChanged
+12-15 08:06:46.974 D/DisplayManagerService(  522): Drop pending events for gone uid 99006
+12-15 08:06:46.981 D/CarrierSvcBindHelper( 1063): No carrier app for: 0
+12-15 08:06:46.982 I/GsaVoiceInteractionSrv( 1666): Handling ACTION_START_HOTWORD
+12-15 08:06:46.983 I/GsaVoiceInteractionSrv( 1666): disregardVoiceMatch: false
+12-15 08:06:46.983 I/GsaVoiceInteractionSrv( 1666): Cannot start hotword, hotword has been explicitly disabled.
+12-15 08:06:46.988 D/ActivityManager(  522): freezing 9242 android.process.media
+12-15 08:06:46.992 D/KernelCpuUidUserSysTimeReader(  522): Removing uids 99002-99002
+12-15 08:06:47.002 D/ConditionProviders.SCP(  522): onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-15 08:06:47.003 D/ActivityManager(  522): freezing 9211 com.google.android.documentsui
+12-15 08:06:47.003 D/ConditionProviders.SCP(  522): evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Tue Dec 15 08:10:00 GMT+05:30 2026 (1797302400154)}], now=Tue Dec 15 08:06:47 GMT+05:30 2026 (1797302207003), nextUserAlarmTime=Thu Jan 01 05:30:00 GMT+05:30 1970 (0)
+12-15 08:06:47.003 D/ConditionProviders.SCP(  522): notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-15 08:06:47.006 D/ConditionProviders.SCP(  522): Scheduling evaluate for Tue Dec 15 22:00:00 GMT+05:30 2026 (1797352200000), in +13h53m12s997ms, now=Tue Dec 15 08:06:47 GMT+05:30 2026 (1797302207003)
+12-15 08:06:47.007 D/ColorDisplayService(  522): Setting saturation level: 100
+12-15 08:06:47.008 D/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0
+12-15 08:06:47.009 V/WallpaperService(  837): Setting wallpaper dimming: 0
+12-15 08:06:47.025 I/AiAiEcho( 1700): Predicting[0]: 
+12-15 08:06:47.025 D/ActivityManager(  522): freezing 9082 com.android.chrome
+12-15 08:06:47.026 I/AiAiEcho( 1700): EchoTargets: 
+12-15 08:06:47.026 I/AiAiEcho( 1700): Filtered by AiAi flag check: 
+12-15 08:06:47.027 I/AiAiEcho( 1700): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 08:06:47.029 I/AiAiEcho( 1700): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 08:06:47.030 W/AppSearchIcing(  522): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-15 08:06:47.049 D/OneSearchSuggestProvider( 5355): Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=z1{delegate=s1{logId=33, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=X1.T@713677a
+12-15 08:06:47.055 V/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0 took to complete: 47ms
+12-15 08:06:47.055 D/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0
+12-15 08:06:47.056 D/ColorDisplayService(  522): GlobalSaturationTintController Animation cancelled: false to matrix: 
+12-15 08:06:47.056 D/ColorDisplayService(  522):        1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 min matrix coefficients: 
+12-15 08:06:47.056 D/ColorDisplayService(  522):        1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 max matrix coefficients: 
+12-15 08:06:47.056 D/ColorDisplayService(  522):        1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000
+12-15 08:06:47.060 I/AiAiEcho( 1700): Predicting[0]: 
+12-15 08:06:47.060 I/AiAiEcho( 1700): EchoTargets: 
+12-15 08:06:47.060 I/AiAiEcho( 1700): Filtered by AiAi flag check: 
+12-15 08:06:47.060 V/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0 took to complete: 5ms
+12-15 08:06:47.061 I/AiAiEcho( 1700): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 08:06:47.061 I/AiAiEcho( 1700): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 08:06:47.062 V/WindowManager(  522): Sent Transition #28 createdAt=12-15 08:06:46.871 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=15 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.agastyaray.asha cmp=com.agastyaray.asha/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.agastyaray.asha/com.agastyaray.asha.MainActivity} numActivities=0 lastActiveTime=879295 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{c358d4e Task{2271e87 #15 type=standard A=10193:com.agastyaray.asha}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-15 08:06:47.062 V/WindowManager(  522):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-15 08:06:47.062 V/WindowManager(  522):     info={id=28 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{c358d4e Task{2271e87 #15 type=standard A=10193:com.agastyaray.asha}}} m=CLOSE f=NONE leash=Surface(name=Task=15)/@0xb192838 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{a87e4e8 Task{7ebbc62 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x546c8e6 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{15a4fbc token=android.os.Binder@326afaf})/@0x1f360cf sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-15 08:06:47.063 V/WindowManagerShell(  837): onTransitionReady android.os.BinderProxy@1518c7c: {id=28 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9efdc37} m=CLOSE f=NONE leash=Surface(name=Task=15)/@0xf3c455b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@9c3b5a4} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x92d71f8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{15a4fbc token=android.os.Binder@326afaf})/@0xee346d1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-15 08:06:47.063 V/WindowManagerShell(  837): Playing animation for (#28)android.os.BinderProxy@1518c7c@0
+12-15 08:06:47.063 V/WindowManagerShell(  837):  try handler com.android.wm.shell.transition.DefaultMixedHandler@3024d3
+12-15 08:06:47.064 V/WindowManagerShell(  837):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@dea2810
+12-15 08:06:47.064 V/WindowManagerShell(  837):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@1481f09
+12-15 08:06:47.064 V/WindowManagerShell(  837):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@f20250e
+12-15 08:06:47.064 V/ShellRecents(  837): RecentsTransitionHandler.startAnimation: no controller found
+12-15 08:06:47.064 V/WindowManagerShell(  837):  try handler com.android.wm.shell.pip.PipTransition@2ce3b2f
+12-15 08:06:47.064 V/WindowManagerShell(  837):  try handler com.android.wm.shell.splitscreen.StageCoordinator@d31b53c
+12-15 08:06:47.064 V/WindowManagerShell(  837):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@bcaa2c5
+12-15 08:06:47.064 V/WindowManagerShell(  837): Transition doesn't have explicit remote, search filters for match for {id=28 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9efdc37} m=CLOSE f=NONE leash=Surface(name=Task=15)/@0xf3c455b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@9c3b5a4} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x92d71f8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{15a4fbc token=android.os.Binder@326afaf})/@0xee346d1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-15 08:06:47.065 V/WindowManagerShell(  837):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@b849b32, appThread = android.app.IApplicationThread$Stub$Proxy@96b8083, debugName = LauncherToDream }}
+12-15 08:06:47.065 V/WindowManagerShell(  837):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@c3fd200, appThread = android.app.IApplicationThread$Stub$Proxy@5289a39, debugName = QuickstepLaunchHome }}
+12-15 08:06:47.065 V/WindowManagerShell(  837):  Delegate animation for #28 to null
+12-15 08:06:47.065 V/WindowManagerShell(  837):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@f9fc7e6
+12-15 08:06:47.065 V/WindowManagerShell(  837): start default transition animation, info = {id=28 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9efdc37} m=CLOSE f=NONE leash=Surface(name=Task=15)/@0xf3c455b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@9c3b5a4} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x92d71f8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{15a4fbc token=android.os.Binder@326afaf})/@0xee346d1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-15 08:06:47.070 V/WindowManagerShell(  837): loadAnimation: anim=android.view.animation.AnimationSet@a2e3ec2 animAttr=0x10 type=CLOSE isEntrance=true
+12-15 08:06:47.070 V/WindowManagerShell(  837): loadAnimation: anim=android.view.animation.AnimationSet@486ff09 animAttr=0x11 type=CLOSE isEntrance=false
+12-15 08:06:47.073 V/WindowManagerShell(  837):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@f9fc7e6
+12-15 08:06:47.085 I/A       ( 1757): Created gRPC endpoint to "search" for service class com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService
+12-15 08:06:47.086 V/WindowManagerShell(  837): Transition animation finished (aborted=false), notifying core (#28)android.os.BinderProxy@1518c7c@0
+12-15 08:06:47.087 V/WindowManager(  522): Finish Transition #28: created at 12-15 08:06:46.871 collect-started=0.021ms request-sent=0.074ms started=20.171ms ready=20.158ms sent=182.663ms finished=216.357ms
+12-15 08:06:47.093 W/WindowManager(  522): Exception thrown during dispatchAppVisibility Window{c530671 u0 com.agastyaray.asha/com.agastyaray.asha.MainActivity EXITING}
+12-15 08:06:47.093 W/WindowManager(  522): android.os.DeadObjectException
+12-15 08:06:47.093 W/WindowManager(  522): 	at android.os.BinderProxy.transactNative(Native Method)
+12-15 08:06:47.093 W/WindowManager(  522): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-15 08:06:47.093 W/WindowManager(  522): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:546)
+12-15 08:06:47.093 W/WindowManager(  522): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3271)
+12-15 08:06:47.093 W/WindowManager(  522): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1221)
+12-15 08:06:47.093 W/WindowManager(  522): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:409)
+12-15 08:06:47.093 W/WindowManager(  522): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-15 08:06:47.093 W/WindowManager(  522): 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5637)
+12-15 08:06:47.093 W/WindowManager(  522): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-15 08:06:47.093 W/WindowManager(  522): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-15 08:06:47.093 W/WindowManager(  522): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-15 08:06:47.093 W/WindowManager(  522): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-15 08:06:47.093 W/WindowManager(  522): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-15 08:06:47.093 W/WindowManager(  522): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-15 08:06:47.093 W/WindowManager(  522): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-15 08:06:47.093 W/WindowManager(  522): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-15 08:06:47.095 I/Process (  522): Sending signal. PID: 10648 SIG: 9
+12-15 08:06:47.101 I/ImeTracker(  522): com.google.android.apps.nexuslauncher:a02c3b59: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-15 08:06:47.102 I/ImeTracker(  522): com.google.android.apps.nexuslauncher:a02c3b59: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-15 08:06:47.103 V/WindowManagerShell(  837): Track 0 became idle
+12-15 08:06:47.103 V/WindowManagerShell(  837): All active transition animations finished
+12-15 08:06:47.104 W/PageIndicator(  837): Total number of pages invalid: 0. Assuming 1 page.
+12-15 08:06:47.104 D/Tonal   (  837): Tonal Palette - index: 4. Main color: ff343e65
+12-15 08:06:47.104 D/Tonal   (  837): Colors: ff0b0c16, ff141627, ff1d2138, ff272d4c, ff343e65, ff41477e, ff4e5597, ff8184a4, ff898cc3, ff9e9ecd, ffb7b6d9, ffd9d7eb, ffefeef7
+12-15 08:06:47.105 D/Tonal   (  837): Gradients: 
+12-15 08:06:47.105 D/Tonal   (  837): 	Normal GradientColors(ff343e65, ff343e65)
+12-15 08:06:47.105 D/Tonal   (  837): 	Dark GradientColors(ff272d4c, ff272d4c)
+12-15 08:06:47.105 D/Tonal   (  837): 	Extra dark: GradientColors(ff1d2138, ff1d2138)
+12-15 08:06:47.111 W/ActivityManager(  522): setHasOverlayUi called on unknown pid: 10648
+12-15 08:06:47.152 I/GoogleInputMethodService( 1552): GoogleInputMethodService.onFinishInput():3227 
+12-15 08:06:47.157 I/GoogleInputMethodService( 1552): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-15 08:06:47.157 I/GoogleInputMethodService( 1552): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=0 fieldName=null extras=null}, false)
+12-15 08:06:47.157 I/GoogleInputMethodService( 1552): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-15 08:06:47.157 I/GoogleInputMethodService( 1552): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-15 08:06:47.192 E/BpTransactionCompletedListener(  402): Failed to transact (-32)
+12-15 08:06:47.244 D/CompatibilityChangeReporter(  522): Compat change id reported: 244637991; UID 10206; state: ENABLED
+12-15 08:06:47.244 D/CompatibilityChangeReporter(  522): Compat change id reported: 265464455; UID 10193; state: DISABLED
+12-15 08:06:47.245 D/CompatibilityChangeReporter(  522): Compat change id reported: 265452344; UID 10193; state: DISABLED
+12-15 08:06:47.245 D/CompatibilityChangeReporter(  522): Compat change id reported: 266124927; UID 10193; state: DISABLED
+12-15 08:06:47.245 D/CompatibilityChangeReporter(  522): Compat change id reported: 265451093; UID 10193; state: DISABLED
+12-15 08:06:47.245 D/CompatibilityChangeReporter(  522): Compat change id reported: 265456536; UID 10193; state: DISABLED
+12-15 08:06:47.245 D/CompatibilityChangeReporter(  522): Compat change id reported: 255940284; UID 10193; state: DISABLED
+12-15 08:06:47.245 D/CompatibilityChangeReporter(  522): Compat change id reported: 236283604; UID 10193; state: DISABLED
+12-15 08:06:47.245 D/CompatibilityChangeReporter(  522): Compat change id reported: 263959004; UID 10193; state: DISABLED
+12-15 08:06:47.245 D/CompatibilityChangeReporter(  522): Compat change id reported: 264304459; UID 10193; state: DISABLED
+12-15 08:06:47.245 D/CompatibilityChangeReporter(  522): Compat change id reported: 264301586; UID 10193; state: DISABLED
+12-15 08:06:47.245 D/CompatibilityChangeReporter(  522): Compat change id reported: 254631730; UID 10193; state: DISABLED
+12-15 08:06:47.246 D/CompatibilityChangeReporter(  522): Compat change id reported: 273509367; UID 10193; state: DISABLED
+12-15 08:06:47.246 D/CompatibilityChangeReporter(  522): Compat change id reported: 263259275; UID 10193; state: DISABLED
+12-15 08:06:47.246 D/CompatibilityChangeReporter(  522): Compat change id reported: 174042980; UID 10193; state: DISABLED
+12-15 08:06:47.246 D/CompatibilityChangeReporter(  522): Compat change id reported: 174042936; UID 10193; state: DISABLED
+12-15 08:06:47.246 D/CompatibilityChangeReporter(  522): Compat change id reported: 181136395; UID 10193; state: DISABLED
+12-15 08:06:47.246 D/CompatibilityChangeReporter(  522): Compat change id reported: 194480991; UID 10193; state: ENABLED
+12-15 08:06:47.294 D/CompatibilityChangeReporter(  522): Compat change id reported: 184838306; UID 10193; state: DISABLED
+12-15 08:06:47.295 D/CompatibilityChangeReporter(  522): Compat change id reported: 185004937; UID 10193; state: DISABLED
+12-15 08:06:47.296 V/SplashScreenExceptionList(  522): SplashScreen checking exception for package com.agastyaray.asha (target sdk:35) -> false
+12-15 08:06:47.297 D/CompatibilityChangeReporter(  522): Compat change id reported: 205907456; UID 10193; state: ENABLED
+12-15 08:06:47.382 D/TileServices(  837): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.screen.ui.GrayscaleTileService}(0)
+12-15 08:06:47.383 W/Looper  (  522): Slow dispatch took 107ms android.ui h=com.android.server.wm.DisplayPolicy$PolicyHandler c=com.android.server.wm.DisplayPolicy$2$$ExternalSyntheticLambda0@80d69df m=0
+12-15 08:06:47.388 D/CompatibilityChangeReporter(  522): Compat change id reported: 194833441; UID 10193; state: ENABLED
+12-15 08:06:47.389 I/ActivityTaskManager(  522): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.agastyaray.asha cmp=com.agastyaray.asha/.MainActivity} with LAUNCH_SINGLE_TASK from uid 10206 (BAL_ALLOW_PERMISSION) result code=0
+12-15 08:06:47.389 W/system_server(  522): Long monitor contention with owner binder:522_1E (2518) at com.android.server.wm.StartingSurfaceController$StartingSurface com.android.server.wm.StartingSurfaceController.createSplashScreenStartingSurface(com.android.server.wm.ActivityRecord, int)(StartingSurfaceController.java:87) waiters=0 in void com.android.server.wm.WindowAnimator.lambda$new$1(long) for 113ms
+12-15 08:06:47.394 D/CompatibilityChangeReporter(  522): Compat change id reported: 135634846; UID 10193; state: DISABLED
+12-15 08:06:47.394 V/WindowManagerShell(  837): Transition requested: android.os.BinderProxy@138e41a TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.agastyaray.asha cmp=com.agastyaray.asha/.MainActivity } baseActivity=ComponentInfo{com.agastyaray.asha/com.agastyaray.asha.MainActivity} topActivity=ComponentInfo{com.agastyaray.asha/com.agastyaray.asha.MainActivity} origActivity=null realActivity=ComponentInfo{com.agastyaray.asha/com.agastyaray.asha.MainActivity} numActivities=1 lastActiveTime=897607 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@d53b4b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{9dd4928 com.agastyaray.asha.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-15 08:06:47.394 D/CompatibilityChangeReporter(  522): Compat change id reported: 177438394; UID 10193; state: DISABLED
+12-15 08:06:47.394 D/CompatibilityChangeReporter(  522): Compat change id reported: 135772972; UID 10193; state: DISABLED
+12-15 08:06:47.394 D/CompatibilityChangeReporter(  522): Compat change id reported: 135754954; UID 10193; state: ENABLED
+12-15 08:06:47.400 E/system_server(  522): updateValue is called with a value {0, 0, 0, 0}, which is lower than the previous value {763, 0, 404, 0}
+12-15 08:06:47.403 E/OpenGLRenderer(  837): Unable to match the desired swap behavior.
+12-15 08:06:47.404 D/CompatibilityChangeReporter(  522): Compat change id reported: 143937733; UID 10193; state: ENABLED
+12-15 08:06:47.412 D/SplashScreenView(  837): Build android.window.SplashScreenView{aba4127 V.E...... ......ID 0,0-0,0}
+12-15 08:06:47.412 D/SplashScreenView(  837): Icon: view: null drawable: null size: 0
+12-15 08:06:47.412 D/SplashScreenView(  837): Branding: view: android.view.View{c51cfd4 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-15 08:06:47.413 W/AccessibilityManagerService(  522):  wait for adding window timeout: 145
+12-15 08:06:47.419 I/BpBinder(  402): onLastStrongRef automatically unlinking death recipients: 
+12-15 08:06:47.420 D/Zygote  (  338): Forked child process 11136
+12-15 08:06:47.440 I/ActivityManager(  522): Start proc 11136:com.agastyaray.asha/u0a193 for next-top-activity {com.agastyaray.asha/com.agastyaray.asha.MainActivity}
+12-15 08:06:47.449 I/ndroid.systemui(  837): Background young concurrent copying GC freed 171356(7631KB) AllocSpace objects, 5(100KB) LOS objects, 19% free, 28MB/35MB, paused 48us,33us total 425.271ms
+12-15 08:06:47.579 D/CompatibilityChangeReporter(  522): Compat change id reported: 265195908; UID 10193; state: ENABLED
+12-15 08:06:47.631 I/agastyaray.asha(11136): Late-enabling -Xcheck:jni
+12-15 08:06:47.643 I/GsaVoiceInteractionSrv( 1666): Handling ACTION_STOP_HOTWORD
+12-15 08:06:47.643 D/CompatibilityChangeReporter(  522): Compat change id reported: 168419799; UID 10193; state: DISABLED
+12-15 08:06:47.648 D/CompatibilityChangeReporter(  522): Compat change id reported: 273564678; UID 10193; state: DISABLED
+12-15 08:06:47.654 D/SearchTargetUtil( 5355):  query= size=15
+12-15 08:06:47.654 D/SearchTargetUtil( 5355): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=future crypto rankings vs ethereum,group_id=web307103,response_id=bb7dbd10-937a-4327-bf8b-01a117a5b9b6,support_query_builder=false,} searchAction=future crypto rankings vs ethereum searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: e1d33843-02e3-47b7-a1f7-876c308eb638
+12-15 08:06:47.656 D/SearchTargetUtil( 5355): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=padres infielder retires at 27,group_id=web307103,response_id=bb7dbd10-937a-4327-bf8b-01a117a5b9b6,support_query_builder=false,} searchAction=padres infielder retires at 27 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 0b7c46d5-32f6-4364-8fc4-598e0bd23e3f
+12-15 08:06:47.656 D/SearchTargetUtil( 5355): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=mcdonalds anime uno cards,group_id=web307103,response_id=bb7dbd10-937a-4327-bf8b-01a117a5b9b6,support_query_builder=false,} searchAction=mcdonalds anime uno cards searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 3b9670a7-3d4a-4a38-9f94-2cb5fa7bff60
+12-15 08:06:47.656 D/SearchTargetUtil( 5355): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=battlestate escape from tarkov downtime,group_id=web307103,response_id=bb7dbd10-937a-4327-bf8b-01a117a5b9b6,support_query_builder=false,} searchAction=battlestate escape from tarkov downtime searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 59d97425-504d-4ac3-ac71-2021227c1bfe
+12-15 08:06:47.657 D/SearchTargetUtil( 5355): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=83rd street stone harbor fire,group_id=web307103,response_id=bb7dbd10-937a-4327-bf8b-01a117a5b9b6,support_query_builder=false,} searchAction=83rd street stone harbor fire searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 294577d7-b321-400d-9660-38b9b6f61412
+12-15 08:06:47.657 D/SearchTargetUtil( 5355): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=honolulu marathon route,group_id=web307103,response_id=bb7dbd10-937a-4327-bf8b-01a117a5b9b6,support_query_builder=false,} searchAction=honolulu marathon route searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 2d8994e7-9118-494e-9ae8-93ddef66b9ef
+12-15 08:06:47.657 D/SearchTargetUtil( 5355): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=wednesday season 3,group_id=web307103,response_id=bb7dbd10-937a-4327-bf8b-01a117a5b9b6,support_query_builder=false,} searchAction=wednesday season 3 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 61adee1d-339f-4a9a-8b33-741f69bace14
+12-15 08:06:47.657 D/SearchTargetUtil( 5355): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=instagram outages,group_id=web307103,response_id=bb7dbd10-937a-4327-bf8b-01a117a5b9b6,support_query_builder=false,} searchAction=instagram outages searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: ba90beec-3b1d-49dc-aa41-7936b9337b23
+12-15 08:06:47.658 D/SearchTargetUtil( 5355): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=pragmata capcom qa feedback,group_id=web307103,response_id=bb7dbd10-937a-4327-bf8b-01a117a5b9b6,support_query_builder=false,} searchAction=pragmata capcom qa feedback searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 97df2cd9-b937-4fda-b2c2-6b33569e04d2
+12-15 08:06:47.658 D/SearchTargetUtil( 5355): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=falun gong shen yun,group_id=web307103,response_id=bb7dbd10-937a-4327-bf8b-01a117a5b9b6,support_query_builder=false,} searchAction=falun gong shen yun searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: fd977778-61bf-41fc-8a7b-3e51990d83ff
+12-15 08:06:47.658 D/SearchTargetUtil( 5355): layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHwAAAA0CAMAAAB/y6yNAAAAnFBMVEX///89GVszAFTq5e4mAEswAFIsAFAoAE06E1k7FVnd1+M4D1c3DVc2CVbp5ez5+PrMxtJSOGuRgKDz8PXVztu/tshlTXuil61+bo6MfptyYYVHKmJdQ3WjlrBMJmiqnrW3rMGZjaZRMmuJeJlEImEAADtzXIiHc5h6ZY3e2+JFHWM/Dl9kRnwdAEeZiaiwqLlnU3wAADUTAEIIAD5smkBhAAAHsElEQVRYhb2ZDXuiOBCAw0hCAklAAtgqCgJVsKf19v7/f7tJ0F1rabe7d9t5noUqCW9mMl9xCXkjuh7vlXn77M+Jid0tDxy1OuAt/jJ4vtf2tmN7vNbsoEmYfBl8AFoTEnbCz0lFxbPJnvXXkEND4lUEranBi4paCQ/y1cMXmT1ualJyjzZ4EZJFXIgD234Nm5DEf9hFnlCUQdfMy3IDAZr/iyQ+U09CV5wSrbUxRg95n30VnNR+UOSamKyuto/t9h1wnGRW/m9PjHcZGdZzqYACKGBr89cpeeNxs6OyEjW/kIOqv+qfD9IPQLnwUEQkBT21AS3Ce7iPT9EbeVB8VvskUPCJDTS9smQVQNFTiDoJiqavlUe4OGyefenR4pPwyhfsY9eNYxKmaYaBBry11h72Cs5bD1y+ewUP0BqznRTRJ/3R7OTHCcPs4oFT8BoR9VdLJ4c10TvWTMGJph59+RycxPpDtm4O5JGixUVU3nxrdzU/vtrbKzzeCLowOYZH8mI/Jy+nylUCjd/F+fYFZyXbbY7YOM+d4+p8sa1ndm6SJ2TIL1uhV+qZPLj9di5mbnnJ+l3NM5+lKRzRQD1QStV8wMX6bL9klHrJCaOGlppoHxoMjbqzYwS+zZRsXkvKR7OUygtmj4Bsb4FrXJddm5HYKWg58Vu43klPJUkgOgF+FRc0Aq6kWmmSM4+DUh6P8CY92BHN+NyQmuIAHMVOxBSy867wPRpc9rW97g0xmyM6edA+W38y+6yt7zS/eDsUJGFoqnaRnfD1+Sw7S+gtHNLkpDwBVYLRc4wdXHcc2nBWg2CZKSIPyu3Cvg/rGEpUdvbWGaLTc1E0TA7O6BDs7jRHzxAIRYMiXNqlUQE5ZuRww7tZzqICjbyUCsMkph6yEB5XVPY2a28VbBEeXeI05txSPXfFt9ivjJmtj2eXw2o/vdPcU4DSW48aQSFao7TSCZXkTD3guEeg1lc24gLH0GzskLkndwinlzalghE+ijhco7dmpVN5OKxPr+CwruvELSxhcom3LPC8YJRjnkzD0dLKjWD+XBeRulBis5c39Kg7aSdmTfts3fdte6D5LTwYvgfCCNe4oDwZxbyjea9kn41DQvMDTnIpvFvdAQ4oXdl3wCi6cITBb27h4R2cPAtwxqnxyTTc5AG3gUhMhf9uNH9l9pFvRdKgaCiuizbyR08zCa+YoE162gQquYFXt3Azl5zttn3g9/ENfE3v2U5Utw9jkzZCtnoeeeYjOGkp5wAcuuQ9zUnWgZCAkd7faG4OYgItWDnubNZhUGwB6iv87+PfP+BP384X73z2Ax92GAH50ze7oIdv/9idgONTYp6Odu16h+7mb/BFpvl2HL39NKW46K4wverxhRCVP2tkZ8nsJyMwJu/qoCmjKfjhmt1HuBLs+xf64xr1K5LB5I7DNbNUERaFRHmsHj/Pnvyn++7mt2U9DReeIwwF41gaXsCD9gK/dbj/KoV8G2nO2dHacbVitmytH7CELf8AnG621aTubLFtgqDIwowDxoNL4v83fLDROr3tNBh9vrLxwEs9DX/lf69d8V3HND/mvExnGT6vR96g3oXH1bKcn9fjq+J6eV6uSbVc2qFhujy3Q7hc5nG7XLrG5HG5tMkjt3NOl6y1nfa5seTa/sda5preX8HjHbbkoNjc0nTJlILgXAJDxMLHdobCAw0W8ZyCzSmmoCwkcevbObTLPoJ7UFllCGmsR8oph9vhGWP5sJKADmEahQl+ruzhesBs70mOh01seBZxGUUjPKIDaZlQ53YOcu60uSb3+zQrVqeCFqZya3MJ+w6egLDrH84R1tw189RC66zDzn/QHlfn0OiU3sMHLiQWaL2UrvCMDmVT6r3qAiJeuqUJTtdv4Y8Q9TlKqjAwy2hMBYkUMORUcOcj+O0tHIYXygs7Zw3cNem583ah7HHlrdhGA5ukY/YGjq0RNqrYH0suG9PwwA1xiAVV40Enpw7Ov8Nxj7FhoKCweRutZyE0JXs1vfmeetSb+K3mvRTdapQS4cxVKiwWMNh20Q2pLRwraHJ9gvDrHHcUCu1u0z4m9XTM4cM1marnW6ra71FXRCMPm2M0O17cqIbDAhfp9jfj/KBfqNyRG7GFTdmSmQTvwP0fkY1wuU+ttEmGCNvwrZvBBaTcZcNWWm83K85X1ZAXCh0OPVrwfMjKSJ7xRChgP2hdX0KN9Eo11j2G6VTn8U18C/ekbZ0hOGGoeXCYd9T28PEZ8BQC1MFxKUJQYBG3cDw1CKpoJIKakBQPFdG8Y6obs1ZydFmChO8EPL05rc2+wUUQHu9tKsFcUjsDMhUpf18w297WlEoJtLBmJ4mHHyII3Hu2RzsH2OWl8X7c0WF6z0V3c240bXqR1vbTWYspNb08z/vzMid527qEd1qeH7I10IX7gIeg9GJom3iX7X11yqb3/Cc/x8WTf1/Wg3mluqx6etx3mfZ2VfxG26RXbRiTENPecfj5aCvp/Z7bhMv5J2e/kh1Ah2c3dPb+kzOK170kpwe8wG/9DPkYQBRxwVn52V/MxM2ZTUSsq01pjwG/JdljA37QVJ+eUM1dmKK6ikVljWvu579j81GMPWz+yvis2pcd1pE0z5yXhX/0vzr+Bd9en/PAilLWAAAAAElFTkSuQmCC,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=premier league football,group_id=web307103,response_id=bb7dbd10-937a-4327-bf8b-01a117a5b9b6,support_query_builder=false,} searchAction=Premier League searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: beaf6f50-cfda-4565-9712-abc07cedecc3
+12-15 08:06:47.658 D/SearchTargetUtil( 5355): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=mtg nauctis commander decks,group_id=web307103,response_id=bb7dbd10-937a-4327-bf8b-01a117a5b9b6,support_query_builder=false,} searchAction=mtg nauctis commander decks searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 31de4906-cb1a-414b-adbd-a6a316f5b506
+12-15 08:06:47.658 D/SearchTargetUtil( 5355): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=electric hoverboard,group_id=web307103,response_id=bb7dbd10-937a-4327-bf8b-01a117a5b9b6,support_query_builder=false,} searchAction=electric hoverboard searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 16d5bcaf-0b3e-4f8e-a9d0-7902cb2d3bec
+12-15 08:06:47.658 D/SearchTargetUtil( 5355): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=geminids meteor showers,group_id=web307103,response_id=bb7dbd10-937a-4327-bf8b-01a117a5b9b6,support_query_builder=false,} searchAction=geminids meteor showers searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: b529946e-696c-433b-a54d-9987e4be47f3
+12-15 08:06:47.658 D/SearchTargetUtil( 5355): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=video games distract ai cyberattacks,group_id=web307103,response_id=bb7dbd10-937a-4327-bf8b-01a117a5b9b6,support_query_builder=false,} searchAction=video games distract ai cyberattacks searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 93637aad-09ae-4360-ae6e-e261f6e987f5
+12-15 08:06:47.687 I/agastyaray.asha(11136): Using CollectorTypeCC GC.
+12-15 08:06:47.709 E/HwDetectorWithState( 1666): a: 3
+12-15 08:06:47.720 W/agastyaray.asha(11136): Unexpected CPU variant for x86: x86_64.
+12-15 08:06:47.720 W/agastyaray.asha(11136): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-15 08:06:47.730 W/Looper  (  837): Slow dispatch took 55ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ShellExecutor$$ExternalSyntheticLambda1@b8c831e m=0
+12-15 08:06:47.732 D/CoreBackPreview(  522): Window{8e28918 u0 Splash Screen com.agastyaray.asha}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9756330, mPriority=0, mIsAnimationCallback=false}
+12-15 08:06:47.740 W/ActivityTaskManager(  522): takeTaskSnapshot: taskId=16 not found or not visible
+12-15 08:06:47.785 I/adbd    ( 3192): jdwp connection from 11136
+12-15 08:06:47.793 V/WindowManager(  522): Sent Transition #29 createdAt=12-15 08:06:47.246 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.agastyaray.asha cmp=com.agastyaray.asha/.MainActivity } baseActivity=ComponentInfo{com.agastyaray.asha/com.agastyaray.asha.MainActivity} topActivity=ComponentInfo{com.agastyaray.asha/com.agastyaray.asha.MainActivity} origActivity=null realActivity=ComponentInfo{com.agastyaray.asha/com.agastyaray.asha.MainActivity} numActivities=1 lastActiveTime=897607 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{3b8b965 Task{c432239 #16 type=standard A=10193:com.agastyaray.asha}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{741e63a com.agastyaray.asha.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-15 08:06:47.794 V/WindowManager(  522):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-15 08:06:47.795 V/WindowManager(  522):     info={id=29 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{3b8b965 Task{c432239 #16 type=standard A=10193:com.agastyaray.asha}}} m=OPEN f=NONE leash=Surface(name=Task=16)/@0x2540ba9 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{a87e4e8 Task{7ebbc62 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x546c8e6 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-15 08:06:47.800 V/WindowManagerShell(  837): onTransitionReady android.os.BinderProxy@138e41a: {id=29 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9d680cd} m=OPEN f=NONE leash=Surface(name=Task=16)/@0x357d7f6 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7217d82} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xe7817f7 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-15 08:06:47.800 V/WindowManagerShell(  837): Playing animation for (#29)android.os.BinderProxy@138e41a@0
+12-15 08:06:47.800 V/WindowManagerShell(  837):  try handler com.android.wm.shell.transition.DefaultMixedHandler@3024d3
+12-15 08:06:47.800 V/WindowManagerShell(  837):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@dea2810
+12-15 08:06:47.800 V/WindowManagerShell(  837):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@1481f09
+12-15 08:06:47.800 V/WindowManagerShell(  837):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@f20250e
+12-15 08:06:47.800 V/ShellRecents(  837): RecentsTransitionHandler.startAnimation: no controller found
+12-15 08:06:47.800 V/WindowManagerShell(  837):  try handler com.android.wm.shell.pip.PipTransition@2ce3b2f
+12-15 08:06:47.800 V/WindowManagerShell(  837):  try handler com.android.wm.shell.splitscreen.StageCoordinator@d31b53c
+12-15 08:06:47.800 V/WindowManagerShell(  837):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@bcaa2c5
+12-15 08:06:47.800 V/WindowManagerShell(  837): Transition doesn't have explicit remote, search filters for match for {id=29 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9d680cd} m=OPEN f=NONE leash=Surface(name=Task=16)/@0x357d7f6 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7217d82} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xe7817f7 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-15 08:06:47.800 V/WindowManagerShell(  837):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@b849b32, appThread = android.app.IApplicationThread$Stub$Proxy@96b8083, debugName = LauncherToDream }}
+12-15 08:06:47.801 V/WindowManagerShell(  837):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@c3fd200, appThread = android.app.IApplicationThread$Stub$Proxy@5289a39, debugName = QuickstepLaunchHome }}
+12-15 08:06:47.801 V/WindowManagerShell(  837):  Delegate animation for #29 to null
+12-15 08:06:47.801 V/WindowManagerShell(  837):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@f9fc7e6
+12-15 08:06:47.801 V/WindowManagerShell(  837): start default transition animation, info = {id=29 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9d680cd} m=OPEN f=NONE leash=Surface(name=Task=16)/@0x357d7f6 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7217d82} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xe7817f7 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-15 08:06:47.802 V/WindowManagerShell(  837): loadAnimation: anim=android.view.animation.AnimationSet@65cc4d0 animAttr=0x13 type=OPEN isEntrance=false
+12-15 08:06:47.802 V/WindowManagerShell(  837): loadAnimation: anim=android.view.animation.AnimationSet@5115dfc animAttr=0x12 type=OPEN isEntrance=true
+12-15 08:06:47.803 V/WindowManagerShell(  837):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@f9fc7e6
+12-15 08:06:47.807 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{998c2c7 dev.mobile.maestro/10206} BLOCKED
+12-15 08:06:47.821 V/WindowManagerShell(  837): Transition animation finished (aborted=false), notifying core (#29)android.os.BinderProxy@138e41a@0
+12-15 08:06:47.828 V/WindowManager(  522): Finish Transition #29: created at 12-15 08:06:47.246 collect-started=0.019ms request-sent=140.595ms started=153.693ms ready=524.013ms sent=538.181ms finished=581.883ms
+12-15 08:06:47.830 V/WindowManagerShell(  837): Track 0 became idle
+12-15 08:06:47.830 V/WindowManagerShell(  837): All active transition animations finished
+12-15 08:06:47.879 D/EGL_emulation(  837): app_time_stats: avg=29974.06ms min=29974.06ms max=29974.06ms count=1
+12-15 08:06:47.902 D/CompatibilityChangeReporter(11136): Compat change id reported: 171979766; UID 10193; state: ENABLED
+12-15 08:06:47.905 D/CompatibilityChangeReporter(11136): Compat change id reported: 242716250; UID 10193; state: ENABLED
+12-15 08:06:47.922 D/CompatibilityChangeReporter(  522): Compat change id reported: 170503758; UID 10193; state: ENABLED
+12-15 08:06:47.929 W/ziparchive(11136): Unable to open '/data/app/~~ZtYm_pgWd_Z0Dd6_zuy48g==/com.agastyaray.asha-m63En142P7TfNBwoW4ZurQ==/base.dm': No such file or directory
+12-15 08:06:47.932 W/ziparchive(11136): Unable to open '/data/app/~~ZtYm_pgWd_Z0Dd6_zuy48g==/com.agastyaray.asha-m63En142P7TfNBwoW4ZurQ==/base.dm': No such file or directory
+12-15 08:06:47.980 D/StatusBarIconController(  837): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-15 08:06:47.989 D/EGL_emulation(  837): app_time_stats: avg=18704.60ms min=18704.60ms max=18704.60ms count=1
+12-15 08:06:48.068 D/nativeloader(11136): Configuring clns-6 for other apk /data/app/~~ZtYm_pgWd_Z0Dd6_zuy48g==/com.agastyaray.asha-m63En142P7TfNBwoW4ZurQ==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~ZtYm_pgWd_Z0Dd6_zuy48g==/com.agastyaray.asha-m63En142P7TfNBwoW4ZurQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.agastyaray.asha
+12-15 08:06:48.074 V/GraphicsEnvironment(11136): Currently set values for:
+12-15 08:06:48.074 V/GraphicsEnvironment(11136):   angle_gl_driver_selection_pkgs=[]
+12-15 08:06:48.075 V/GraphicsEnvironment(11136):   angle_gl_driver_selection_values=[]
+12-15 08:06:48.077 V/GraphicsEnvironment(11136): ANGLE GameManagerService for com.agastyaray.asha: false
+12-15 08:06:48.077 V/GraphicsEnvironment(11136): com.agastyaray.asha is not listed in per-application setting
+12-15 08:06:48.077 V/GraphicsEnvironment(11136): Neither updatable production driver nor prerelease driver is supported.
+12-15 08:06:48.086 D/CompatibilityChangeReporter(11136): Compat change id reported: 183155436; UID 10193; state: ENABLED
+12-15 08:06:48.097 I/FirebaseApp(11136): Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-15 08:06:48.104 I/FirebaseInitProvider(11136): FirebaseApp initialization successful
+12-15 08:06:48.106 D/WM-WrkMgrInitializer(11136): Initializing WorkManager with default configuration.
+12-15 08:06:48.125 D/WM-PackageManagerHelper(11136): Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+12-15 08:06:48.125 D/WM-Schedulers(11136): Created SystemJobScheduler and enabled SystemJobService
+12-15 08:06:48.133 I/ActivityManager(  522): Flag disabled. Ignoring finishAttachApplication from uid: 10193. pid: 11136
+12-15 08:06:48.145 D/libEGL  (11136): loaded /vendor/lib64/egl/libEGL_emulation.so
+12-15 08:06:48.146 D/libEGL  (11136): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-15 08:06:48.147 D/libEGL  (11136): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-15 08:06:48.160 D/AppCompatDelegate(11136): Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-15 08:06:48.169 D/CompatibilityChangeReporter(11136): Compat change id reported: 160794467; UID 10193; state: ENABLED
+12-15 08:06:48.184 W/agastyaray.asha(11136): Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-15 08:06:48.189 I/WebViewFactory(11136): Loading com.google.android.webview version 113.0.5672.136 (code 567263637)
+12-15 08:06:48.192 W/ziparchive(11136): Unable to open '/data/app/~~WJa5JzqK0W7yIbEwO7zH_Q==/com.google.android.trichromelibrary_567263637-xE8AcQGFVBRTmaretmlj7g==/TrichromeLibrary.dm': No such file or directory
+12-15 08:06:48.192 W/ziparchive(11136): Unable to open '/data/app/~~WJa5JzqK0W7yIbEwO7zH_Q==/com.google.android.trichromelibrary_567263637-xE8AcQGFVBRTmaretmlj7g==/TrichromeLibrary.dm': No such file or directory
+12-15 08:06:48.192 W/agastyaray.asha(11136): Entry not found
+12-15 08:06:48.193 D/nativeloader(11136): Configuring clns-7 for other apk /data/app/~~WJa5JzqK0W7yIbEwO7zH_Q==/com.google.android.trichromelibrary_567263637-xE8AcQGFVBRTmaretmlj7g==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~EmELx7nFVYpcGD_RhmiUMA==/com.google.android.webview-5Ds_c7a6Or71GeA3wcZXmw==/lib/x86_64:/data/app/~~EmELx7nFVYpcGD_RhmiUMA==/com.google.android.webview-5Ds_c7a6Or71GeA3wcZXmw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~WJa5JzqK0W7yIbEwO7zH_Q==/com.google.android.trichromelibrary_567263637-xE8AcQGFVBRTmaretmlj7g==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{c0051ea com.android.cts.priv.ctsshim/10171} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{a145cdb com.google.android.youtube/10139} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{e89566a com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{8ca475b com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{b587378 com.google.android.onetimeinitializer/10126} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{ea7ea51 com.google.android.ext.shared/10100} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{1de6f36 com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{289a2b6 com.android.virtualmachine.res/10178} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{2f1ebb7 com.google.android.federatedcompute/10173} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{52710d com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{e9a48c2 com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{f9f0e3a dev.mobile.maestro.test/10207} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{1e846d3 com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{faca210 com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{e421109 com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{9482f0e com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{d5d4f24 com.android.htmlviewer/10116} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{8afda8d com.google.android.health.connect.backuprestore/10177} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{371b4c5 com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{d853442 com.google.android.apps.messaging/10130} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{4af8c53 com.google.android.soundpicker/10137} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{b5aa328 com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{6b23990 com.google.android.configupdater/10129} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{17f11e6 com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{872e327 com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{14ac9d4 com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{44eb77d com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{91a6672 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{9a08ac3 com.android.internal.emulation.pixel_4a/10011} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{974af40 com.android.internal.emulation.pixel_6a/10023} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{f944e79 com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{ca477be com.google.android.overlay.googlewebview/10049} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{998c2c7 dev.mobile.maestro/10206} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{ccc9289 com.google.android.hotspot2.osulogin/10190} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{6b6528e com.android.simappdialog/10112} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{7025935 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{72c51ca com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{b068f3b com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{9c9aaf com.android.camera2/10146} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{50c53b1 com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{c295ebc com.google.android.deskclock/10152} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{844e417 com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{9e2ce45 com.google.android.gm/10143} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{de179ed com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{6755022 com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{aa9aab3 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{5b26870 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{f68c7e9 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{3bc4c6e com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{18a3f0f com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{bad9b9c com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{ec9099a com.android.printspooler/10102} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{e64c17a com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{235bd2b com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{3a232cb com.android.dreams.basic/10104} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{ae88b21 com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{bed7b46 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{b8baaa8 com.google.android.as.oss/10122} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{2b7c234 com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{e6709c1 com.google.android.devicelockcontroller/10183} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{31e2566 com.google.android.dialer/10128} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{8f2a6a3 com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{328cda0 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-15 08:06:48.195 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{c67d59 com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{a8aad1e com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{ff09ff com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{bdd23cc com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{61f30a7 com.google.android.captiveportallogin/10115} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{444c954 com.android.musicfx/10089} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{19980fd com.google.android.apps.docs/10154} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{ad42e70 com.google.android.apps.maps/10155} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{45731f2 com.google.android.modulemetadata/10147} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{d843043 com.google.android.markup/10135} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{ab141f6 com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{ecf26c0 com.google.android.rkpdapp/10179} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{4822ff9 com.google.android.contacts/10153} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{1ea2064 com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{7e672cd com.google.android.overlay.googleconfig/10055} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{9a27b3e com.android.chrome/10150} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{22a7e93 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{baf8d9f com.google.android.apps.customization.pixel/10144} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{edfeeec com.google.android.tag/10082} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{1ca99ce com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{6acd2b5 com.google.android.partnersetup/10125} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{cc70d4a com.google.android.apps.wallpaper.nexus/10142} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{80964bb com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{c530dd8 com.google.android.nearby.halfsheet/10181} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{ac12d0b com.android.theme.font.notoserifsource/10066} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{aa4e531 com.google.android.safetycenter.resources/10186} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{9262e01 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{d0c14a6 com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{af0b416 com.google.android.connectivity.resources/10180} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{f486a94 com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{e5f9197 com.google.android.feedback/10162} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{ed72f84 com.google.android.printservice.recommendation/10109} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{631a36d com.google.android.apps.photos/10140} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{c0fb604 com.google.android.calendar/10145} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{63bfba2 com.google.android.documentsui/10098} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{2f99c39 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{ef7127e com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{24973df com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{80e782c com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{f81b033 com.google.mainline.telemetry/10151} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{9edd88a com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{859bff0 com.android.providers.partnerbookmarks/10101} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{600eb18 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{2959971 com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{a520969 com.google.mainline.adservices/10136} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{4022fee com.android.imsserviceentitlement/10117} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{f9d1c8f com.google.android.healthconnect.controller/10176} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{195bad com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{988eee2 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{ce2c273 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{bbe0530 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{a32eb1c com.android.bookmarkprovider/10113} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{c4b172e com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{89d12cf com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{1b6445c com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{e975365 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{6f5783a com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{8020ceb com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{ef8d325 com.google.android.settings.intelligence/10118} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{1ac77f7 com.google.android.projection.gearhead/10123} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{3e55cfa com.google.android.uwb.resources/10182} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{3068664 com.android.cts.ctsshim/10172} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{e58f2ab com.google.android.wifi.resources/10188} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{1119d08 com.google.android.wifi.dialog/10189} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{e887ca1 com.google.android.apps.wallpaper/10161} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{b9c4ec6 com.google.android.odad/10121} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{68ed492 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{a812e63 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{4b20e87 com.google.android.apps.youtube.music/10156} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{3a781b4 com.android.bluetoothmidiservice/10107} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{8c1a7de com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{d0f41dd com.google.android.cellbroadcastreceiver/10175} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{c17c8c com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{69cdfd5 android.auto_generated_rro_product__/10069} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{bc63ea com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{37e9152 com.google.android.inputmethod.latin/10141} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{34fd578 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-15 08:06:48.196 I/AppsFilter(  522): interaction: PackageSetting{4582c06 com.agastyaray.asha/10193} -> PackageSetting{4970c23 com.google.android.apps.restore/10120} BLOCKED
+12-15 08:06:48.197 D/nativeloader(11136): Configuring clns-8 for other apk /data/app/~~EmELx7nFVYpcGD_RhmiUMA==/com.google.android.webview-5Ds_c7a6Or71GeA3wcZXmw==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~EmELx7nFVYpcGD_RhmiUMA==/com.google.android.webview-5Ds_c7a6Or71GeA3wcZXmw==/lib/x86_64:/data/app/~~EmELx7nFVYpcGD_RhmiUMA==/com.google.android.webview-5Ds_c7a6Or71GeA3wcZXmw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~WJa5JzqK0W7yIbEwO7zH_Q==/com.google.android.trichromelibrary_567263637-xE8AcQGFVBRTmaretmlj7g==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-15 08:06:48.208 W/agastyaray.asha(11136): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-15 08:06:48.208 W/agastyaray.asha(11136): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-15 08:06:48.208 W/agastyaray.asha(11136): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-15 08:06:48.208 W/agastyaray.asha(11136): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-15 08:06:48.208 W/agastyaray.asha(11136): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-15 08:06:48.210 I/cr_WVCFactoryProvider(11136): Loaded version=113.0.5672.136 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-15 08:06:48.215 I/cr_VariationsUtils(11136): Failed reading seed file "/data/user/0/com.agastyaray.asha/app_webview/variations_seed_new"
+12-15 08:06:48.222 I/cr_LibraryLoader(11136): Successfully loaded native library
+12-15 08:06:48.223 I/cr_CachingUmaRecorder(11136): Flushed 8 samples from 8 histograms.
+12-15 08:06:48.227 I/cr_VariationsUtils(11136): Loaded seed with age 59600s
+12-15 08:06:48.229 D/CompatibilityChangeReporter(  522): Compat change id reported: 161145287; UID 10193; state: ENABLED
+12-15 08:06:48.236 D/CompatibilityChangeReporter(  522): Compat change id reported: 135634846; UID 99007; state: DISABLED
+12-15 08:06:48.237 D/CompatibilityChangeReporter(  522): Compat change id reported: 143937733; UID 10193; state: ENABLED
+12-15 08:06:48.241 D/Zygote  (  994): Forked child process 11178
+12-15 08:06:48.244 W/AccessibilityManagerService(  522):  wait for adding window timeout: 156
+12-15 08:06:48.245 I/ocessService0:0(11178): Using CollectorTypeCC GC.
+12-15 08:06:48.246 W/ocessService0:0(11178): Unexpected CPU variant for x86: x86_64.
+12-15 08:06:48.246 W/ocessService0:0(11178): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-15 08:06:48.247 E/ocessService0:0(11178): Not starting debugger since process cannot load the jdwp agent.
+12-15 08:06:48.256 I/ActivityManager(  522): Start proc 11178:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i7 for  {com.agastyaray.asha/org.chromium.content.app.SandboxedProcessService0:0}
+12-15 08:06:48.260 D/CompatibilityChangeReporter(11178): Compat change id reported: 171979766; UID 99007; state: ENABLED
+12-15 08:06:48.261 D/CompatibilityChangeReporter(11178): Compat change id reported: 242716250; UID 99007; state: ENABLED
+12-15 08:06:48.265 I/LoadedApk(11178): No resource references to update in package com.google.android.trichromelibrary
+12-15 08:06:48.266 I/cr_WebViewApkApp(11178): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-15 08:06:48.267 I/ActivityManager(  522): Flag disabled. Ignoring finishAttachApplication from uid: 99007. pid: 11178
+12-15 08:06:48.268 W/SystemServiceRegistry(11178): No service published for: virtualdevice
+12-15 08:06:48.268 I/cr_ChildProcessService(11178): Creating new ChildProcessService pid=11178
+12-15 08:06:48.328 D/ActivityManager(  522): sync unfroze 3079 com.google.android.webview:webview_service for 6
+12-15 08:06:48.333 D/CompatibilityChangeReporter(11136): Compat change id reported: 214741472; UID 10193; state: ENABLED
+12-15 08:06:48.335 D/CompatibilityChangeReporter(11136): Compat change id reported: 171228096; UID 10193; state: ENABLED
+12-15 08:06:48.339 D/ConnectivityService(  522): requestNetwork for uid/pid:10193/11136 activeRequest: null callbackRequest: 196 [NetworkRequest [ REQUEST id=197, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.agastyaray.asha UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-15 08:06:48.341 D/ConnectivityService(  522): NetReassign [197 : null → 100] [c 1] [a 0] [i 1]
+12-15 08:06:48.342 D/WifiNetworkFactory(  522): got request NetworkRequest [ REQUEST id=197, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.agastyaray.asha UnderlyingNetworks: Null] ]
+12-15 08:06:48.342 D/UntrustedWifiNetworkFactory(  522): got request NetworkRequest [ REQUEST id=197, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.agastyaray.asha UnderlyingNetworks: Null] ]
+12-15 08:06:48.342 D/OemPaidWifiNetworkFactory(  522): got request NetworkRequest [ REQUEST id=197, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.agastyaray.asha UnderlyingNetworks: Null] ]
+12-15 08:06:48.342 D/MultiInternetWifiNetworkFactory(  522): got request NetworkRequest [ REQUEST id=197, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.agastyaray.asha UnderlyingNetworks: Null] ]
+12-15 08:06:48.344 D/ConnectivityService(  522): NetReassign [no changes] [c 1] [a 1] [i 1]
+12-15 08:06:48.352 D/AutofillManager(11136): Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-15 08:06:48.360 D/Capacitor(11136): Starting BridgeActivity
+12-15 08:06:48.373 D/Capacitor(11136): Registering plugin instance: CapacitorCookies
+12-15 08:06:48.376 D/Capacitor(11136): Registering plugin instance: WebView
+12-15 08:06:48.378 D/Capacitor(11136): Registering plugin instance: CapacitorHttp
+12-15 08:06:48.380 D/Capacitor(11136): Registering plugin instance: AshaNative
+12-15 08:06:48.385 D/Capacitor(11136): Registering plugin instance: App
+12-15 08:06:48.387 D/Capacitor(11136): Registering plugin instance: Geolocation
+12-15 08:06:48.427 W/Capacitor(11136): Unable to read file at path public/plugins
+12-15 08:06:48.430 D/Capacitor(11136): Loading app at https://localhost
+12-15 08:06:48.437 W/cr_media(11136): BLUETOOTH_CONNECT permission is missing.
+12-15 08:06:48.437 W/cr_media(11136): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-15 08:06:48.444 I/cr_LibraryLoader(11178): Successfully loaded native library
+12-15 08:06:48.444 I/cr_CachingUmaRecorder(11178): Flushed 2 samples from 2 histograms.
+12-15 08:06:48.446 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:48.447 D/Maestro (10980): Requesting view hierarchy
+12-15 08:06:48.450 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:48.450 D/Capacitor(11136): App started
+12-15 08:06:48.451 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:48.452 W/WindowOnBackDispatcher(11136): OnBackInvokedCallback is not enabled for the application.
+12-15 08:06:48.452 W/WindowOnBackDispatcher(11136): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-15 08:06:48.453 D/Capacitor/AppPlugin(11136): Firing change: true
+12-15 08:06:48.453 W/UiDevice(10980): Active window root not found.
+12-15 08:06:48.454 V/Capacitor/AppPlugin(11136): Notifying listeners for event appStateChange
+12-15 08:06:48.454 D/Capacitor/AppPlugin(11136): No listeners found for event appStateChange
+12-15 08:06:48.462 D/Capacitor(11136): App resumed
+12-15 08:06:48.462 W/SystemServiceRegistry(11178): No service published for: uimode
+12-15 08:06:48.465 D/CompatibilityChangeReporter(11136): Compat change id reported: 237531167; UID 10193; state: DISABLED
+12-15 08:06:48.465 W/OpenGLRenderer(11136): Unknown dataspace 0
+12-15 08:06:48.485 D/Capacitor(11136): Handling local request: https://localhost/
+12-15 08:06:48.516 I/FontLog ( 6511): Received query name=Google Sans&weight=700&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-15 08:06:48.517 D/CompatibilityChangeReporter(11136): Compat change id reported: 193247900; UID 10193; state: ENABLED
+12-15 08:06:48.517 I/FontLog ( 6511): Query [name=Google Sans&weight=700&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-15 08:06:48.518 I/FontLog ( 6511): Fetch {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-15 08:06:48.520 D/CoreBackPreview(  522): Window{34efcf8 u0 com.agastyaray.asha/com.agastyaray.asha.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d600e09, mPriority=0, mIsAnimationCallback=false}
+12-15 08:06:48.527 I/FontLog ( 6511): Pulling font file for id = 38, cache size = 8 [CONTEXT service_id=132 ]
+12-15 08:06:48.548 I/FontLog ( 6511): Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-15 08:06:48.549 I/FontLog ( 6511): Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-15 08:06:48.549 W/OpenGLRenderer(11136): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-15 08:06:48.551 I/FontLog ( 6511): Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-15 08:06:48.576 I/FontLog ( 6511): Pulling font file for id = 39, cache size = 7 [CONTEXT service_id=132 ]
+12-15 08:06:48.584 I/FontLog ( 6511): Received query name=Google Sans&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-15 08:06:48.584 I/FontLog ( 6511): Query [name=Google Sans&weight=400&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-15 08:06:48.585 I/FontLog ( 6511): Font PFD returned from cache for {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-15 08:06:48.585 I/FontLog ( 6511): Fetch {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-15 08:06:48.587 I/FontLog ( 6511): Pulling font file for id = 40, cache size = 8 [CONTEXT service_id=132 ]
+12-15 08:06:48.795 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-15 08:06:48.600 I/FontLog ( 6511): Received query name=Google Sans&weight=500&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-15 08:06:48.604 I/FontLog ( 6511): Query [name=Google Sans&weight=500&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-15 08:06:48.605 I/hwservicemanager(  135): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-15 08:06:48.605 I/FontLog ( 6511): Font PFD returned from cache for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-15 08:06:48.607 I/FontLog ( 6511): Fetch {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-15 08:06:48.608 I/Gralloc4(11136): mapper 4.x is not supported
+12-15 08:06:48.610 D/Maestro (10980): View hierarchy received in 163 ms
+12-15 08:06:48.613 I/FontLog ( 6511): Pulling font file for id = 41, cache size = 9 [CONTEXT service_id=132 ]
+12-15 08:06:48.634 I/SQLiteConnectionPool( 6511): The connection pool for /data/user/0/com.google.android.gms/databases/metadata.db has been closed but there are still 1 connections in use.  They will be closed as they are released back to the pool.
+12-15 08:06:48.635 W/FontLog ( 6511): Error updating last accessed time for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false}. [CONTEXT service_id=132 ]
+12-15 08:06:48.635 W/FontLog ( 6511): java.lang.IllegalStateException: Cannot perform this operation because the connection pool has been closed.
+12-15 08:06:48.635 W/FontLog ( 6511): 	at android.database.sqlite.SQLiteConnectionPool.throwIfClosedLocked(SQLiteConnectionPool.java:1096)
+12-15 08:06:48.635 W/FontLog ( 6511): 	at android.database.sqlite.SQLiteConnectionPool.waitForConnection(SQLiteConnectionPool.java:787)
+12-15 08:06:48.635 W/FontLog ( 6511): 	at android.database.sqlite.SQLiteConnectionPool.acquireConnection(SQLiteConnectionPool.java:392)
+12-15 08:06:48.635 W/FontLog ( 6511): 	at android.database.sqlite.SQLiteSession.acquireConnection(SQLiteSession.java:896)
+12-15 08:06:48.635 W/FontLog ( 6511): 	at android.database.sqlite.SQLiteSession.executeForChangedRowCount(SQLiteSession.java:754)
+12-15 08:06:48.635 W/FontLog ( 6511): 	at android.database.sqlite.SQLiteStatement.executeUpdateDelete(SQLiteStatement.java:67)
+12-15 08:06:48.635 W/FontLog ( 6511): 	at android.database.sqlite.SQLiteDatabase.executeSql(SQLiteDatabase.java:2089)
+12-15 08:06:48.635 W/FontLog ( 6511): 	at android.database.sqlite.SQLiteDatabase.execSQL(SQLiteDatabase.java:2066)
+12-15 08:06:48.635 W/FontLog ( 6511): 	at anyn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-15 08:06:48.635 W/FontLog ( 6511): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-15 08:06:48.635 W/FontLog ( 6511): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-15 08:06:48.635 W/FontLog ( 6511): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-15 08:06:48.635 W/FontLog ( 6511): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-15 08:06:48.635 W/FontLog ( 6511): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-15 08:06:48.635 W/FontLog ( 6511): 	at java.lang.Thread.run(Thread.java:1012)
+12-15 08:06:48.781 W/ziparchive(  522): Unable to open '/data/app/~~ZtYm_pgWd_Z0Dd6_zuy48g==/com.agastyaray.asha-m63En142P7TfNBwoW4ZurQ==/base.dm': No such file or directory
+12-15 08:06:48.781 I/ActivityTaskManager(  522): Displayed com.agastyaray.asha/.MainActivity for user 0: +1s537ms
+12-15 08:06:48.816 D/CompatibilityChangeReporter(  522): Compat change id reported: 214016041; UID 10193; state: ENABLED
+12-15 08:06:48.820 I/ImeTracker(  522): com.agastyaray.asha:8c3eaf7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-15 08:06:48.820 I/ImeTracker(  522): com.agastyaray.asha:8c3eaf7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-15 08:06:48.823 I/GoogleInputMethodService( 1552): GoogleInputMethodService.onFinishInput():3227 
+12-15 08:06:48.826 I/GoogleInputMethodService( 1552): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-15 08:06:48.826 I/GoogleInputMethodService( 1552): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.agastyaray.asha fieldId=0 fieldName=null extras=null}, false)
+12-15 08:06:48.827 I/GoogleInputMethodService( 1552): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-15 08:06:48.829 W/WindowOnBackDispatcher(  837): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@1fb27ff
+12-15 08:06:48.829 D/CoreBackPreview(  522): Window{8e28918 u0 Splash Screen com.agastyaray.asha EXITING}: Setting back callback null
+12-15 08:06:48.830 W/InputManager-JNI(  522): Input channel object '8e28918 Splash Screen com.agastyaray.asha (client)' was disposed without first being removed with the input manager!
+12-15 08:06:48.831 I/GoogleInputMethodService( 1552): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-15 08:06:48.834 I/ImeTracker( 5355): com.google.android.apps.nexuslauncher:fb1034b4: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-15 08:06:48.835 I/ImeTracker( 5355): com.google.android.apps.nexuslauncher:fb1034b4: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-15 08:06:48.835 D/OneSearchSuggestProvider( 5355): Shut down the binder channel
+12-15 08:06:48.838 I/IPCThreadState( 5355): oneway function results for code 2 on binder at 0x7b0e2cb27d10 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-15 08:06:48.862 D/Capacitor(11136): Handling local request: https://localhost/assets/index-OlaBkqBt.js
+12-15 08:06:48.912 I/resolv  (  337): GetAddrInfoHandler::run: {100 100 100 983140 10193 0}
+12-15 08:06:48.982 D/StatusBarIconController(  837): ignoring old pipeline callback because the new wifi icon is enabled
+12-15 08:06:48.985 I/resolv  (  337): res_nmkquery: (QUERY, IN, AAAA)
+12-15 08:06:48.985 I/resolv  (  337): resolv_cache_lookup: FOUND IN CACHE entry=0x7276c39157f0
+12-15 08:06:48.985 I/resolv  (  337): doQuery: rcode=0, ancount=1, return value=63
+12-15 08:06:48.986 I/resolv  (  337): GetAddrInfoHandler::run: {100 100 100 983140 10193 0}
+12-15 08:06:48.990 D/EGL_emulation(  837): app_time_stats: avg=1000.52ms min=1000.52ms max=1000.52ms count=1
+12-15 08:06:48.996 I/resolv  (  337): res_nmkquery: (QUERY, IN, A)
+12-15 08:06:49.000 I/resolv  (  337): resolv_cache_lookup: FOUND IN CACHE entry=0x727573913f10
+12-15 08:06:49.000 I/resolv  (  337): doQuery: rcode=0, ancount=1, return value=51
+12-15 08:06:49.004 I/resolv  (  337): res_nmkquery: (QUERY, IN, AAAA)
+12-15 08:06:49.010 I/resolv  (  337): resolv_cache_lookup: FOUND IN CACHE entry=0x7276c3919990
+12-15 08:06:49.010 I/resolv  (  337): doQuery: rcode=0, ancount=1, return value=66
+12-15 08:06:49.028 D/Capacitor(11136): Handling local request: https://localhost/assets/index-B83QLxF-.css
+12-15 08:06:49.028 I/resolv  (  337): res_nmkquery: (QUERY, IN, A)
+12-15 08:06:49.029 I/resolv  (  337): resolv_cache_lookup: FOUND IN CACHE entry=0x727573915050
+12-15 08:06:49.029 I/resolv  (  337): doQuery: rcode=0, ancount=1, return value=54
+12-15 08:06:49.043 I/FontLog ( 6511): Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-15 08:06:49.043 I/FontLog ( 6511): Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-15 08:06:49.044 I/FontLog ( 6511): Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-15 08:06:49.062 I/FontLog ( 6511): Pulling font file for id = 42, cache size = 10 [CONTEXT service_id=132 ]
+12-15 08:06:49.068 I/FontLog ( 6511): Pulling font file for id = 42, cache size = 10 [CONTEXT service_id=132 ]
+12-15 08:06:49.255 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:49.256 D/Maestro (10980): Requesting view hierarchy
+12-15 08:06:49.256 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:49.256 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:49.287 I/Maestro (10980): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@96a6; boundsInParent: Rect(0, 0 - 1080, 128); boundsInScreen: Rect(0, 0 - 1080, 128); boundsInWindow: Rect(0, 0 - 1080, 128); packageName: com.agastyaray.asha; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 08:06:49.288 D/Maestro (10980): View hierarchy received in 32 ms
+12-15 08:06:49.342 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923514, pluginId: App, methodName: addListener
+12-15 08:06:49.345 V/Capacitor(11136): callback: 105923514, pluginId: App, methodName: addListener, methodData: {"eventName":"pause"}
+12-15 08:06:49.347 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923515, pluginId: App, methodName: addListener
+12-15 08:06:49.347 V/Capacitor(11136): callback: 105923515, pluginId: App, methodName: addListener, methodData: {"eventName":"resume"}
+12-15 08:06:49.380 I/chromium(11178): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+12-15 08:06:49.386 D/Capacitor(11136): Handling local request: https://localhost/fairy-clips/sfx/chime.mp3
+12-15 08:06:49.391 D/Capacitor(11136): Handling local request: https://localhost/fairy-clips/sfx/open.mp3
+12-15 08:06:49.391 D/Capacitor(11136): Handling local request: https://localhost/fairy-clips/sfx/sad.mp3
+12-15 08:06:49.392 D/Capacitor(11136): Handling local request: https://localhost/fairy-clips/sfx/flutter.mp3
+12-15 08:06:49.392 D/Capacitor(11136): Handling local request: https://localhost/fairy-clips/sfx/giggle.mp3
+12-15 08:06:49.393 D/Capacitor(11136): Handling local request: https://localhost/fairy-clips/sfx/pop.mp3
+12-15 08:06:49.393 D/Capacitor(11136): Handling local request: https://localhost/fairy-clips/sfx/yawn.mp3
+12-15 08:06:49.398 D/Capacitor(11136): Handling local request: https://localhost/fairy-clips/sfx/stretch.mp3
+12-15 08:06:49.400 D/Capacitor(11136): Handling local request: https://localhost/fairy-clips/sfx/breathe.mp3
+12-15 08:06:49.406 I/AAudio  (11136): AAudioStreamBuilder_openStream() called ----------------------------------------
+12-15 08:06:49.406 I/AudioStreamBuilder(11136): rate   =  48000, channels  = 2, channelMask = 0x80000003, format   = 5, sharing = SH, dir = OUTPUT
+12-15 08:06:49.406 I/AudioStreamBuilder(11136): device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 4360
+12-15 08:06:49.406 I/AudioStreamBuilder(11136): usage  =      1, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+12-15 08:06:49.406 I/AudioStreamBuilder(11136): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-15 08:06:49.407 D/agastyaray.asha(11136): PlayerBase::PlayerBase()
+12-15 08:06:49.408 D/AudioStreamTrack(11136): open(), request notificationFrames = -8, frameCount = 0
+12-15 08:06:49.409 W/AudioFlinger(  399): createTrack_l(): mismatch between requested flags (00000104) and output flags (00000002)
+12-15 08:06:49.409 D/AudioFlinger(  399): Client defaulted notificationFrames to 960 for frameCount 4360
+12-15 08:06:49.410 D/AF::TrackHandle(  399): OpPlayAudio: track:82 usage:1 not muted
+12-15 08:06:49.412 D/AudioStreamTrack(11136): open() flags changed from 0x00000104 to 0x00000000
+12-15 08:06:49.412 D/AudioStreamTrack(11136): open() perfMode changed from 12 to 10
+12-15 08:06:49.412 D/AAudioStream(11136): setState(s#1) from 0 to 2
+12-15 08:06:49.412 I/AAudio  (11136): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+12-15 08:06:49.414 D/AAudio  (11136): AAudioStream_requestStart(s#1) called --------------
+12-15 08:06:49.414 D/AAudioStream(11136): setState(s#1) from 2 to 3
+12-15 08:06:49.414 D/audioserver(  399): FGS Logger Transaction failed
+12-15 08:06:49.414 D/audioserver(  399): -129
+12-15 08:06:49.416 D/AAudio  (11136): AAudioStream_requestStart(s#1) returned 0 ---------
+12-15 08:06:49.416 D/AudioStreamLegacy(11136): onAudioDeviceUpdate(deviceId = 2)
+12-15 08:06:49.419 D/AAudioStream(11136): setState(s#1) from 3 to 4
+12-15 08:06:49.483 D/AudioFlinger(  399): mixer(0x7f049758b930) throttle end: throttle time(17)
+12-15 08:06:49.493 D/Capacitor(11136): Handling local request: https://localhost/assets/up-BUUSSHoL.webp
+12-15 08:06:49.494 D/Capacitor(11136): Handling local request: https://localhost/assets/open-hcQNvkur.webp
+12-15 08:06:49.496 D/Capacitor(11136): Handling local request: https://localhost/assets/down-ldSEfCdp.webp
+12-15 08:06:49.499 D/Capacitor(11136): Handling local request: https://localhost/assets/stretch-Q-1X6qhg.webp
+12-15 08:06:49.501 D/Capacitor(11136): Handling local request: https://localhost/assets/point-Rf0FZNBV.webp
+12-15 08:06:49.505 D/Capacitor(11136): Handling local request: https://localhost/assets/logo-BLoEoOX6.webp
+12-15 08:06:49.513 D/Capacitor(11136): Handling local request: https://localhost/favicon.png
+12-15 08:06:49.843 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923516, pluginId: AshaNative, methodName: status
+12-15 08:06:49.845 V/Capacitor(11136): callback: 105923516, pluginId: AshaNative, methodName: status, methodData: {}
+12-15 08:06:49.846 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923517, pluginId: App, methodName: addListener
+12-15 08:06:49.847 D/CompatibilityChangeReporter(  522): Compat change id reported: 171306433; UID 10193; state: ENABLED
+12-15 08:06:49.847 D/CompatibilityChangeReporter(  522): Compat change id reported: 226439802; UID 10193; state: ENABLED
+12-15 08:06:49.850 V/Capacitor(11136): callback: 105923517, pluginId: App, methodName: addListener, methodData: {"eventName":"resume"}
+12-15 08:06:49.851 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923518, pluginId: AshaNative, methodName: status
+12-15 08:06:49.852 V/Capacitor(11136): callback: 105923518, pluginId: AshaNative, methodName: status, methodData: {}
+12-15 08:06:49.854 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923519, pluginId: App, methodName: addListener
+12-15 08:06:49.854 V/Capacitor(11136): callback: 105923519, pluginId: App, methodName: addListener, methodData: {"eventName":"resume"}
+12-15 08:06:49.855 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923520, pluginId: AshaNative, methodName: getPushToken
+12-15 08:06:49.855 V/Capacitor(11136): callback: 105923520, pluginId: AshaNative, methodName: getPushToken, methodData: {}
+12-15 08:06:49.856 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923521, pluginId: App, methodName: addListener
+12-15 08:06:49.857 V/Capacitor(11136): callback: 105923521, pluginId: App, methodName: addListener, methodData: {"eventName":"resume"}
+12-15 08:06:49.864 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923522, pluginId: AshaNative, methodName: addListener
+12-15 08:06:49.869 V/Capacitor(11136): callback: 105923522, pluginId: AshaNative, methodName: addListener, methodData: {"eventName":"family"}
+12-15 08:06:49.871 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923523, pluginId: AshaNative, methodName: drainFamily
+12-15 08:06:49.871 V/Capacitor(11136): callback: 105923523, pluginId: AshaNative, methodName: drainFamily, methodData: {}
+12-15 08:06:49.872 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923524, pluginId: App, methodName: addListener
+12-15 08:06:49.873 V/Capacitor(11136): callback: 105923524, pluginId: App, methodName: addListener, methodData: {"eventName":"resume"}
+12-15 08:06:49.874 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923525, pluginId: AshaNative, methodName: setFamilyConfig
+12-15 08:06:49.876 V/Capacitor(11136): callback: 105923525, pluginId: AshaNative, methodName: setFamilyConfig, methodData: {"url":"https:\/\/qheqzgxtzcagpayelfxn.supabase.co\/functions\/v1\/family","deviceId":"53effa20-500e-493d-8187-0cbe0109eb1a","secret":"2c0a295712a059565ffac16989e78ae70c9fb3ec9da0d3e5","role":"elder","lang":"en","voiceLang":"en","voiceOn":true,"quietStart":"21:30","quietEnd":"07:30","inCircle":true,"poll":false,"lastId":0,"bubble":false}
+12-15 08:06:49.878 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923526, pluginId: AshaNative, methodName: addListener
+12-15 08:06:49.878 V/Capacitor(11136): callback: 105923526, pluginId: AshaNative, methodName: addListener, methodData: {"eventName":"speaking"}
+12-15 08:06:49.880 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923527, pluginId: AshaNative, methodName: drainActions
+12-15 08:06:49.880 V/Capacitor(11136): callback: 105923527, pluginId: AshaNative, methodName: drainActions, methodData: {}
+12-15 08:06:49.881 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923528, pluginId: App, methodName: addListener
+12-15 08:06:49.882 V/Capacitor(11136): callback: 105923528, pluginId: App, methodName: addListener, methodData: {"eventName":"resume"}
+12-15 08:06:49.883 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923529, pluginId: App, methodName: addListener
+12-15 08:06:49.884 V/Capacitor(11136): callback: 105923529, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-15 08:06:49.887 E/chromium(11136): [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint (unset) for first_image_paint 1.124 s
+12-15 08:06:49.889 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:49.890 D/Maestro (10980): Requesting view hierarchy
+12-15 08:06:49.890 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:49.891 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:49.946 E/chromium(11136): [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.277 s for first_image_paint 1.124 s
+12-15 08:06:50.052 D/Capacitor(11136): Handling local request: https://localhost/assets/asking-DD5M98XI.webp
+12-15 08:06:51.103 E/TaskPersister(  522): File error accessing recents directory (directory doesn't exist?).
+12-15 08:06:52.079 D/Capacitor(11136): Handling local request: https://localhost/fairy-clips/index.json
+12-15 08:06:52.297 D/BoundBrokerSvc( 6511): onUnbind: Intent { act=com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-15 08:06:53.967 D/EGL_emulation(11136): app_time_stats: avg=1025.53ms min=17.07ms max=4107.66ms count=5
+12-15 08:06:53.969 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923530, pluginId: AshaNative, methodName: setFamilyConfig
+12-15 08:06:53.971 V/Capacitor(11136): callback: 105923530, pluginId: AshaNative, methodName: setFamilyConfig, methodData: {"url":"https:\/\/qheqzgxtzcagpayelfxn.supabase.co\/functions\/v1\/family","deviceId":"53effa20-500e-493d-8187-0cbe0109eb1a","secret":"2c0a295712a059565ffac16989e78ae70c9fb3ec9da0d3e5","role":"elder","lang":"en","voiceLang":"en","voiceOn":true,"quietStart":"21:30","quietEnd":"07:30","inCircle":true,"poll":false,"lastId":0,"bubble":false}
+12-15 08:06:53.972 I/Capacitor/Console(11136): File:  - Line 333 - Msg: undefined
+12-15 08:06:53.975 E/chromium(11136): [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.277 s for first_image_paint 1.124 s
+12-15 08:06:53.981 E/chromium(11136): [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.277 s for first_image_paint 1.124 s
+12-15 08:06:53.982 E/chromium(11136): [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.277 s for first_image_paint 1.124 s
+12-15 08:06:53.983 E/chromium(11136): [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.277 s for first_image_paint 1.124 s
+12-15 08:06:53.984 E/chromium(11136): [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.277 s for first_image_paint 1.124 s
+12-15 08:06:53.985 I/Capacitor/Console(11136): File: https://localhost/assets/index-OlaBkqBt.js - Line 65 - Msg: AshaVoice SAY drawn=true Good morning, Kamla. I'm here. One dose and one meal at a time.
+12-15 08:06:53.985 E/chromium(11136): [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.277 s for first_image_paint 1.124 s
+12-15 08:06:54.012 I/OpenGLRenderer(11136): Davey! duration=4551ms; Flags=0, FrameTimelineVsyncId=68539, IntendedVsync=899638858084, Vsync=900122191398, InputEventId=0, HandleInputStart=900124002702, AnimationStart=900124006830, PerformTraversalsStart=900125608261, DrawStart=900125770003, FrameDeadline=900122191398, FrameInterval=900122928075, FrameStartTime=16666666, SyncQueued=900126385112, SyncStart=900128301248, IssueDrawCommandsStart=900128326706, SwapBuffers=904185552301, FrameCompleted=904192476916, DequeueBufferDuration=5931, QueueBufferDuration=158305, GpuCompleted=904192476916, SwapBuffersCompleted=904187622608, DisplayPresentTime=12936441498563, CommandSubmissionCompleted=904185552301, 
+12-15 08:06:54.018 I/Capacitor/Console(11136): File:  - Line 333 - Msg: undefined
+12-15 08:06:54.021 I/Choreographer(11136): Skipped 240 frames!  The application may be doing too much work on its main thread.
+12-15 08:06:54.026 I/resolv  (  337): GetAddrInfoHandler::run: {100 100 100 983140 10193 0}
+12-15 08:06:54.027 I/resolv  (  337): res_nmkquery: (QUERY, IN, A)
+12-15 08:06:54.034 I/resolv  (  337): res_nmkquery: (QUERY, IN, AAAA)
+12-15 08:06:54.035 I/resolv  (  337): resolv_cache_lookup: FOUND IN CACHE entry=0x72767391b430
+12-15 08:06:54.035 I/resolv  (  337): doQuery: rcode=0, ancount=2, return value=82
+12-15 08:06:54.050 I/resolv  (  337): res_nsend: used send_dg 117 terrno: 0
+12-15 08:06:54.050 I/resolv  (  337): doQuery: rcode=0, ancount=0, return value=117
+12-15 08:06:54.051 D/ProfileInstaller(11136): Installing profile for com.agastyaray.asha
+12-15 08:06:54.071 D/Capacitor(11136): Handling local request: https://localhost/fairy-clips/0209.mp3
+12-15 08:06:54.074 D/Capacitor(11136): Handling local request: https://localhost/fairy-clips/0854.mp3
+12-15 08:06:54.725 E/chromium(11136): [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.277 s for first_image_paint 1.124 s
+12-15 08:06:54.751 I/OpenGLRenderer(11136): Davey! duration=4705ms; Flags=0, FrameTimelineVsyncId=68590, IntendedVsync=900238858060, Vsync=904238857900, InputEventId=0, HandleInputStart=904242042954, AnimationStart=904242046059, PerformTraversalsStart=904243844038, DrawStart=904244000390, FrameDeadline=904222191234, FrameInterval=904241662674, FrameStartTime=16666666, SyncQueued=904244797308, SyncStart=904244965036, IssueDrawCommandsStart=904245042481, SwapBuffers=904942582538, FrameCompleted=904944824936, DequeueBufferDuration=3507, QueueBufferDuration=220311, GpuCompleted=904944760837, SwapBuffersCompleted=904944824936, DisplayPresentTime=0, CommandSubmissionCompleted=904942582538, 
+12-15 08:06:54.783 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923531, pluginId: AshaNative, methodName: setReminders
+12-15 08:06:54.798 V/Capacitor(11136): callback: 105923531, pluginId: AshaNative, methodName: setReminders, methodData: {"items":[{"key":"med|1f6da6c7-a0ac-478f-a8f9-4fc790f46a85|08:00","hour":8,"minute":0,"kind":"med","title":"Metformin · 500 mg","body":"Kamla, it's eight in the morning. Time for your Metformin, 500 mg. Take it with food, not on an empty stomach. When you have taken it, press the big button.","say":"Kamla, it's eight in the morning. Time for your Metformin, 500 mg. Take it with food, not on an empty stomach. When you have taken it, press the big button.","again":"Kamla, Metformin is still waiting. When it's done, press the big button. No rush.","lastAgain":"Kamla, just checking on you. Your Metformin is still waiting. If you've taken it, press the big button. If I don't hear from you, I'll let your family know, just so they don't worry.","lang":"en","skipUntil":1797359399000,"missedText":"Message from Asha: Kamla has not marked their eight in the morning Metformin as taken yet. A quick call might help.","alertTimeEn":"8 am","alertTimeHi":"सुबह 8 बजे","doneLabel":"Taken ✓","snoozeLabel":"10 min later","againLabel":"Gentle reminder"},{"key":"meal|breakfast|08:00","hour":8,"minute":0,"kind":"meal","title":"breakfast · eight in the morning","body":"Eat before or with morning tablets that need food.","say":"Kamla, it's eight in the morning. Time for breakfast. Eat before or with morning tablets that need food. Eat slowly. When you finish, press the big button.","again":"Kamla, breakfast is still waiting. When it's done, press the big button. No rush.","lang":"en","skipUntil":0,"doneLabel":"Eaten ✓","snoozeLabel":"10 min later","againLabel":"Gentle reminder"},{"key":"meal|lunch|13:00","hour":13,"minute":0,"kind":"meal","title":"lunch · one in the afternoon","body":"Vegetables first, then the rest of the plate.","say":"Kamla, it's one in the afternoon. Time for lunch. Vegetables first, then the rest of the plate. Eat slowly. When you finish, press the big button.","again":"Kamla, lunch is still waiting. When it's done, press the big button. No rush.","lang":"en","skipUntil":0,"doneLabel":"Eaten ✓","snoozeLabel":"10 min later","againLabel":"Gentle reminder"},{"key":"meal|snack|16:30","hour":16,"minute":30,"kind":"meal","title":"a small snack · four thirty in the afternoon","body":"Tea is fine if something small is with it, not only biscuits.","say":"Kamla, it's four thirty in the afternoon. Time for a small snack. Tea is fine if something small is with it, not only biscuits. Eat slowly. When you finish, press the big button.","again":"Kamla, a small snack is still waiting. When it's done, press the big button. No rush.","lang":"en","skipUntil":0,"doneLabel":"Eaten ✓","snoozeLabel":"10 min later","againLabel":"Gentle reminder"},{"key":"meal|dinner|19:30","hour":19,"minute":30,"kind":"meal","title":"dinner · seven thirty in the evening","body":"Try to finish a while before you lie down.","say":"Kamla, it's seven thirty in the evening. Time for dinner. Try to finish a while before you lie down. Eat slowly. When you finish, press the big button.","again":"Kamla, dinner is still waiting. When it's done, press the big button. No rush.","lang":"en","skipUntil":0,"doneLabel":"Eaten ✓","snoozeLabel":"10 min later","againLabel":"Gentle reminder"},{"key":"greet|morning|x","hour":7,"minute":30,"kind":"greet","title":"Good morning","body":"Good morning, Kamla! It's Wednesday, the 16th of December. Today there is 1 dose. The first is Metformin at eight in the morning. Start with a glass of water. I'm with you all day.","say":"Good morning, Kamla! It's Wednesday, the 16th of December. Today there is 1 dose. The first is Metformin at eight in the morning. Start with a glass of water. I'm with you all day.","lang":"en"},{"key":"greet|night|x","hour":21,"minute":30,"kind":"greet","title":"Good night","body":"Good night, Kamla. That's all for today. Tomorrow's first medicine is Metformin at eight in the morning. Sleep well, I'll be here in the morning.","say":"Good night, Kamla. That's all for today.
+12-15 08:06:54.802 I/Choreographer(11136): Skipped 45 frames!  The application may be doing too much work on its main thread.
+12-15 08:06:54.809 D/AudioFlinger(  399): mixer(0x7f049758b930) throttle end: throttle time(5)
+12-15 08:06:54.975 D/CompatibilityChangeReporter(  522): Compat change id reported: 218533173; UID 10193; state: ENABLED
+12-15 08:06:54.978 D/ConditionProviders.SCP(  522): onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-15 08:06:54.978 D/ConditionProviders.SCP(  522): evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Thu Jan 01 05:30:00 GMT+05:30 1970 (0)}], now=Tue Dec 15 08:06:54 GMT+05:30 2026 (1797302214978), nextUserAlarmTime=Wed Dec 16 08:00:00 GMT+05:30 2026 (1797388200000)
+12-15 08:06:54.978 D/ConditionProviders.SCP(  522): notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-15 08:06:54.981 D/ConditionProviders.SCP(  522): Scheduling evaluate for Tue Dec 15 22:00:00 GMT+05:30 2026 (1797352200000), in +13h53m5s22ms, now=Tue Dec 15 08:06:54 GMT+05:30 2026 (1797302214978)
+12-15 08:06:54.993 D/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0
+12-15 08:06:54.993 V/WallpaperService(  837): Setting wallpaper dimming: 0
+12-15 08:06:54.996 I/AiAiEcho( 1700): Predicting[0]: 
+12-15 08:06:54.996 I/AiAiEcho( 1700): EchoTargets: 
+12-15 08:06:54.996 I/AiAiEcho( 1700): Filtered by AiAi flag check: 
+12-15 08:06:54.996 I/AiAiEcho( 1700): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 08:06:54.998 I/AiAiEcho( 1700): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 08:06:54.999 D/ColorDisplayService(  522): Setting saturation level: 100
+12-15 08:06:55.004 W/PageIndicator(  837): Total number of pages invalid: 0. Assuming 1 page.
+12-15 08:06:55.006 V/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0 took to complete: 13ms
+12-15 08:06:55.006 D/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0
+12-15 08:06:55.009 V/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0 took to complete: 3ms
+12-15 08:06:55.010 D/ColorDisplayService(  522): GlobalSaturationTintController Animation cancelled: false to matrix: 
+12-15 08:06:55.010 D/ColorDisplayService(  522):        1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 min matrix coefficients: 
+12-15 08:06:55.010 D/ColorDisplayService(  522):        1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 max matrix coefficients: 
+12-15 08:06:55.010 D/ColorDisplayService(  522):        1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000
+12-15 08:06:55.011 D/Tonal   (  837): Tonal Palette - index: 4. Main color: ff343e65
+12-15 08:06:55.011 D/Tonal   (  837): Colors: ff0b0c16, ff141627, ff1d2138, ff272d4c, ff343e65, ff41477e, ff4e5597, ff8184a4, ff898cc3, ff9e9ecd, ffb7b6d9, ffd9d7eb, ffefeef7
+12-15 08:06:55.011 D/Tonal   (  837): Gradients: 
+12-15 08:06:55.011 D/Tonal   (  837): 	Normal GradientColors(ff343e65, ff343e65)
+12-15 08:06:55.011 D/Tonal   (  837): 	Dark GradientColors(ff272d4c, ff272d4c)
+12-15 08:06:55.011 D/Tonal   (  837): 	Extra dark: GradientColors(ff1d2138, ff1d2138)
+12-15 08:06:55.012 D/TileServices(  837): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.screen.ui.GrayscaleTileService}(0)
+12-15 08:06:55.050 D/ConditionProviders.SCP(  522): onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-15 08:06:55.050 D/ConditionProviders.SCP(  522): evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Wed Dec 16 08:00:00 GMT+05:30 2026 (1797388200000)}], now=Tue Dec 15 08:06:55 GMT+05:30 2026 (1797302215050), nextUserAlarmTime=Tue Dec 15 13:00:00 GMT+05:30 2026 (1797319800000)
+12-15 08:06:55.050 D/ConditionProviders.SCP(  522): notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-15 08:06:55.050 D/ConditionProviders.SCP(  522): Scheduling evaluate for Tue Dec 15 22:00:00 GMT+05:30 2026 (1797352200000), in +13h53m4s950ms, now=Tue Dec 15 08:06:55 GMT+05:30 2026 (1797302215050)
+12-15 08:06:55.057 V/WallpaperService(  837): Setting wallpaper dimming: 0
+12-15 08:06:55.057 D/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0
+12-15 08:06:55.062 V/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0 took to complete: 5ms
+12-15 08:06:55.063 D/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0
+12-15 08:06:55.063 D/ColorDisplayService(  522): Setting saturation level: 100
+12-15 08:06:55.068 I/AiAiEcho( 1700): Predicting[0]: 
+12-15 08:06:55.068 I/AiAiEcho( 1700): EchoTargets: 
+12-15 08:06:55.068 I/AiAiEcho( 1700): Filtered by AiAi flag check: 
+12-15 08:06:55.068 I/AiAiEcho( 1700): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 08:06:55.070 I/AiAiEcho( 1700): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 08:06:55.070 D/Tonal   (  837): Tonal Palette - index: 4. Main color: ff343e65
+12-15 08:06:55.070 D/Tonal   (  837): Colors: ff0b0c16, ff141627, ff1d2138, ff272d4c, ff343e65, ff41477e, ff4e5597, ff8184a4, ff898cc3, ff9e9ecd, ffb7b6d9, ffd9d7eb, ffefeef7
+12-15 08:06:55.070 D/Tonal   (  837): Gradients: 
+12-15 08:06:55.070 D/Tonal   (  837): 	Normal GradientColors(ff343e65, ff343e65)
+12-15 08:06:55.070 D/Tonal   (  837): 	Dark GradientColors(ff272d4c, ff272d4c)
+12-15 08:06:55.070 D/Tonal   (  837): 	Extra dark: GradientColors(ff1d2138, ff1d2138)
+12-15 08:06:55.070 W/PageIndicator(  837): Total number of pages invalid: 0. Assuming 1 page.
+12-15 08:06:55.071 V/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0 took to complete: 8ms
+12-15 08:06:55.085 D/TileServices(  837): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.screen.ui.GrayscaleTileService}(0)
+12-15 08:06:55.086 D/ColorDisplayService(  522): GlobalSaturationTintController Animation cancelled: false to matrix: 
+12-15 08:06:55.086 D/ColorDisplayService(  522):        1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 min matrix coefficients: 
+12-15 08:06:55.086 D/ColorDisplayService(  522):        1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 max matrix coefficients: 
+12-15 08:06:55.086 D/ColorDisplayService(  522):        1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000
+12-15 08:06:55.102 E/OpenGLRenderer(  837): Unable to match the desired swap behavior.
+12-15 08:06:55.144 I/keystore2(  157): system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-15 08:06:55.181 D/ConditionProviders.SCP(  522): onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-15 08:06:55.181 D/ConditionProviders.SCP(  522): evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Tue Dec 15 13:00:00 GMT+05:30 2026 (1797319800000)}], now=Tue Dec 15 08:06:55 GMT+05:30 2026 (1797302215181), nextUserAlarmTime=Tue Dec 15 08:10:00 GMT+05:30 2026 (1797302400154)
+12-15 08:06:55.181 D/ConditionProviders.SCP(  522): notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-15 08:06:55.181 D/ConditionProviders.SCP(  522): Scheduling evaluate for Tue Dec 15 22:00:00 GMT+05:30 2026 (1797352200000), in +13h53m4s819ms, now=Tue Dec 15 08:06:55 GMT+05:30 2026 (1797302215181)
+12-15 08:06:55.190 D/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0
+12-15 08:06:55.190 D/ColorDisplayService(  522): Setting saturation level: 100
+12-15 08:06:55.191 I/AiAiEcho( 1700): Predicting[0]: 
+12-15 08:06:55.191 I/AiAiEcho( 1700): EchoTargets: 
+12-15 08:06:55.191 I/AiAiEcho( 1700): Filtered by AiAi flag check: 
+12-15 08:06:55.191 I/AiAiEcho( 1700): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 08:06:55.191 I/AiAiEcho( 1700): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 08:06:55.191 V/WallpaperService(  837): Setting wallpaper dimming: 0
+12-15 08:06:55.191 W/PageIndicator(  837): Total number of pages invalid: 0. Assuming 1 page.
+12-15 08:06:55.198 V/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0 took to complete: 8ms
+12-15 08:06:55.198 D/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0
+12-15 08:06:55.199 D/Tonal   (  837): Tonal Palette - index: 4. Main color: ff343e65
+12-15 08:06:55.199 D/Tonal   (  837): Colors: ff0b0c16, ff141627, ff1d2138, ff272d4c, ff343e65, ff41477e, ff4e5597, ff8184a4, ff898cc3, ff9e9ecd, ffb7b6d9, ffd9d7eb, ffefeef7
+12-15 08:06:55.199 D/Tonal   (  837): Gradients: 
+12-15 08:06:55.199 D/Tonal   (  837): 	Normal GradientColors(ff343e65, ff343e65)
+12-15 08:06:55.199 D/Tonal   (  837): 	Dark GradientColors(ff272d4c, ff272d4c)
+12-15 08:06:55.199 D/Tonal   (  837): 	Extra dark: GradientColors(ff1d2138, ff1d2138)
+12-15 08:06:55.202 V/WallpaperManagerService(  522): WPMS.saveSettingsLocked-0 took to complete: 4ms
+12-15 08:06:55.203 D/ColorDisplayService(  522): GlobalSaturationTintController Animation cancelled: false to matrix: 
+12-15 08:06:55.203 D/ColorDisplayService(  522):        1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 min matrix coefficients: 
+12-15 08:06:55.203 D/ColorDisplayService(  522):        1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 max matrix coefficients: 
+12-15 08:06:55.203 D/ColorDisplayService(  522):        1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000
+12-15 08:06:55.210 D/TileServices(  837): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.screen.ui.GrayscaleTileService}(0)
+12-15 08:06:55.380 D/AudioFlinger(  399): mixer(0x7f049758b930) throttle end: throttle time(19)
+12-15 08:06:55.435 D/AudioFlinger(  399): mixer(0x7f049758b930) throttle end: throttle time(18)
+12-15 08:06:55.437 I/ContentMaintenance( 6527): Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-15 08:06:55.439 I/RealtimeCacheCleanup( 6527): Beginning Realtime garbage collection.
+12-15 08:06:55.440 I/RealtimeCacheCleanup( 6527): Finished Realtime garbage collection.
+12-15 08:06:55.825 D/EGL_emulation(11136): app_time_stats: avg=609.78ms min=16.46ms max=1101.03ms count=3
+12-15 08:06:55.828 E/chromium(11136): [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.277 s for first_image_paint 1.124 s
+12-15 08:06:55.829 E/chromium(11136): [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.277 s for first_image_paint 1.124 s
+12-15 08:06:55.833 I/Choreographer(11136): Skipped 60 frames!  The application may be doing too much work on its main thread.
+12-15 08:06:55.866 I/AAudio  (11136): AAudioStreamBuilder_openStream() called ----------------------------------------
+12-15 08:06:55.866 I/AudioStreamBuilder(11136): rate   =  24000, channels  = 1, channelMask = 0x80000001, format   = 5, sharing = SH, dir = OUTPUT
+12-15 08:06:55.866 I/AudioStreamBuilder(11136): device =      0, sessionId = -1, perfMode = 11, callback: ON with frames = 4360
+12-15 08:06:55.866 I/AudioStreamBuilder(11136): usage  =      1, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+12-15 08:06:55.866 I/AudioStreamBuilder(11136): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-15 08:06:55.867 D/AudioStreamBuilder(11136): build() MMAP not used because AAUDIO_PERFORMANCE_MODE_LOW_LATENCY not requested.
+12-15 08:06:55.867 D/agastyaray.asha(11136): PlayerBase::PlayerBase()
+12-15 08:06:55.867 D/AudioStreamTrack(11136): open(), request notificationFrames = 0, frameCount = 0
+12-15 08:06:55.872 W/AudioFlinger(  399): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-15 08:06:55.872 D/AudioFlinger(  399): Client defaulted notificationFrames to 1096 for frameCount 2192
+12-15 08:06:55.873 D/AF::TrackHandle(  399): OpPlayAudio: track:83 usage:1 not muted
+12-15 08:06:55.878 D/AudioStreamTrack(11136): open() flags changed from 0x00000008 to 0x00000000
+12-15 08:06:55.879 D/AudioStreamTrack(11136): open() perfMode changed from 11 to 10
+12-15 08:06:55.880 D/AAudioStream(11136): setState(s#2) from 0 to 2
+12-15 08:06:55.882 I/AAudio  (11136): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#2 ----------------
+12-15 08:06:55.883 D/AAudio  (11136): AAudioStream_requestStart(s#2) called --------------
+12-15 08:06:55.883 D/AAudioStream(11136): setState(s#2) from 2 to 3
+12-15 08:06:55.884 D/audioserver(  399): FGS Logger Transaction failed
+12-15 08:06:55.884 D/audioserver(  399): -129
+12-15 08:06:55.885 D/AudioFlinger(  399): mixer(0x7f049758b930) throttle end: throttle time(3)
+12-15 08:06:55.886 D/AAudio  (11136): AAudioStream_requestStart(s#2) returned 0 ---------
+12-15 08:06:55.887 D/AudioStreamLegacy(11136): onAudioDeviceUpdate(deviceId = 2)
+12-15 08:06:55.887 D/AAudioStream(11136): setState(s#2) from 3 to 4
+12-15 08:06:55.900 I/OpenGLRenderer(11136): Davey! duration=1108ms; Flags=0, FrameTimelineVsyncId=68607, IntendedVsync=904255524566, Vsync=904255524566, InputEventId=0, HandleInputStart=904257341192, AnimationStart=904257344418, PerformTraversalsStart=904261545525, DrawStart=904261699252, FrameDeadline=904972191204, FrameInterval=904257323399, FrameStartTime=16666666, SyncQueued=904262487655, SyncStart=904944902852, IssueDrawCommandsStart=905005532924, SwapBuffers=906044012098, FrameCompleted=906046788665, DequeueBufferDuration=6993, QueueBufferDuration=340305, GpuCompleted=906045802703, SwapBuffersCompleted=906046788665, DisplayPresentTime=0, CommandSubmissionCompleted=906044012098, 
+12-15 08:06:55.908 I/MediaFocusControl(  522): requestAudioFocus() from uid/pid 10193/11136 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@671b0a8org.chromium.content.browser.AudioFocusDelegate@c2b97c1 callingPack=com.agastyaray.asha req=3 flags=0x0 sdk=35
+12-15 08:06:55.909 I/AudioService.FadeOutManager(  522): unfadeOutUid() uid:10193
+12-15 08:06:55.981 I/OpenGLRenderer(11136): Davey! duration=833ms; Flags=0, FrameTimelineVsyncId=68614, IntendedVsync=904272191232, Vsync=905022191202, InputEventId=0, HandleInputStart=905023865364, AnimationStart=905023868811, PerformTraversalsStart=905025341662, DrawStart=905025500929, FrameDeadline=906072191160, FrameInterval=905022818740, FrameStartTime=16666666, SyncQueued=905026547544, SyncStart=906046878853, IssueDrawCommandsStart=906050186801, SwapBuffers=906121674463, FrameCompleted=906125716993, DequeueBufferDuration=2685, QueueBufferDuration=473935, GpuCompleted=906125637335, SwapBuffersCompleted=906125716993, DisplayPresentTime=0, CommandSubmissionCompleted=906121674463, 
+12-15 08:06:55.999 I/OpenGLRenderer(11136): Davey! duration=1108ms; Flags=0, FrameTimelineVsyncId=68629, IntendedVsync=905038857868, Vsync=906038857828, InputEventId=0, HandleInputStart=906053844873, AnimationStart=906053848411, PerformTraversalsStart=906067016592, DrawStart=906067242294, FrameDeadline=906155524490, FrameInterval=906052956745, FrameStartTime=16666666, SyncQueued=906067592608, SyncStart=906125816739, IssueDrawCommandsStart=906126904481, SwapBuffers=906201253163, FrameCompleted=906205778428, DequeueBufferDuration=3386, QueueBufferDuration=301564, GpuCompleted=906205778428, SwapBuffersCompleted=906202835599, DisplayPresentTime=0, CommandSubmissionCompleted=906201253163, 
+12-15 08:06:56.101 I/Maestro (10980): Null child 3/6, parent: android.view.accessibility.AccessibilityNodeInfo@8fbf; boundsInParent: Rect(0, 0 - 413, 3790); boundsInScreen: Rect(0, 128 - 1084, 2339); boundsInWindow: Rect(0, 128 - 1084, 2339); packageName: com.agastyaray.asha; className: android.view.View; text: ; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: root; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_CONTEXT_CLICK - null, AccessibilityAction: ACTION_NEXT_HTML_ELEMENT - null, AccessibilityAction: ACTION_PREVIOUS_HTML_ELEMENT - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]; isTextSelectable: false
+12-15 08:06:56.102 I/Maestro (10980): Null child 4/6, parent: android.view.accessibility.AccessibilityNodeInfo@8fbf; boundsInParent: Rect(0, 0 - 413, 3790); boundsInScreen: Rect(0, 128 - 1084, 2339); boundsInWindow: Rect(0, 128 - 1084, 2339); packageName: com.agastyaray.asha; className: android.view.View; text: ; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: root; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_CONTEXT_CLICK - null, AccessibilityAction: ACTION_NEXT_HTML_ELEMENT - null, AccessibilityAction: ACTION_PREVIOUS_HTML_ELEMENT - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]; isTextSelectable: false
+12-15 08:06:56.103 I/Maestro (10980): Null child 5/6, parent: android.view.accessibility.AccessibilityNodeInfo@8fbf; boundsInParent: Rect(0, 0 - 413, 3790); boundsInScreen: Rect(0, 128 - 1084, 2339); boundsInWindow: Rect(0, 128 - 1084, 2339); packageName: com.agastyaray.asha; className: android.view.View; text: ; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: root; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_CONTEXT_CLICK - null, AccessibilityAction: ACTION_NEXT_HTML_ELEMENT - null, AccessibilityAction: ACTION_PREVIOUS_HTML_ELEMENT - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]; isTextSelectable: false
+12-15 08:06:56.104 I/Maestro (10980): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@96a6; boundsInParent: Rect(0, 0 - 1080, 128); boundsInScreen: Rect(0, 0 - 1080, 128); boundsInWindow: Rect(0, 0 - 1080, 128); packageName: com.agastyaray.asha; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 08:06:56.106 D/Maestro (10980): View hierarchy received in 6216 ms
+12-15 08:06:56.179 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:56.182 D/UiDevice(10980): Waiting 500ms for window update of package com.agastyaray.asha.
+12-15 08:06:56.397 I/WorkerManager( 1757): dispose()
+12-15 08:06:56.397 W/A       ( 1757): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-15 08:06:56.689 W/UiDevice(10980): Timed out waiting 500ms on window update.
+12-15 08:06:56.689 W/UiDevice(10980): java.util.concurrent.TimeoutException: Expected event not received within: 500 ms among: []
+12-15 08:06:56.689 W/UiDevice(10980): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:1071)
+12-15 08:06:56.689 W/UiDevice(10980): 	at androidx.test.uiautomator.UiDevice.waitForWindowUpdate(UiDevice.java:1253)
+12-15 08:06:56.689 W/UiDevice(10980): 	at dev.mobile.maestro.Service.isWindowUpdating(MaestroDriverService.kt:368)
+12-15 08:06:56.689 W/UiDevice(10980): 	at maestro_android.MaestroDriverGrpc$MethodHandlers.invoke(MaestroDriverGrpc.java:1008)
+12-15 08:06:56.689 W/UiDevice(10980): 	at io.grpc.stub.ServerCalls$UnaryServerCallHandler$UnaryServerCallListener.onHalfClose(ServerCalls.java:182)
+12-15 08:06:56.689 W/UiDevice(10980): 	at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.halfClosed(ServerCallImpl.java:356)
+12-15 08:06:56.689 W/UiDevice(10980): 	at io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed.runInContext(ServerImpl.java:879)
+12-15 08:06:56.689 W/UiDevice(10980): 	at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)
+12-15 08:06:56.689 W/UiDevice(10980): 	at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:133)
+12-15 08:06:56.689 W/UiDevice(10980): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-15 08:06:56.689 W/UiDevice(10980): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-15 08:06:56.689 W/UiDevice(10980): 	at java.lang.Thread.run(Thread.java:1012)
+12-15 08:06:56.748 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:56.750 D/UiDevice(10980): Waiting 500ms for window update of package com.agastyaray.asha.
+12-15 08:06:57.253 W/UiDevice(10980): Timed out waiting 500ms on window update.
+12-15 08:06:57.253 W/UiDevice(10980): java.util.concurrent.TimeoutException: Expected event not received within: 500 ms among: []
+12-15 08:06:57.253 W/UiDevice(10980): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:1071)
+12-15 08:06:57.253 W/UiDevice(10980): 	at androidx.test.uiautomator.UiDevice.waitForWindowUpdate(UiDevice.java:1253)
+12-15 08:06:57.253 W/UiDevice(10980): 	at dev.mobile.maestro.Service.isWindowUpdating(MaestroDriverService.kt:368)
+12-15 08:06:57.253 W/UiDevice(10980): 	at maestro_android.MaestroDriverGrpc$MethodHandlers.invoke(MaestroDriverGrpc.java:1008)
+12-15 08:06:57.253 W/UiDevice(10980): 	at io.grpc.stub.ServerCalls$UnaryServerCallHandler$UnaryServerCallListener.onHalfClose(ServerCalls.java:182)
+12-15 08:06:57.253 W/UiDevice(10980): 	at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.halfClosed(ServerCallImpl.java:356)
+12-15 08:06:57.253 W/UiDevice(10980): 	at io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed.runInContext(ServerImpl.java:879)
+12-15 08:06:57.253 W/UiDevice(10980): 	at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)
+12-15 08:06:57.253 W/UiDevice(10980): 	at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:133)
+12-15 08:06:57.253 W/UiDevice(10980): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-15 08:06:57.253 W/UiDevice(10980): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-15 08:06:57.253 W/UiDevice(10980): 	at java.lang.Thread.run(Thread.java:1012)
+12-15 08:06:57.317 D/Maestro (10980): Requesting view hierarchy
+12-15 08:06:57.318 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:57.318 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:57.430 I/Maestro (10980): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@96a6; boundsInParent: Rect(0, 0 - 1080, 128); boundsInScreen: Rect(0, 0 - 1080, 128); boundsInWindow: Rect(0, 0 - 1080, 128); packageName: com.agastyaray.asha; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 08:06:57.430 D/Maestro (10980): View hierarchy received in 113 ms
+12-15 08:06:57.658 D/Maestro (10980): Requesting view hierarchy
+12-15 08:06:57.659 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:57.660 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:57.767 I/Maestro (10980): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@96a6; boundsInParent: Rect(0, 0 - 1080, 128); boundsInScreen: Rect(0, 0 - 1080, 128); boundsInWindow: Rect(0, 0 - 1080, 128); packageName: com.agastyaray.asha; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 08:06:57.768 D/Maestro (10980): View hierarchy received in 110 ms
+12-15 08:06:57.850 W/agastyaray.asha(11136): Accessing hidden method Landroid/view/MotionEvent;->getEventTimeNano()J (unsupported, reflection, allowed)
+12-15 08:06:57.851 D/TaplEvents( 5355): TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=938.0, y[0]=232.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=908042, downTime=908042, deviceId=-1, source=0x1002, displayId=0, eventId=-261560205 }
+12-15 08:06:57.863 I/MediaFocusControl(  522): requestAudioFocus() from uid/pid 10193/11136 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@671b0a8org.chromium.content.browser.AudioFocusDelegate@c2b97c1 callingPack=com.agastyaray.asha req=1 flags=0x0 sdk=35
+12-15 08:06:57.863 I/AudioService.FadeOutManager(  522): unfadeOutUid() uid:10193
+12-15 08:06:57.864 I/Capacitor/Console(11136): File: https://localhost/assets/index-OlaBkqBt.js - Line 66 - Msg: [family] meds http 200 in 6467 ms
+12-15 08:06:57.887 D/StatusBarIconController(  837): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-15 08:06:57.915 D/EGL_emulation(11136): app_time_stats: avg=696.16ms min=77.12ms max=1932.41ms count=3
+12-15 08:06:57.962 D/TaplEvents( 5355): TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=938.0, y[0]=232.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=908175, downTime=908042, deviceId=-1, source=0x1002, displayId=0, eventId=-419040351 }
+12-15 08:06:57.964 E/chromium(11136): [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.277 s for first_image_paint 1.124 s
+12-15 08:06:58.000 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923532, pluginId: App, methodName: removeListener
+12-15 08:06:58.000 V/Capacitor(11136): callback: 105923532, pluginId: App, methodName: removeListener, methodData: {"eventName":"resume","callbackId":"105923517"}
+12-15 08:06:58.001 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923533, pluginId: App, methodName: removeListener
+12-15 08:06:58.001 V/Capacitor(11136): callback: 105923533, pluginId: App, methodName: removeListener, methodData: {"eventName":"resume","callbackId":"105923519"}
+12-15 08:06:58.004 D/Maestro (10980): Requesting view hierarchy
+12-15 08:06:58.005 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:58.005 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:58.197 D/AudioFlinger(  399): mixer(0x7f049758b930) throttle end: throttle time(49)
+12-15 08:06:58.469 E/chromium(11136): [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.277 s for first_image_paint 1.124 s
+12-15 08:06:58.470 I/Capacitor/Console(11136): File: https://localhost/assets/index-OlaBkqBt.js - Line 66 - Msg: [family] state http 200 in 4111 ms
+12-15 08:06:58.473 I/MediaFocusControl(  522): abandonAudioFocus() from uid/pid 10193/11136 clientId=android.media.AudioManager@671b0a8org.chromium.content.browser.AudioFocusDelegate@c2b97c1
+12-15 08:06:58.475 I/MediaFocusControl(  522): requestAudioFocus() from uid/pid 10193/11136 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@671b0a8org.chromium.content.browser.AudioFocusDelegate@c2b97c1 callingPack=com.agastyaray.asha req=3 flags=0x0 sdk=35
+12-15 08:06:58.475 I/AudioService.FadeOutManager(  522): unfadeOutUid() uid:10193
+12-15 08:06:58.475 E/chromium(11136): [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.277 s for first_image_paint 1.124 s
+12-15 08:06:58.574 D/Capacitor(11136): Handling local request: https://localhost/assets/talk-blink-hX8C9pCJ.webp
+12-15 08:06:58.577 D/Capacitor(11136): Handling local request: https://localhost/assets/talk-D1rkovSg.webp
+12-15 08:06:58.695 E/chromium(11136): [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.277 s for first_image_paint 1.124 s
+12-15 08:06:58.929 D/ActivityManager(  522): freezing 3079 com.google.android.webview:webview_service
+12-15 08:06:58.932 D/EGL_emulation(11136): app_time_stats: avg=166.96ms min=40.74ms max=513.10ms count=6
+12-15 08:06:59.083 I/netd    (  337): setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.07ms>
+12-15 08:06:59.083 I/netd    (  337): setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.02ms>
+12-15 08:06:59.083 I/netd    (  337): setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.02ms>
+12-15 08:06:59.083 I/netd    (  337): setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.01ms>
+12-15 08:06:59.084 D/AudioFlinger(  399): mixer(0x7f049758b930) throttle end: throttle time(5)
+12-15 08:06:59.136 I/Maestro (10980): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@96a6; boundsInParent: Rect(0, 0 - 1080, 128); boundsInScreen: Rect(0, 0 - 1080, 128); boundsInWindow: Rect(0, 0 - 1080, 128); packageName: com.agastyaray.asha; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 08:06:59.147 D/Maestro (10980): View hierarchy received in 1143 ms
+12-15 08:06:59.426 I/MediaFocusControl(  522): abandonAudioFocus() from uid/pid 10193/11136 clientId=android.media.AudioManager@671b0a8org.chromium.content.browser.AudioFocusDelegate@c2b97c1
+12-15 08:06:59.432 I/MediaFocusControl(  522): requestAudioFocus() from uid/pid 10193/11136 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@671b0a8org.chromium.content.browser.AudioFocusDelegate@c2b97c1 callingPack=com.agastyaray.asha req=1 flags=0x0 sdk=35
+12-15 08:06:59.433 I/AudioService.FadeOutManager(  522): unfadeOutUid() uid:10193
+12-15 08:06:59.740 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:59.740 D/Maestro (10980): Requesting view hierarchy
+12-15 08:06:59.741 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:59.741 W/QueryController(10980): Could not detect idle state.
+12-15 08:06:59.784 I/Maestro (10980): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@96a6; boundsInParent: Rect(0, 0 - 1080, 128); boundsInScreen: Rect(0, 0 - 1080, 128); boundsInWindow: Rect(0, 0 - 1080, 128); packageName: com.agastyaray.asha; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 08:06:59.785 D/Maestro (10980): View hierarchy received in 45 ms
+12-15 08:06:59.820 D/WindowManager(  522): captureDisplay
+12-15 08:06:59.840 I/hwservicemanager(  135): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-15 08:06:59.840 I/Gralloc4(10936): mapper 4.x is not supported
+12-15 08:07:00.031 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-15 08:06:59.866 D/libEGL  (10936): loaded /vendor/lib64/egl/libEGL_emulation.so
+12-15 08:06:59.868 D/libEGL  (10936): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-15 08:06:59.870 D/libEGL  (10936): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-15 08:06:59.891 W/OpenGLRenderer(10936): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-15 08:07:00.003 I/AiAiEcho( 1700): Predicting[0]: 
+12-15 08:07:00.003 I/AiAiEcho( 1700): EchoTargets: 
+12-15 08:07:00.003 I/AiAiEcho( 1700): Filtered by AiAi flag check: 
+12-15 08:07:00.003 I/AiAiEcho( 1700): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 08:07:00.003 I/AiAiEcho( 1700): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 08:07:00.039 W/PageIndicator(  837): Total number of pages invalid: 0. Assuming 1 page.
+12-15 08:07:00.042 D/EGL_emulation(11136): app_time_stats: avg=277.24ms min=45.98ms max=856.88ms count=4
+12-15 08:07:00.075 D/EGL_emulation(  837): app_time_stats: avg=2427.20ms min=8.23ms max=11180.96ms count=5
+12-15 08:07:00.117 D/CompatibilityChangeReporter(  522): Compat change id reported: 261072174; UID 10193; state: ENABLED
+12-15 08:07:00.117 W/ProcessStats(  522): Tracking association SourceState{55158de com.agastyaray.asha/10193 BTop #18111} whose proc state 2 is better than process ProcessState{e962b2b com.google.android.gms/10131 pkg=com.google.android.gms} proc state 14 (235 skipped)
+12-15 08:07:00.379 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-15 08:07:00.925 I/Capacitor/Console(11136): File: https://localhost/assets/index-OlaBkqBt.js - Line 66 - Msg: [family] inbox http 200 in 2788 ms
+12-15 08:07:00.936 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923534, pluginId: AshaNative, methodName: setFamilyConfig
+12-15 08:07:00.940 V/Capacitor(11136): callback: 105923534, pluginId: AshaNative, methodName: setFamilyConfig, methodData: {"url":"https:\/\/qheqzgxtzcagpayelfxn.supabase.co\/functions\/v1\/family","deviceId":"53effa20-500e-493d-8187-0cbe0109eb1a","secret":"2c0a295712a059565ffac16989e78ae70c9fb3ec9da0d3e5","role":"elder","lang":"en","voiceLang":"en","voiceOn":true,"quietStart":"21:30","quietEnd":"07:30","inCircle":true,"poll":false,"lastId":0,"bubble":false}
+12-15 08:07:00.941 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923535, pluginId: AshaNative, methodName: updateWidget
+12-15 08:07:00.942 V/Capacitor(11136): callback: 105923535, pluginId: AshaNative, methodName: updateWidget, methodData: {"mood":"idle","text":"I'm right here. Tap to open Asha.","unread":0}
+12-15 08:07:00.943 V/Capacitor/Plugin(11136): To native (Capacitor plugin): callbackId: 105923536, pluginId: AshaNative, methodName: updateWidget
+12-15 08:07:00.943 V/Capacitor(11136): callback: 105923536, pluginId: AshaNative, methodName: updateWidget, methodData: {"mood":"idle","text":"I'm right here. Tap to open Asha.","unread":0}
+12-15 08:07:00.947 I/Capacitor/Console(11136): File:  - Line 333 - Msg: undefined
+12-15 08:07:00.957 I/Capacitor/Console(11136): File:  - Line 333 - Msg: undefined
+12-15 08:07:00.958 I/Capacitor/Console(11136): File:  - Line 333 - Msg: undefined
+12-15 08:07:01.197 I/logd    (    0): logdr: UID=0 GID=0 PID=11271 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
