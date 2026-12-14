@@ -7,7 +7,8 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
  * "What a lovely name,", "Ami" and ". Every…". Only the name changes from person to person, so the rest can be kept. */
 export function clipSegments(text: string, names: string[]) {
   const found = names.filter((n) => n.length >= 2);
-  const re = found.length ? new RegExp(`(${found.map(escape).join("|")})`) : null;
+  // whole words only, so a short name ("Ma") never cuts a word ("Make") in two
+  const re = found.length ? new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(${found.map(escape).join("|")})(?![\\p{L}\\p{M}\\p{N}])`, "u") : null;
   return text
     .split(/\s*…\s*/)
     .flatMap((piece) => (re ? piece.split(re) : [piece]))
