@@ -1,0 +1,44 @@
+name: Check Titli clips with Whisper (incoming)
+
+# Scratch helper, only on incoming/* branches: transcribes every distinct clip in incoming/audio
+# and commits incoming/check/asr.json, so each take can be compared with its line.
+on:
+  push:
+    branches: ["incoming/**"]
+    paths: [incoming/check/asr.py]
+
+permissions:
+  contents: write
+
+jobs:
+  asr:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q faster-whisper==1.1.1
+      - run: python incoming/check/asr.py ${{ matrix.shard }} 16
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asr-${{ matrix.shard }}
+          path: asr-${{ matrix.shard }}.json
+  collect:
+    needs: asr
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          merge-multiple: true
+      - run: |
+          python -c "import json,glob; json.dump(sum((json.load(open(f)) for f in sorted(glob.glob('parts/*.json'))), []), open('incoming/check/asr.json','w'), ensure_ascii=False, indent=0)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add incoming/check/asr.json
+          git commit -m "Whisper check of Titli clips"
+          git pull --rebase -q && git push
