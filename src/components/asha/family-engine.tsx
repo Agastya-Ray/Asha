@@ -457,7 +457,7 @@ export function FairyDock() {
                 : line
                   ? t(lang, line)
                   : t(lang, { en: "Hello! I'm right here.", hi: "नमस्ते! मैं यहीं हूँ." });
-    mood = ear === "listening" ? "asking" : ear === "thinking" ? "thinking" : ear === "missed" || ear === "nomic" ? "sad" : ear === "shy" ? "shy" : ear === "blush" ? "blush" : ear === "wake" ? "wakeup" : ear === "stir" ? "stretch" : "wave";
+    mood = ear === "listening" ? "asking" : ear === "thinking" ? "thinking" : ear === "missed" || ear === "nomic" ? "worried" : ear === "shy" ? "shy" : ear === "blush" ? "blush" : ear === "wake" ? "wakeup" : ear === "stir" ? "stretch" : "wave";
   }
 
   // on Today the reminder card already says it, so she stays small and quiet there and does not cover it;

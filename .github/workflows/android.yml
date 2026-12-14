@@ -63,7 +63,7 @@ jobs:
 
       - name: App icon and splash
         continue-on-error: true
-        run: npx --yes @capacitor/assets@3 generate --android --assetPath assets --iconBackgroundColor '#1D6B45' --splashBackgroundColor '#F3EEE4'
+        run: npx --yes @capacitor/assets@3 generate --android --assetPath assets --iconBackgroundColor '#E07B24' --iconBackgroundColorDark '#E07B24' --splashBackgroundColor '#FEF8EB' --splashBackgroundColorDark '#1C203E'
 
       - name: Add Asha's native code (voice, alarms, help)
         run: scripts/ci-step.sh "Prepare android" node scripts/prepare-android.mjs

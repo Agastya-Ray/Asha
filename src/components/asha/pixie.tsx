@@ -27,10 +27,26 @@ import flower from "@/assets/fairy/flower.webp";
 import book from "@/assets/fairy/book.webp";
 import butterfly from "@/assets/fairy/butterfly.webp";
 import bag from "@/assets/fairy/bag.webp";
+import heart from "@/assets/fairy/heart.webp";
+import idea from "@/assets/fairy/idea.webp";
+import worried from "@/assets/fairy/worried.webp";
+import wingUp from "@/assets/fairy/wings/up.webp";
+import wingOpen from "@/assets/fairy/wings/open.webp";
+import wingDown from "@/assets/fairy/wings/down.webp";
+import idleBlink from "@/assets/fairy/face/idle-blink.webp";
+import idleHalf from "@/assets/fairy/face/idle-mouth-half.webp";
+import idleOpen from "@/assets/fairy/face/idle-mouth-open.webp";
+import talkBlink from "@/assets/fairy/face/talk-blink.webp";
+import talkClosed from "@/assets/fairy/face/talk-mouth-closed.webp";
+import talkHalf from "@/assets/fairy/face/talk-mouth-half.webp";
+import { FACE_BOX, POSE_BOX } from "@/lib/asha/pixie-art";
+import { useSpeech } from "@/lib/asha/voice";
 
 /**
  * Asha's fairy: a chibi girl with big teal eyes, long golden hair, a flower crown, a red dress and
- * teal butterfly wings, one picture per mood or pose (Agastya's ChatGPT poses, wings added behind): waving hello,
+ * teal butterfly wings, one picture per mood or pose (Agastya's ChatGPT poses). The wings are their own layer
+ * behind her (four drawn frames that flap), and on her idle and talking pictures her eyes blink and her mouth moves
+ * while she speaks: waving hello,
  * flying, pointing at a reminder, jumping for joy, sitting down to rest, stretching in the morning, tired at bedtime,
  * blushing, bringing a flower, reading, chasing a butterfly, carrying the family's love notes in her bag. Sleepy or shy she
  * hides under a big leaf; asleep she lies on the floor under it. Motion (bobbing, leaning toward a tap,
@@ -62,9 +78,12 @@ export type PixieMood =
   | "flower"
   | "book"
   | "butterfly"
-  | "bag";
+  | "bag"
+  | "heart"
+  | "idea"
+  | "worried";
 
-const ART: Record<PixieMood, string> = { idle, happy, thinking, asking, talk, sad, shy, yawn, sleep, wave, jump, fly, point, sit, behind, flyside, flyup, blush, tired, stretch, wakeup, flower, book, butterfly, bag };
+const ART: Record<PixieMood, string> = { idle, happy, thinking, asking, talk, sad, shy, yawn, sleep, wave, jump, fly, point, sit, behind, flyside, flyup, blush, tired, stretch, wakeup, flower, book, butterfly, bag, heart, idea, worried };
 
 type Look = { x: number; y: number } | undefined;
 
@@ -88,14 +107,86 @@ export function Pixie({ mood = "idle", look, className, style }: { mood?: PixieM
       <div className="pixie-lean absolute inset-0" style={lean}>
         <div className="pixie-art absolute inset-0">
           {was && was !== mood ? (
-            <img key={`was-${was}`} src={ART[was]} alt="" draggable={false} className="pixie-was absolute inset-0 h-full w-full object-contain object-bottom" />
+            <PoseArt key={`was-${was}`} mood={was} className="pixie-was" />
           ) : null}
-          <img key={mood} src={ART[mood]} alt="" draggable={false} className={cn("absolute inset-0 h-full w-full object-contain object-bottom", was && was !== mood && "pixie-in")} />
+          <PoseArt key={mood} mood={mood} className={cn(was && was !== mood && "pixie-in")} live />
           <CrownFlowers mood={mood} />
         </div>
       </div>
       <Extras mood={mood} />
     </div>
+  );
+}
+
+// up, open, down, open again: the "half" frame (wings folded edge-on) hides behind her hair, so it read as the wings vanishing
+const WINGS = [wingUp, wingOpen, wingDown, wingOpen];
+const FACES: Partial<Record<PixieMood, { blink: string; mouth: Record<"closed" | "half" | "open", string | null> }>> = {
+  // idle's own picture has her mouth closed; talk's has it open
+  idle: { blink: idleBlink, mouth: { closed: null, half: idleHalf, open: idleOpen } },
+  talk: { blink: talkBlink, mouth: { closed: talkClosed, half: talkHalf, open: null } },
+};
+
+/** Her mouth while a line plays: open, half, closed in a loose syllable rhythm, so it never looks like a metronome. */
+function useMouth(on: boolean) {
+  const [m, setM] = useState<"closed" | "half" | "open" | null>(null);
+  useEffect(() => {
+    if (!on) {
+      setM(null);
+      return;
+    }
+    let t = 0;
+    const next = () => {
+      const r = Math.random();
+      setM(r < 0.4 ? "open" : r < 0.75 ? "half" : "closed");
+      t = window.setTimeout(next, 90 + Math.random() * 90);
+    };
+    next();
+    return () => window.clearTimeout(t);
+  }, [on]);
+  return m;
+}
+
+/**
+ * One pose drawn in layers inside a box shaped like the pose picture (an SVG viewBox does the "contain, sit on the
+ * floor" fitting): flapping wings behind, her body, then blink and mouth pictures over her face.
+ */
+function PoseArt({ mood, className, live }: { mood: PixieMood; className?: string; live?: boolean }) {
+  const box = POSE_BOX[mood] ?? { w: 1000, h: 1400 };
+  const face = FACES[mood];
+  const speaking = useSpeech((s) => s.active);
+  const mouth = useMouth(Boolean(live && face && speaking));
+  const [l, tp, size, tilt] = box.wings ?? [];
+  const at = (k: string) => {
+    const [x, y, w, h] = FACE_BOX[k];
+    return { x: x * box.w, y: y * box.h, width: w * box.w, height: h * box.h };
+  };
+  const mouthPic = face && mouth ? face.mouth[mouth] : null;
+  const prefix = mood === "idle" ? "idle" : "talk";
+  return (
+    <svg
+      viewBox={`0 0 ${box.w} ${box.h}`}
+      preserveAspectRatio="xMidYMax meet"
+      className={cn("pose-art absolute inset-0 h-full w-full overflow-visible", className)}
+      aria-hidden
+    >
+      {box.wings ? (
+        <g
+          className="pose-wings"
+          transform={tilt ? `rotate(${tilt} ${(l + size / 2) * box.w} ${tp * box.h + (size * box.w) / 2})` : undefined}
+        >
+          {WINGS.map((src, i) => (
+            <image key={i} href={src} className={`wing-f wing-f${i}`} x={l * box.w} y={tp * box.h} width={size * box.w} height={size * box.w} />
+          ))}
+        </g>
+      ) : null}
+      <image href={ART[mood]} x={0} y={0} width={box.w} height={box.h} />
+      {face ? (
+        <>
+          <image href={face.blink} className="pose-blink" {...at(`${prefix}-blink`)} />
+          {mouthPic ? <image href={mouthPic} {...at(`${prefix}-mouth-${mouth}`)} /> : null}
+        </>
+      ) : null}
+    </svg>
   );
 }
 
