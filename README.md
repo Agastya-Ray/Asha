@@ -111,6 +111,15 @@ edit the files in `native/android/`.
 Reminders when the app is closed always use the phone's own voice, so they work offline too.
 Chat and prescription reading try xAI first, then Google Gemini.
 
+### Live Titli (test)
+
+Settings → turn on **Pro**, then **Talk with live Titli**. Talk then answers as Titli, in her own child voice
+(ElevenLabs, phone voice if that fails). Her words come from `api/titli.ts`: Claude when `ANTHROPIC_API_KEY` is set,
+otherwise the same xAI → Gemini fallback as Talk. Her rules: says plainly she is an AI, treats elders with respect
+("aap", "ji"), nudges them back to family, never changes medicines, sends emergencies to Help / 112, gives
+Tele-MANAS 14416 and Elderline 14567, and warns about OTP/KYC/"digital arrest" scams (cyber fraud helpline 1930).
+Claude Opus 5.6 needs Anthropic's 30-day data retention; check this before choosing a model for real users.
+
 ---
 
 ## Server setup (Vercel) — one time
@@ -123,6 +132,8 @@ voice, Talk (Pro) and prescription reading.
 
 | Name | What it does | Where to get it | Cost |
 |---|---|---|---|
+| `ANTHROPIC_API_KEY` | Live Titli: the fairy talks in her own words (Claude) | platform.claude.com → API keys | paid per use |
+| `TITLI_MODEL` | Which Claude model live Titli uses. Default `claude-opus-5-6`; try `claude-haiku-5-5` (far cheaper) or `claude-sonnet-5-6` | you choose | — |
 | `GEMINI_API_KEY` | Talk + prescription reading | aistudio.google.com → Get API key | free tier, no card |
 | `XAI_API_KEY` | Talk + prescription + warm voice | console.x.ai | paid |
 | `GOOGLE_TTS_API_KEY` | warm voice backup | console.cloud.google.com → enable "Cloud Text-to-Speech API" → Credentials → API key | 1M HD + 4M WaveNet characters free each month (billing account needed) |

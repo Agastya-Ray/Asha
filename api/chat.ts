@@ -1,7 +1,7 @@
 // POST /api/chat  { show, say, context, turns }  ->  { ok, show, say }
 // "show" = language written on screen, "say" = language Asha speaks. They can differ
 // (e.g. she speaks Hindi while the screen shows English).
-import { asLang, chatText, guard, json, preflight, readBody } from "./_shared.js";
+import { asLang, chatText, cleanReply as clean, guard, json, parseReply, preflight, readBody } from "./_shared.js";
 
 export function OPTIONS() {
   return preflight();
@@ -62,26 +62,4 @@ export async function POST(request: Request) {
   const showText = clean(parsed.show ?? parsed.say);
   if (!sayText) return json({ ok: false, error: "empty reply" }, 502);
   return json({ ok: true, say: sayText, show: showText || sayText, provider: out.provider });
-}
-
-function parseReply(raw: string): { say: string; show?: string } {
-  const start = raw.indexOf("{");
-  const end = raw.lastIndexOf("}");
-  if (start >= 0 && end > start) {
-    try {
-      const j = JSON.parse(raw.slice(start, end + 1)) as { say?: unknown; show?: unknown };
-      if (typeof j.say === "string") return { say: j.say, show: typeof j.show === "string" ? j.show : undefined };
-    } catch {
-      /* fall through */
-    }
-  }
-  return { say: raw };
-}
-
-function clean(s: string) {
-  return String(s ?? "")
-    .replace(/\*\*/g, "")
-    .replace(/^#{1,6}\s+/gm, "")
-    .trim()
-    .slice(0, 1200);
 }

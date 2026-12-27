@@ -122,6 +122,14 @@ export function SettingsScreen() {
           <Toggle on={s.keepAwake} lang={lang} label={t(lang, { en: "Keep the screen awake. Uses more battery.", hi: "स्क्रीन जगाए रखें. बैटरी ज़्यादा लगेगी." })} onClick={() => s.setPrefs({ keepAwake: !s.keepAwake })} />
         ) : null}
         <Toggle on={s.pro} lang={lang} label={t(lang, { en: "Pro on this phone — talk freely", hi: "इस फ़ोन पर प्रो — खुलकर बात" })} onClick={() => s.setPrefs({ pro: !s.pro })} />
+        {s.pro ? (
+          <Toggle
+            on={s.liveTitli}
+            lang={lang}
+            label={t(lang, { en: "Talk with live Titli (test). Her words come from an AI service.", hi: "लाइव तितली से बात (टेस्ट). उसके शब्द एक AI सेवा से आते हैं." })}
+            onClick={() => s.setPrefs({ liveTitli: !s.liveTitli })}
+          />
+        ) : null}
       </div>
       {!isNative ? (
         <div className="mt-3">

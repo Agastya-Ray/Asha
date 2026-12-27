@@ -56,6 +56,11 @@ export function apiChat(input: { show: Lang; say: Lang; context: string; turns: 
   return post<{ say: string; show: string }>("/api/chat", input);
 }
 
+/** Live Titli: same shape as apiChat, answered by the fairy (Claude when the server has a key). */
+export function apiTitli(input: { show: Lang; say: Lang; context: string; turns: { role: string; content: string }[]; fairyName?: string }) {
+  return post<{ say: string; show: string }>("/api/titli", input);
+}
+
 export type RxMedicine = { name: string; dose: string; times: string[]; food: string; days: number; note: string };
 
 export function apiReadPrescription(image: string) {

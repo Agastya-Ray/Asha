@@ -50,6 +50,7 @@ export const initialPersist = (): Persist => ({
   mealLogs: [],
   checkins: [],
   pro: false,
+  liveTitli: false,
   voiceOn: true,
   richVoice: true,
   fairySounds: true,
@@ -120,7 +121,7 @@ type State = Persist & {
     patch: Partial<
       Pick<
         Persist,
-        "voiceOn" | "richVoice" | "fairySounds" | "speakOnOpen" | "keepAwake" | "pro" | "sosAutoSms" | "familyAlert" | "dailyGreetings" | "wakeTime" | "sleepTime"
+        "voiceOn" | "richVoice" | "fairySounds" | "speakOnOpen" | "keepAwake" | "pro" | "liveTitli" | "sosAutoSms" | "familyAlert" | "dailyGreetings" | "wakeTime" | "sleepTime"
       >
     >,
   ) => void;

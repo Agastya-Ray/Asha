@@ -17,6 +17,7 @@ not receive a copy. Android may include it in your own Google backup if you have
 Only when you use these features:
 - **Prescription photo** — sent to our server and an AI service (xAI or Google Gemini) to read the medicine names. It is not stored.
 - **Talk (Pro)** — your message, your first name, chosen conditions and medicine list are sent to an AI service (xAI or Google Gemini) to write a reply. They are not stored by us.
+- **Live Titli (test, only if switched on)** — the same as Talk, sent to Anthropic (Claude) to write Titli's reply, or to xAI / Google Gemini if Claude is not set up. Not stored by us.
 - **Warm voice** — the sentence to be spoken is sent to a voice service (xAI or Google Cloud Text-to-Speech). Not stored by us.
 
 These providers process the data under their own terms. A random device number is sent with each

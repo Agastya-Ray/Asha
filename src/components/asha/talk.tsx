@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, MicButton, t } from "@/components/asha/bits";
 import { URGENT, useTalkHandoff } from "@/components/asha/voice-command";
 import { useQuietSheet } from "@/components/asha/quiet";
-import { apiChat } from "@/lib/asha/api";
+import { apiChat, apiTitli } from "@/lib/asha/api";
 import { QUIET, minutesSaid } from "@/lib/asha/quiet";
 import { CONDITIONS, text as phrase } from "@/lib/asha/plans";
 import { rxContext } from "@/lib/asha/rx";
@@ -28,6 +28,11 @@ export function TalkScreen() {
   const voiceOn = useAsha((s) => s.voiceOn);
   const rich = useAsha((s) => s.richVoice);
   const setTab = useAsha((s) => s.setTab);
+  // live Titli (Settings, test): the fairy answers in her own words and her own voice
+  const live = useAsha((s) => s.liveTitli);
+  const fairyName = useAsha((s) => s.fairyName) || "Titli";
+  const who = live ? fairyName : "Asha";
+  const voice = live ? "fairy" : rich ? "warm" : "device";
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -58,7 +63,9 @@ export function TalkScreen() {
       meds.map((m) => `${m.name} ${m.dose} at ${m.times.join(", ")}`).join("; ") || "none listed"
     }. ${rxContext(useAsha.getState().prescriptions)} ${memoryContext(useAsha.getState().memories)} Local time: ${new Date().toLocaleString("en-IN")}.`;
     const turns = [...useAsha.getState().chat].slice(-10).map((turn) => ({ role: turn.role, content: turn.text }));
-    const res = await apiChat({ show: lang, say: voiceLang, context, turns });
+    const res = live
+      ? await apiTitli({ show: lang, say: voiceLang, context, turns, fairyName })
+      : await apiChat({ show: lang, say: voiceLang, context, turns });
     setBusy(false);
     if (!res.ok) {
       setError(
@@ -71,7 +78,7 @@ export function TalkScreen() {
       return;
     }
     push({ role: "asha", text: res.show, say: res.say });
-    if (voiceOn) void speak(res.say, voiceLang, rich ? "warm" : "device");
+    if (voiceOn) void speak(res.say, voiceLang, voice);
   }
 
   // Words said with "Tell Asha" on Today arrive here and are sent straight away.
@@ -120,7 +127,7 @@ export function TalkScreen() {
 
   return (
     <div className="py-5">
-      <h1 className="display text-4xl">{t(lang, { en: "Talk with Asha", hi: "आशा से बात" })}</h1>
+      <h1 className="display text-4xl">{live ? t(lang, { en: `Talk with ${who}`, hi: `${who} से बात` }) : t(lang, { en: "Talk with Asha", hi: "आशा से बात" })}</h1>
       <p className="mt-2 text-lg text-quiet">
         {voiceLang !== lang
           ? t(lang, {
@@ -183,17 +190,17 @@ export function TalkScreen() {
               key={`${i}-${turn.role}`}
               className={turn.role === "user" ? "ml-8 rounded-3xl bg-sage-soft px-4 py-3 text-lg" : "mr-6 rounded-3xl border border-line bg-paper px-4 py-3 text-lg"}
             >
-              <p className="text-base font-bold text-quiet">{turn.role === "user" ? name || t(lang, { en: "You", hi: "आप" }) : "Asha"}</p>
+              <p className="text-base font-bold text-quiet">{turn.role === "user" ? name || t(lang, { en: "You", hi: "आप" }) : who}</p>
               <p className="mt-1">{turn.text}</p>
               {turn.role === "asha" && voiceOn ? (
-                <button type="button" className="mt-1 min-h-11 text-base font-bold text-sage" onClick={() => void speak(turn.say ?? turn.text, voiceLang, rich ? "warm" : "device")}>
+                <button type="button" className="mt-1 min-h-11 text-base font-bold text-sage" onClick={() => void speak(turn.say ?? turn.text, voiceLang, voice)}>
                   {t(lang, { en: "Hear again", hi: "फिर सुनें" })}
                 </button>
               ) : null}
             </div>
           ))
         )}
-        {busy ? <p className="text-lg text-quiet">{t(lang, { en: "Asha is thinking…", hi: "आशा सोच रही है…" })}</p> : null}
+        {busy ? <p className="text-lg text-quiet">{live ? t(lang, { en: `${who} is thinking…`, hi: `${who} सोच रही है…` }) : t(lang, { en: "Asha is thinking…", hi: "आशा सोच रही है…" })}</p> : null}
         {error ? <p className="text-lg text-clay">{error}</p> : null}
         <div ref={endRef} />
       </div>

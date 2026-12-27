@@ -191,3 +191,27 @@ function geminiText(body: unknown) {
     .join("")
     .trim();
 }
+
+/** Reads {"say","show"} out of a model reply; falls back to the whole text. */
+export function parseReply(raw: string): { say: string; show?: string } {
+  const start = raw.indexOf("{");
+  const end = raw.lastIndexOf("}");
+  if (start >= 0 && end > start) {
+    try {
+      const j = JSON.parse(raw.slice(start, end + 1)) as { say?: unknown; show?: unknown };
+      if (typeof j.say === "string") return { say: j.say, show: typeof j.show === "string" ? j.show : undefined };
+    } catch {
+      /* fall through */
+    }
+  }
+  return { say: raw };
+}
+
+/** Strips markdown a voice would read aloud, and caps the length. */
+export function cleanReply(s: string) {
+  return String(s ?? "")
+    .replace(/\*\*/g, "")
+    .replace(/^#{1,6}\s+/gm, "")
+    .trim()
+    .slice(0, 1200);
+}

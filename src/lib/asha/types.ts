@@ -178,6 +178,8 @@ export type Persist = {
   mealLogs: MealLog[];
   checkins: Checkin[];
   pro: boolean;
+  /** Talk uses live Titli (her own words and voice) instead of Asha. Beta, off by default. */
+  liveTitli: boolean;
   voiceOn: boolean;
   richVoice: boolean;
   fairySounds: boolean;
