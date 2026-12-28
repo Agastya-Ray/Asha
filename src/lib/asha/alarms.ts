@@ -8,6 +8,7 @@ import { dueLine } from "@/lib/asha/remember";
 import { useAsha } from "@/lib/asha/store";
 import { speakClock, todayKey, toMin } from "@/lib/asha/time";
 import type { Persist } from "@/lib/asha/types";
+import { DEFAULT_FAIRY_ID, knownNames } from "@/lib/asha/voice";
 
 type S = Persist;
 
@@ -155,6 +156,10 @@ export function syncReminders(force = false) {
       quietUntil: s.quietUntil,
       quietBack: backLine(s.voiceLang, s.name),
       quietLang: s.voiceLang,
+      // say reminders in Titli's recorded voice (the clips shipped in the app), unless another voice was chosen
+      clips: !s.fairyVoice || s.fairyVoice.id === DEFAULT_FAIRY_ID,
+      // the names in her lines are said live, so the clips are cut around them (as speak() does)
+      clipNames: knownNames(),
     };
     const payload = JSON.stringify({ items, config });
     if (!force && payload === lastSent) return;

@@ -61,7 +61,7 @@ public class ReminderService extends Service {
             if (line.isEmpty() || !cfg.optBoolean("speak", true)) { finish(id); return START_NOT_STICKY; }
             main.postDelayed(() -> finish(id), 60_000);
             Speaker.get(this).speakWhenSeen(line, cfg.optString("quietLang", "en"),
-                (float) cfg.optDouble("rate", 0.92), 1.0f, SEEN_WAIT, ok -> main.post(() -> finish(id)));
+                (float) cfg.optDouble("rate", 0.92), 1.0f, SEEN_WAIT, cfg.optBoolean("clips", false), ok -> main.post(() -> finish(id)));
             return START_NOT_STICKY;
         }
         if (t == null) { finish(startId); return START_NOT_STICKY; }
@@ -87,7 +87,7 @@ public class ReminderService extends Service {
         main.postDelayed(() -> finish(id), 60_000); // safety stop
         final String cardKey = t.optString("key");
         Speaker.get(this).speakWhenSeen(sentence(t, attempt, maxRepeats), t.optString("lang", "en"),
-            (float) cfg.optDouble("rate", 0.92), 1.0f, SEEN_WAIT, () -> onCard(cardKey), ok -> main.post(() -> finish(id)));
+            (float) cfg.optDouble("rate", 0.92), 1.0f, SEEN_WAIT, cfg.optBoolean("clips", false), () -> onCard(cardKey), ok -> main.post(() -> finish(id)));
         return START_NOT_STICKY;
     }
 
@@ -107,7 +107,7 @@ public class ReminderService extends Service {
         JSONObject cfg = AlarmStore.config(ctx);
         if (t == null || !cfg.optBoolean("speak", true) || AlarmStore.quiet(ctx)) return;
         Speaker.get(ctx).speak(sentence(t, attempt, cfg.optInt("repeats", 2)), t.optString("lang", "en"),
-            (float) cfg.optDouble("rate", 0.92), null);
+            (float) cfg.optDouble("rate", 0.92), 1.0f, cfg.optBoolean("clips", false), null);
     }
 
     /** How long the voice waits for her to fly onto the screen (her fly-in takes about a second). */
@@ -172,7 +172,7 @@ public class ReminderService extends Service {
         JSONObject cfg = AlarmStore.config(ctx);
         if (line.isEmpty() || !cfg.optBoolean("speak", true)) { pending.finish(); return; }
         Speaker.get(ctx).speakWhenSeen(line, cfg.optString("quietLang", "en"),
-            (float) cfg.optDouble("rate", 0.92), 1.0f, SEEN_WAIT, ok -> pending.finish());
+            (float) cfg.optDouble("rate", 0.92), 1.0f, SEEN_WAIT, cfg.optBoolean("clips", false), ok -> pending.finish());
     }
 
     static String sentence(JSONObject t, int attempt, int maxRepeats) {

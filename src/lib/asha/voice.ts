@@ -5,6 +5,7 @@ import { AshaNative, isNative } from "@/lib/asha/native";
 import { todayKey } from "@/lib/asha/time";
 import { useAsha } from "@/lib/asha/store";
 import { clipSegments, spokenPart } from "@/lib/asha/clip-segments";
+import { clipKey, indexKey, stitch } from "@/lib/asha/clip-stitch";
 import { appShown, fairyDrawn, whenHidden } from "@/lib/asha/onscreen";
 import { fairySound, type Sfx } from "@/lib/asha/sfx";
 
@@ -120,35 +121,41 @@ const DEFAULT_FAIRY = { id: DEFAULT_FAIRY_ID, owner: "" };
 // fairy-clips/. Shipped inside the app, so these lines cost nothing and work offline. Read once, when first needed.
 // Lines match whatever their punctuation and spacing, as the pack was sorted (build-pack.py): a piece cut around a
 // name ("! I love it!") finds the clip recorded as "I love it!".
-const clipKey = (lang: Lang, text: string) => `${lang}|${text.toLowerCase().replace(/[^\p{L}\p{N}\p{M}]/gu, "")}`;
 let shippedIndex: Promise<Map<string, string>> | null = null;
-function shippedClip(text: string, lang: Lang): Promise<string | null> {
+function loadShipped() {
   shippedIndex ??= fetch(`${import.meta.env.BASE_URL}fairy-clips/index.json`)
     .then((r) => (r.ok ? (r.json() as Promise<Record<string, string>>) : {}))
     .catch(() => ({}) as Record<string, string>)
     .then((raw) => {
       const map = new Map<string, string>();
       for (const [k, file] of Object.entries(raw)) {
-        const bar = k.indexOf("|");
-        const key = clipKey(k.slice(0, bar) as Lang, k.slice(bar + 1));
+        const key = indexKey(k);
         if (!map.has(key)) map.set(key, file);
       }
       return map;
     });
-  return shippedIndex.then(async (index) => {
-    const file = index.get(clipKey(lang, text));
-    if (!file) return null;
-    try {
-      const res = await fetch(`${import.meta.env.BASE_URL}fairy-clips/${file}`);
-      if (!res.ok) return null;
-      const bytes = new Uint8Array(await res.arrayBuffer());
-      let bin = "";
-      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-      return btoa(bin);
-    } catch {
-      return null;
-    }
-  });
+  return shippedIndex;
+}
+async function shippedFile(file: string): Promise<string | null> {
+  try {
+    const res = await fetch(`${import.meta.env.BASE_URL}fairy-clips/${file}`);
+    if (!res.ok) return null;
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  } catch {
+    return null;
+  }
+}
+async function shippedClip(text: string, lang: Lang): Promise<string | null> {
+  const file = (await loadShipped()).get(clipKey(lang, text));
+  return file ? shippedFile(file) : null;
+}
+/** A piece of a line as recorded clips plus gaps (a name, a medicine): see clip-stitch.ts. */
+async function stitched(text: string, lang: Lang) {
+  const index = await loadShipped();
+  return stitch(text, lang, (k) => index.get(k));
 }
 
 let fairyRestUntil = 0;
@@ -247,7 +254,7 @@ function playClip(b64: string) {
   });
 }
 
-const knownNames = () => {
+export const knownNames = () => {
   const s = useAsha.getState();
   // the people she names in a line (the person, herself, whoever Help rings) are said live; the rest is recorded
   return [s.name, s.fairyName, ...s.contacts.map((c) => c.name), s.emergencyNumber]
@@ -304,11 +311,22 @@ export async function speak(text: string, lang: Lang, prefer: "warm" | "device" 
   if (prefer === "warm" || fairyVoice) {
     try {
       // Titli's name is said on its own, so the rest of the line is one clip the phone keeps for good
-      const parts = fairyVoice ? clipSegments(clean, knownNames()) : [clean];
+      const cut = fairyVoice ? clipSegments(clean, knownNames()) : [clean];
+      // her default voice ships as clips: a piece is built from them like words (clip-stitch.ts), so only what
+      // nobody could record ahead (a name, a medicine, a dose) is left over
+      const pieces =
+        fairyVoice?.id === DEFAULT_FAIRY_ID
+          ? (await Promise.all(cut.map((p) => stitched(p, lang)))).flat()
+          : cut.map((text) => ({ text, file: null as string | null }));
+      const parts = pieces.map((p) => p.text);
       // a piece with no clip (her recorded lines don't have the user's name, say) is said by the phone on its own,
       // so the rest of the line still comes in her recorded voice
       const clips = await Promise.all(
-        parts.map((p) => warmClip(p, lang, fairyVoice ?? undefined).catch((e: unknown) => (fairyVoice ? null : Promise.reject(e)))),
+        pieces.map((p) =>
+          (p.file ? shippedFile(p.file) : Promise.resolve(null))
+            .then((b64) => b64 ?? warmClip(p.text, lang, fairyVoice ?? undefined))
+            .catch((e: unknown) => (fairyVoice ? null : Promise.reject(e))),
+        ),
       );
       if (clips.every((c) => c === null)) throw new Error("no clips");
       for (const [i, b64] of clips.entries()) {

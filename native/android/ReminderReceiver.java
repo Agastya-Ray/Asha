@@ -53,7 +53,8 @@ public class ReminderReceiver extends BroadcastReceiver {
             if (!AlarmStore.config(ctx).optBoolean("speak", true)) return;
             PendingResult pending = goAsync();
             Speaker.get(ctx).speakWhenSeen(ReminderService.sentence(t, attempt, AlarmStore.config(ctx).optInt("repeats", 2)), t.optString("lang", "en"),
-                (float) AlarmStore.config(ctx).optDouble("rate", 0.92), 1.0f, ReminderService.SEEN_WAIT, ok -> pending.finish());
+                (float) AlarmStore.config(ctx).optDouble("rate", 0.92), 1.0f, ReminderService.SEEN_WAIT,
+                AlarmStore.config(ctx).optBoolean("clips", false), ok -> pending.finish());
         }
     }
 }
