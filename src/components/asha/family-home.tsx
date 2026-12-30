@@ -199,7 +199,7 @@ function Joined() {
   const circle = circles.find((c) => c.id === active) ?? circles[0];
   const mine = messages.filter((m) => m.circleId === circle.id);
   const unread = unreadOf({ messages: mine, heardLocal });
-  const label = circle.label || "Maa";
+  const label = circle.label || t(lang, { en: "Your loved one", hi: "आपके अपने" });
   const alerts = unread.filter((m) => m.kind === "alert");
 
   return (

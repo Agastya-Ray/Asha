@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Camera, Image as ImageIcon, Pill } from "lucide-react";
+import { Camera, Image as ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, t } from "@/components/asha/bits";
 import { FairyGuide } from "@/components/asha/fairy-guide";
 import { photoToJpeg, putPhoto, usePhoto } from "@/lib/asha/photos";
+import { medPicture } from "@/lib/asha/pictures";
 import { useAsha } from "@/lib/asha/store";
 import type { Med } from "@/lib/asha/types";
 
@@ -57,7 +58,7 @@ function usePicker(medId: string, onDone?: () => void) {
   };
 }
 
-/** The photo itself, or a soft pill shape when there is none yet. */
+/** The photo itself, or a picture of its kind (tablet, syrup, drops…) when there is none yet. */
 export function MedPicture({ med, className }: { med: Med; className?: string }) {
   const url = usePhoto(med.id, med.photoAt);
   if (!url) {
@@ -65,7 +66,7 @@ export function MedPicture({ med, className }: { med: Med; className?: string })
       <div
         className={`flex items-center justify-center rounded-3xl bg-sage-soft text-sage ${className ?? ""}`}
       >
-        <Pill className="size-1/3" aria-hidden />
+        <img src={medPicture(med)} alt="" draggable={false} className="size-[82%] object-contain" />
       </div>
     );
   }

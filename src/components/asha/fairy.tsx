@@ -3,53 +3,27 @@ import { cn } from "@/lib/cn";
 import { useNow } from "@/components/asha/bits";
 import { useSpeech } from "@/lib/asha/voice";
 import { fairySound } from "@/lib/asha/sfx";
+import peek from "@/assets/fairy/chintu/peek.webp";
+import tumble from "@/assets/fairy/chintu/tumble.webp";
+import letter from "@/assets/fairy/chintu/letter.webp";
+import happy from "@/assets/fairy/chintu/happy.webp";
 import { Pixie, type PixieMood } from "@/components/asha/pixie";
 
 /**
  * Asha's fairy (the pixie, drawn in pixie.tsx) and her mischievous pet "Chintu" —
- * a fluffy round puff with floppy ears and a firefly tail.
+ * a fluffy cream puppy-cat with big ears and a firefly tail (Agastya's pictures).
  */
 
 export type FairyMood = PixieMood;
 
-export type PetMode = "hidden" | "peek" | "tumble" | "envelope";
+export type PetMode = "hidden" | "peek" | "tumble" | "envelope" | "happy";
 
-/** Chintu, the mischievous pet. Shows up only when a message has arrived. */
+const CHINTU: Record<Exclude<PetMode, "hidden">, string> = { peek, tumble, envelope: letter, happy };
+
+/** Chintu, the mischievous pet. Shows up only when a message has arrived: peeks in, tumbles over, holds out the letter. */
 export function Pet({ mode, className }: { mode: PetMode; className?: string }) {
   if (mode === "hidden") return null;
-  return (
-    <svg viewBox="0 0 80 70" className={cn("pet", `pet-${mode}`, className)} role="img" aria-label="Chintu">
-      <g className="pet-body">
-        {/* firefly tail */}
-        <path d="M62 46 Q 74 40 72 30" stroke="#e8d9b5" strokeWidth="4" strokeLinecap="round" fill="none" />
-        <circle className="pet-glow" cx="72" cy="28" r="5" fill="#f4e27a" />
-        {/* floppy ears */}
-        <path className="pet-ear-l" d="M26 22 C 14 6, 4 14, 12 28 Z" fill="#efe3c8" stroke="#d8c7a2" strokeWidth="1" />
-        <path className="pet-ear-r" d="M46 20 C 56 2, 68 10, 58 26 Z" fill="#efe3c8" stroke="#d8c7a2" strokeWidth="1" />
-        {/* round fluffy body */}
-        <ellipse cx="36" cy="44" rx="26" ry="22" fill="#fbf4e3" stroke="#e2d3b0" strokeWidth="1.2" />
-        <path d="M14 40 q-4 4 0 8 M58 40 q4 4 0 8" stroke="#e2d3b0" strokeWidth="1.2" fill="none" />
-        {/* cheeky face: one eye winking */}
-        <ellipse cx="28" cy="40" rx="3" ry="3.6" fill="#2a1a12" />
-        <circle cx="29" cy="38.8" r="1" fill="#fff" />
-        <path d="M40 40 q3 -3 6 0" stroke="#2a1a12" strokeWidth="2" strokeLinecap="round" fill="none" />
-        <ellipse cx="36" cy="46" rx="2.4" ry="1.6" fill="#e48f8f" />
-        <path d="M31 50 Q 36 55 43 49" stroke="#2a1a12" strokeWidth="1.6" strokeLinecap="round" fill="none" />
-        <circle cx="22" cy="47" r="3" fill="#f6b6b6" opacity="0.6" />
-        <circle cx="49" cy="47" r="3" fill="#f6b6b6" opacity="0.6" />
-        {/* little feet */}
-        <ellipse cx="26" cy="65" rx="6" ry="3" fill="#efe3c8" />
-        <ellipse cx="46" cy="65" rx="6" ry="3" fill="#efe3c8" />
-      </g>
-      {mode === "envelope" || mode === "tumble" ? (
-        <g className="pet-envelope">
-          <rect x="22" y="52" width="28" height="18" rx="3" fill="#fffdf8" stroke="#a34b24" strokeWidth="1.4" />
-          <path d="M22 54 L 36 63 L 50 54" stroke="#a34b24" strokeWidth="1.4" fill="none" />
-          <path d="M36 60 c-2-2.4-5.4-.4-3.4 2.2 L36 65 l3.4-2.8 c2-2.6-1.4-4.6-3.4-2.2z" fill="#d6455d" />
-        </g>
-      ) : null}
-    </svg>
-  );
+  return <img src={CHINTU[mode]} alt="Chintu" draggable={false} className={cn("pet object-contain object-bottom", `pet-${mode}`, className)} />;
 }
 
 /** The fairy with her pet. When `news` turns on, Chintu peeks, tumbles in with the envelope and waits. */
@@ -74,8 +48,10 @@ export function FairyScene({
   useEffect(() => {
     timers.current.forEach((t) => window.clearTimeout(t));
     if (!news) {
-      setPet("hidden");
-      return;
+      // the letter was opened: a happy little wave, then he is off again
+      setPet((p) => (p === "envelope" ? "happy" : "hidden"));
+      timers.current = [window.setTimeout(() => setPet("hidden"), 2600)];
+      return () => timers.current.forEach((t) => window.clearTimeout(t));
     }
     setPet("peek");
     timers.current = [window.setTimeout(() => {
@@ -124,7 +100,7 @@ export function FairyScene({
       className={cn("fairy-scene relative shrink-0 select-none", asleepOnFloor ? (size === "sm" ? "h-20 w-36" : "h-24 w-44") : dims)}
     >
       <Pixie mood={autoMood} look={look} className="absolute inset-0 h-full w-full overflow-visible" />
-      <Pet mode={pet} className={cn("absolute bottom-0", size === "lg" ? "-right-6 h-20 w-20" : size === "sm" ? "-right-3 h-10 w-10" : "-right-4 h-14 w-14")} />
+      <Pet mode={pet} className={cn("absolute bottom-0", size === "lg" ? "-right-6 h-24 w-24" : size === "sm" ? "-right-3 h-12 w-12" : "-right-5 h-[4.5rem] w-[4.5rem]")} />
     </button>
   );
 }

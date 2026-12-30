@@ -12,15 +12,15 @@ export function flowersFor(days: number) {
   return MILESTONES.filter((m) => days >= m).length;
 }
 
-/** Each new flower has its own colour, so the change is easy to see. */
+/** Each new flower has its own colour, so the change is easy to see. Pictures: crown.tsx, same order. */
 export const FLOWERS = [
-  { petal: "#ff6fae", heart: "#ffd34d", en: "a pink blossom", hi: "गुलाबी फूल" },
-  { petal: "#a77bff", heart: "#fff1a0", en: "a lavender flower", hi: "बैंगनी फूल" },
-  { petal: "#4fb8ff", heart: "#ffe066", en: "a blue forget-me-not", hi: "नीला फूल" },
-  { petal: "#ff8a5c", heart: "#fff7e0", en: "a coral flower", hi: "मूंगे रंग का फूल" },
-  { petal: "#ffffff", heart: "#ffc21a", en: "a white daisy", hi: "सफ़ेद डेज़ी" },
-  { petal: "#ffc928", heart: "#e46f00", en: "a golden marigold", hi: "सुनहरा गेंदा" },
-  { petal: "#e85bd2", heart: "#fff", en: "a magenta lotus", hi: "गुलाबी कमल" },
+  { en: "a pink blossom", hi: "गुलाबी फूल" },
+  { en: "a lavender flower", hi: "बैंगनी फूल" },
+  { en: "a blue forget-me-not", hi: "नीला फूल" },
+  { en: "a coral flower", hi: "मूंगे रंग का फूल" },
+  { en: "a white daisy", hi: "सफ़ेद डेज़ी" },
+  { en: "a golden marigold", hi: "सुनहरा गेंदा" },
+  { en: "a magenta lotus", hi: "गुलाबी कमल" },
 ];
 
 /** Where each flower sits along the crown: the top first, then out to the sides. -1 is the left end, 1 the right. */

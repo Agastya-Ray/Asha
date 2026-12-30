@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
-import { Card, FieldLabel, t } from "@/components/asha/bits";
+import { Card, FieldLabel, Hear, t } from "@/components/asha/bits";
 import { CONDITIONS, planById, text } from "@/lib/asha/plans";
 import { mealNote, mealTitle } from "@/lib/asha/speech";
 import { latinDigits, medDueOn, todayCheckin } from "@/lib/asha/schedule";
 import { minutesNow, shiftDay, shortWeekday, todayKey, toMin } from "@/lib/asha/time";
+import { mealPicture } from "@/lib/asha/pictures";
 import { AshaNative, isNative } from "@/lib/asha/native";
 import { useAsha } from "@/lib/asha/store";
 import type { ConditionId } from "@/lib/asha/types";
@@ -93,8 +94,13 @@ export function CareScreen() {
       <div className="mt-3 flex flex-col gap-3">
         {meals.map((meal) => (
           <Card key={meal.id}>
-            <p className="text-lg font-bold first-letter:uppercase">{mealTitle(meal, lang)}</p>
-            <p className="mt-1 text-base text-quiet">{mealNote(meal, lang)}</p>
+            <div className="flex items-center gap-3">
+              {mealPicture(meal) ? <img src={mealPicture(meal)} alt="" draggable={false} className="size-20 shrink-0 object-contain" /> : null}
+              <div className="min-w-0 flex-1">
+                <p className="text-lg font-bold first-letter:uppercase">{mealTitle(meal, lang)}</p>
+                <p className="mt-1 text-base text-quiet">{mealNote(meal, lang)}</p>
+              </div>
+            </div>
             <input
               type="time"
               className="field mt-3"
@@ -423,11 +429,19 @@ function Num({
 function PlanBlock({ id }: { id: ConditionId }) {
   const lang = useAsha((s) => s.lang);
   const plan = planById(id);
+  const voiceLang = useAsha((s) => s.voiceLang);
   const known = CONDITIONS.find((c) => c.id === id);
+  const say = [
+    text(plan.plain, voiceLang),
+    `${t(voiceLang, { en: "Plate.", hi: "प्लेट." })} ${text(plan.plate, voiceLang)}`,
+    `${t(voiceLang, { en: "Day.", hi: "दिन." })} ${text(plan.day, voiceLang)}`,
+    `${t(voiceLang, { en: "Tell the doctor.", hi: "डॉक्टर को बताएँ." })} ${text(plan.watch, voiceLang)}`,
+  ].join(" ");
   return (
-    <details className="border-b border-line py-3" open={id === "heart" || id === "diabetes"}>
+    <details className="border-b border-line py-3">
       <summary className="min-h-12 cursor-pointer text-xl font-bold">{known ? text(known.title, lang) : id}</summary>
       <div className="mt-3 space-y-3 text-lg">
+        <Hear say={say} label={t(lang, { en: "Read this to me", hi: "मुझे पढ़कर सुनाएँ" })} />
         <p>{text(plan.plain, lang)}</p>
         <p>
           <span className="font-bold">{t(lang, { en: "Plate. ", hi: "प्लेट. " })}</span>

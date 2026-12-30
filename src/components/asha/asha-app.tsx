@@ -28,7 +28,7 @@ import { TodayScreen } from "@/components/asha/today";
 import { t, useFairyName, useNow } from "@/components/asha/bits";
 import { cn } from "@/lib/cn";
 import { isNative } from "@/lib/asha/native";
-import { clockLabel, dateLabel } from "@/lib/asha/time";
+import { clockLabel, dateLabel, shortWeekday, todayKey } from "@/lib/asha/time";
 import { useAsha } from "@/lib/asha/store";
 import type { Tab } from "@/lib/asha/types";
 import { stopSpeaking, unlockAudio, useSpeech } from "@/lib/asha/voice";
@@ -154,15 +154,17 @@ function Header() {
   return (
     <header className="safe-top sticky top-0 z-20 border-b border-line bg-linen/95 @container px-4 py-3 backdrop-blur-sm">
       {/* a small phone with the largest letters: her picture gives its place to the name and date, or they stack letter by letter */}
-      <div className="mx-auto flex w-full max-w-lg items-center gap-3">
-        <span className="inline-flex @max-[16rem]:hidden size-11 shrink-0 items-center justify-center overflow-hidden logo-badge rounded-full bg-sage text-paper">
+      <div className="mx-auto flex w-full max-w-lg items-center gap-3 @max-[21rem]:gap-2">
+        <span className="inline-flex @max-[16rem]:hidden size-11 @max-[21rem]:size-9 shrink-0 items-center justify-center overflow-hidden logo-badge rounded-full bg-sage text-paper">
           <img src={logo} alt="" className="size-full object-cover" draggable={false} />
         </span>
         <div className="min-w-0 flex-1">
           <p className="display text-2xl leading-none">Asha</p>
           {onboarded || family ? (
-            <p className="mt-1 text-base text-quiet tabular-nums">
-              {dateLabel(lang, now)} · {clockLabel(lang, now)}
+            <p className="mt-1 whitespace-nowrap text-base text-quiet tabular-nums">
+              {/* small phone or large letters: the day is enough, so it stays on one line */}
+              <span className="@max-[27rem]:hidden">{dateLabel(lang, now)}</span>
+              <span className="hidden @max-[27rem]:inline">{shortWeekday(todayKey(now), lang)}</span> · {clockLabel(lang, now)}
             </p>
           ) : (
             <p className="mt-1 text-base text-quiet">{t(lang, { en: "Set up takes a few minutes.", hi: "सेटअप में कुछ मिनट." })}</p>
@@ -174,10 +176,11 @@ function Header() {
               type="button"
               aria-label={t(lang, { en: "Settings", hi: "सेटिंग" })}
               data-tour="settings"
+              aria-current={tab === "settings" ? "page" : undefined}
               onClick={() => openSettings()}
               className={cn(
                 "inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-line",
-                tab === "settings" ? "bg-sage text-paper" : "bg-paper text-ink",
+                tab === "settings" ? "bg-sage-soft text-ink" : "bg-paper text-ink",
               )}
             >
               <Settings className="size-5" aria-hidden />

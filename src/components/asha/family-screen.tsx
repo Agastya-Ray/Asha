@@ -108,7 +108,7 @@ function ConsentForm({ value, onChange }: { value: Consent; onChange: (c: Consen
 function StartCircle() {
   const lang = useAsha((s) => s.lang);
   const name = useAsha((s) => s.name);
-  const [label, setLabel] = useState(lang === "hi" ? "माँ" : "Maa");
+  const [label, setLabel] = useState("");
   const [consent, setConsent] = useState<Consent>({ shareMeds: true, shareMeals: true, shareMood: true, shareMissed: true, digest: false, nudge: true });
   const [busy, setBusy] = useState(false);
   const [slow, setSlow] = useState(false);
@@ -132,7 +132,7 @@ function StartCircle() {
       </Card>
       <div className="mt-5">
         <FieldLabel>{t(lang, { en: "What does your family call you?", hi: "परिवार आपको क्या बुलाता है?" })}</FieldLabel>
-        <input className="field" value={label} onChange={(e) => setLabel(e.target.value)} placeholder={name || "Maa"} maxLength={30} />
+        <input className="field" value={label} onChange={(e) => setLabel(e.target.value)} placeholder={t(lang, { en: "Maa, Papa, Dadi…", hi: "माँ, पापा, दादी…" })} maxLength={30} />
       </div>
       <h2 className="mt-6 text-2xl font-bold">{t(lang, { en: "What may Asha tell them?", hi: "आशा उन्हें क्या बता सकती है?" })}</h2>
       <p className="mt-1 text-base text-quiet">{t(lang, { en: "You decide. Change it any time.", hi: "आप तय करें. कभी भी बदल सकते हैं." })}</p>
@@ -177,6 +177,7 @@ function StartCircle() {
 
 function ElderCircle() {
   const lang = useAsha((s) => s.lang);
+  const myName = useAsha((s) => s.name);
   const voiceLang = useAsha((s) => s.voiceLang);
   const contacts = useAsha((s) => s.contacts);
   const circle = useFamily((s) => s.circles[0]);
@@ -196,7 +197,7 @@ function ElderCircle() {
   });
   const [saved, setSaved] = useState("");
   if (!circle) return null;
-  const label = circle.label || "Maa";
+  const label = circle.label || myName || t(lang, { en: "Your loved one", hi: "आपके अपने" });
   const invite = circle.invite;
   const firstPhone = contacts.find((c) => digits(c.phone).length >= 8)?.phone ?? "";
 

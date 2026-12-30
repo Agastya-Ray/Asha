@@ -10,6 +10,7 @@ import { useAsha } from "@/lib/asha/store";
 import { rxSpoken } from "@/lib/asha/rx";
 import { speak } from "@/lib/asha/voice";
 import { REMIND, hearMemory } from "@/lib/asha/remember";
+import type { Contact } from "@/lib/asha/types";
 import { todayKey } from "@/lib/asha/time";
 import { useRemember } from "@/components/asha/ideas/remember";
 import { HOW, HOW_ANY, howTopic } from "@/lib/asha/how";
@@ -38,19 +39,30 @@ const HELP = /\b(help|emergency|ambulance|sos)\b|मदद|बचाओ|एम�
 // Said in a hurry, or feeling unwell: these place the call at once, no screen to find, no button to hold.
 // ("help me with my medicines" only opens Help; "help!" or "help me" calls.)
 const CALL_NOW =
-  /^\W*(please\W+)?help(\W+me)?(\W+please)?\W*$|\b(emergency|ambulance|sos)\b|\b(i'?m|i am|feeling|feel)\b.{0,12}\b(unwell|not (feeling )?(well|good|okay|ok|right)|sick|ill|dizzy|faint|very bad|terrible)\b|\bcall\b.{0,30}\b(now|quick|quickly|someone|somebody|help|doctor)\b|बचाओ|मदद (करो|करें|चाहिए|कीजिए)|एम्बुलेंस|इमरजेंसी|तबीयत (ठीक नहीं|खराब|ख़राब)|ठीक नहीं लग|बीमार|चक्कर|घबराहट/i;
+  /^\W*(please\W+)?help(\W+me)?(\W+please)?\W*$|\b(emergency|ambulance|sos)\b|\b(i'?m|i am|feeling|feel)\b.{0,12}\b(unwell|not (feeling )?(well|good|okay|ok|right)|sick(?! of)|ill|dizzy|faint|very bad|terrible)\b|\b(not feeling|(don'?t|do not) feel) (so |very |too )?(well|good|okay|ok|right)\b|\bcall\b.{0,30}\b(now|quick|quickly|someone|somebody|help|doctor)\b|बचाओ|मदद (करो|करें|चाहिए|कीजिए)|एम्बुलेंस|इमरजेंसी|तब[ीि]यत (बहुत |कुछ )?(ठीक नहीं|अच्छी नहीं|खराब|ख़राब)|(ठीक|अच्छा) नहीं लग|बीमार|चक्कर|घबराहट/i;
 // Body signs that should never wait for a chat reply (or for the internet): she points straight to Help.
 export const URGENT =
-  /chest (pain|hurts?|pressure|tight)|pain in (my )?chest|can'?t breathe|cannot breathe|can'?t catch my breath|short of breath|fainted|passed out|face (is )?drooping|can'?t (speak|talk|move my)|arm (is )?(weak|numb)|stroke|heart attack|bleeding (a lot|heavily|won'?t stop)|fell and can'?t get up|सीने में दर्द|छाती में दर्द|सांस नहीं|साँस नहीं|बेहोश|लकवा|दिल का दौरा/i;
+  /chest (pain|hurts?|pressure|tight)|pain in (my )?chest|can'?t breathe|cannot breathe|can'?t catch my breath|short of breath|fainted|passed out|face (is )?drooping|can'?t (speak|talk|move my)|arm (is )?(weak|numb)|stroke|heart attack|heart pain|(trouble|difficulty|problem|hard time) breathing|(hard|difficult) to breathe|\bi(?:'m| am) bleeding|bleeding (a lot|heavily|won'?t stop)|fell and can'?t get up|(सीने|छाती|दिल) में (बहुत |तेज़ |तेज )?(दर्द|दबाव|जकड़न|भारीपन)|(सांस|साँस) (नहीं|फूल|रुक|लेने में)|(खून|ख़ून) (बह|नहीं रुक)|(हाथ|पैर|चेहरा|मुँह) (सुन्न|टेढ़ा)|बेहोश|लकवा|दिल का दौरा/i;
+// "I fell down": a call now, unless it is a story about another day
+const FELL = /\b(i|i'?ve|i have) (just )?(fell|fallen|slipped)\b|गिर (गया|गई|गयी|पड़ा|पड़ी)/i;
+const LONG_AGO = /\b(yesterday|ago|last (night|week|month|year)|once|when i was)\b|कल|परसों|पहले|बचपन/i;
+// "call Riya", "phone my son", "बेटे को फ़ोन करो"
+const CALL_PERSON = /^\W*(please\W+|can you\W+)?(call|phone|ring|dial)\W+(up\W+)?\S|को (फ़ोन|फोन|फ़ोन|कॉल) (कर|लगा|मिला|कीजिए)/i;
+const DONT = /\b(don'?t|do not|never)\b|मत |नहीं/i;
 const TAKEN = /\b(took|taken|done|finished)\b|ले ली|ले लिया|ले ली है|ली है|खा ली|ले चुकी|ले चुका/i;
-const ATE = /\b(ate|eaten|had (my )?(breakfast|lunch|dinner|food))\b|खा लिया|खाना खा|नाश्ता कर/i;
+const ATE = /\b(ate|eaten|(had|finished|done with) (my |the )?(breakfast|lunch|dinner|food|snack|meal))\b|खा लिया|खाना खा|खाना हो गया|नाश्ता (कर|हो गया|खा)/i;
+// in Hindi a medicine is "eaten" too: "दवा खा लिया" is a dose, not a meal
+const PILL = /\b(medicines?|tablets?|pills?|dose|insulin|syrup|capsules?)\b|दवा|गोली|गोलियाँ|इंसुलिन|कैप्सूल|सिरप/i;
+const PILL_EATEN = /खा (लिया|ली|लीं)|खाई|\b(ate|eaten|had)\b/i;
+// "I took a walk", "I'm done with my bath": nothing to do with a dose
+const OTHER_TOOK = /\b(took|taken|done|finished)\b.{0,14}\b(walk|bath|nap|shower|rest|photo|picture|bus|taxi|auto|break|work|book|call|prayers?)\b/i;
 // "what did the doctor say?", "read my prescription"
 const DOCTOR = /\b(doctor|prescription)\b|डॉक्टर|डाक्टर|पर्ची/i;
 const WATER = /\b(water|glass)\b|पानी/i;
 // "I haven't taken it", "remind me later", "दवा नहीं ली": never mark these as done
 const NOT_YET = /n't\b|\b(not|never|yet|later|remind|forgot|forget|skip)\b|नहीं|नही\b|भूल|बाद में|याद दिला/i;
 
-export type Heard = "call" | "help" | "quiet" | "how" | "remember" | "taken" | "ate" | "not-yet" | "water" | "doctor" | "other";
+export type Heard = "call" | "call-person" | "help" | "quiet" | "how" | "remember" | "taken" | "ate" | "not-yet" | "water" | "doctor" | "other";
 
 /** What a short spoken sentence asks for. Help wins; a "not yet" stops a dose or meal being marked. */
 export function intentOf(said: string): Heard {
@@ -59,14 +71,16 @@ export function intentOf(said: string): Heard {
   if (how && !URGENT.test(said) && !HELP.test(said) && !CALL_NOW.test(said.replace(/\bcall\b/gi, ""))) return "how";
   // "remind me to call the doctor tomorrow" is a note for later, not a call now ("I feel dizzy, remind me" still calls)
   if (REMIND.test(said) && !URGENT.test(said) && !CALL_NOW.test(said.replace(/\bcall\b/gi, ""))) return "remember";
-  if (CALL_NOW.test(said) || URGENT.test(said)) return "call";
+  if (CALL_NOW.test(said) || URGENT.test(said) || (FELL.test(said) && !LONG_AGO.test(said))) return "call";
+  if (CALL_PERSON.test(said) && !DONT.test(said)) return "call-person";
   if (HELP.test(said)) return "help";
   // "I'm going to the temple tomorrow" is a plan to remember; "going to the temple" (now) asks for quiet
   const later = hearMemory(said);
   if (later?.day && later.day !== todayKey() && !/quiet|silent|चुप|शांत/i.test(said)) return "remember";
   if (QUIET.test(said)) return "quiet";
-  const taken = TAKEN.test(said) && !ATE.test(said);
-  const ate = ATE.test(said);
+  const pill = PILL.test(said);
+  const ate = ATE.test(said) && !pill;
+  const taken = !ate && !OTHER_TOOK.test(said) && (TAKEN.test(said) || (pill && PILL_EATEN.test(said)));
   if ((taken || ate) && NOT_YET.test(said)) return "not-yet";
   // "remind me to call Ravi at 5", "I'm going to the temple tomorrow"
   if (hearMemory(said)) return "remember";
@@ -131,6 +145,21 @@ export function VoiceCommand() {
   );
 }
 
+// the same person in both languages, however the relation was saved
+const KIN = [/\bson\b|बेटे|बेटा/i, /\bdaughter\b|बेटी/i, /\bhusband\b|पति/i, /\bwife\b|पत्नी/i, /\bbrother\b|भाई|भैया/i, /\bsister\b|बहन|दीदी/i, /\bdoctor\b|डॉक्टर/i, /\bneighbou?r\b|पड़ोसी/i];
+
+/** The saved person named in a sentence, by name or by what they are ("my son", "बेटी"). */
+export function contactSaid(said: string, contacts: Contact[]) {
+  const low = said.toLowerCase();
+  const dialable = contacts.filter((c) => digits(c.phone).length >= 3);
+  const has = (w: string) => w.trim().length > 1 && low.includes(w.trim().toLowerCase());
+  return (
+    dialable.find((c) => has(c.name)) ??
+    dialable.find((c) => has(c.relation)) ??
+    dialable.find((c) => KIN.some((k) => k.test(said) && k.test(c.relation)))
+  );
+}
+
 /** Does what a short spoken sentence asks: mark a dose or meal, count water, open Help, or hand over to Talk. Used by "Tell Asha" and by the fairy. */
 export function actOnSpoken(said: string) {
   const s = useAsha.getState();
@@ -145,16 +174,15 @@ export function actOnSpoken(said: string) {
     reply("Okay, I have not marked it. I will remind you again.", "ठीक है, मैंने अभी नहीं लिखा. मैं फिर याद दिलाऊँगी.");
     return;
   }
-  if (want === "call") {
+  if (want === "call" || want === "call-person") {
     // "I'm unwell, call Riya" calls Riya; otherwise the emergency number, or the first loved one
-    const low = said.toLowerCase();
-    const who = s.contacts.find(
-      (c) =>
-        digits(c.phone).length >= 3 &&
-        [c.name, c.relation].some(
-          (w) => w?.trim().length > 1 && low.includes(w.trim().toLowerCase()),
-        ),
-    );
+    const who = contactSaid(said, s.contacts);
+    // "call Ravi" and no Ravi is saved: Help opens with everyone's numbers. Never a call to someone else.
+    if (want === "call-person" && !who) {
+      s.setTab("sos");
+      reply("Opening Help.", "मदद खोल रही हूँ.");
+      return;
+    }
     s.setTab("sos");
     useSosNow.getState().request(who?.id ?? "");
     return;
