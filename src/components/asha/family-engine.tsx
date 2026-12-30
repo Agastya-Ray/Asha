@@ -30,6 +30,7 @@ import { AshaNative, isNative } from "@/lib/asha/native";
 import { useAsha } from "@/lib/asha/store";
 import { speak, useSpeech } from "@/lib/asha/voice";
 import { settleStay } from "@/lib/asha/stay";
+import { useRoom } from "@/lib/asha/room";
 import { fairySound, fairySoundOnce, type Sfx } from "@/lib/asha/sfx";
 
 /** Keeps the Family Circle in sync: on open, on return to the app, and when a push arrives. */
@@ -108,6 +109,7 @@ export function FairyDock() {
   const heardLocal = useFamily((s) => s.heardLocal);
   const speaking = useSpeech((s) => s.active);
   const now = useNow();
+  const room = useRoom(tab, speaking);
   const [rested, setRested] = useState(readRest);
   // "Don't want me around?": ask why, react, then say good night and fade away
   const [bye, setBye] = useState<"" | "ask" | "sad" | "brave" | "yawn" | "settle" | "lie" | "gone">("");
@@ -462,9 +464,11 @@ export function FairyDock() {
 
   // on Today the reminder card already says it, so she stays small and quiet there and does not cover it;
   // with nothing to say she is small and quiet everywhere
-  const quiet = ear === "stir" || (!ear && ((tab === "today" && (kind === "due" || kind === "missed")) || (kind === "idle" && !bubble) || kind === "sleep"));
+  // a reminder bubble never sits on a button, and while something is being typed or changed she makes herself small
+  const due = kind === "due" || kind === "missed";
+  const quiet = ear === "stir" || (!ear && ((due && (tab === "today" || !room.bubble)) || (room.editing && kind !== "news") || (kind === "idle" && !bubble) || kind === "sleep"));
   talking.current = !quiet;
-  if (quiet && perch && tab === "today" && (kind === "due" || kind === "missed")) {
+  if (quiet && perch && tab === "today" && due) {
     return createPortal(
       <div data-fairy={kind} className="fairy-perched">
         <FairyScene news={news} mood={mood} size="sm" label={bubble ? `${label}: ${bubble}` : label} onTap={onTap} />
@@ -472,10 +476,19 @@ export function FairyDock() {
       perch,
     );
   }
+  const onFloor = kind === "sleep" && (!ear || ear === "stir");
+  // small, she stands where no button is under her; with no such spot, taps go through her to the button,
+  // and on a form she slips away until there is room again
+  const lift = quiet && !onFloor ? room.lift : 0;
+  const slipped = lift === null && room.editing;
   return (
-    <div data-fairy={kind} className={`fairy-dock fixed right-3 z-30 flex items-end gap-2 ${kind === "sleep" && (!ear || ear === "stir") ? "fairy-dock-floor" : speaking ? "fairy-dock-up" : ""}`}>
+    <div
+      data-fairy={kind}
+      className={cn("fairy-dock pointer-events-none fixed right-3 z-30 flex items-end justify-end gap-2 pl-3", onFloor ? "fairy-dock-floor" : speaking && "fairy-dock-up", slipped ? "opacity-0" : lift !== null && "*:pointer-events-auto")}
+      style={lift ? { bottom: `calc(${speaking ? "10rem" : "5.5rem"} + env(safe-area-inset-bottom) + ${lift}px)` } : undefined}
+    >
       {quiet ? null : (
-        <div className="mb-6 max-w-[11rem] rounded-2xl rounded-br-sm border border-line bg-paper px-3 py-2 text-base font-bold shadow-sm">
+        <div className="mb-6 min-w-0 max-w-[11rem] rounded-2xl rounded-br-sm border border-line bg-paper px-3 py-2 text-base font-bold shadow-sm">
           {bubble}
           {kind === "news" ? null : (
             <button type="button" className="mt-1 block min-h-9 text-sm font-semibold text-quiet underline" onClick={askWhy}>

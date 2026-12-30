@@ -87,7 +87,7 @@ export function MedEditor({
   const [often, setOften] = useState<Often>(oftenOf(initial));
 
   return (
-    <Card>
+    <Card className="is-editing">
       <FieldLabel>{t(lang, { en: "Medicine name", hi: "दवा का नाम" })}</FieldLabel>
       <SpeakField value={med.name} onChange={(v) => setMed({ ...med, name: v })} placeholder={t(lang, { en: "Metformin", hi: "मेटफॉर्मिन" })} />
       <div className="mt-4">

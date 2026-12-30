@@ -178,7 +178,6 @@ function StartCircle() {
 function ElderCircle() {
   const lang = useAsha((s) => s.lang);
   const voiceLang = useAsha((s) => s.voiceLang);
-  const rich = useAsha((s) => s.richVoice);
   const contacts = useAsha((s) => s.contacts);
   const circle = useFamily((s) => s.circles[0]);
   const members = useFamily((s) => s.members);
@@ -206,12 +205,12 @@ function ElderCircle() {
       void speak(
         voiceLang === "hi" ? "अभी कोई नया संदेश नहीं है. मैं यहीं हूँ." : "No new messages right now. I'm right here.",
         voiceLang,
-        rich ? "warm" : "device",
+        "fairy",
       );
       return;
     }
     const text = [...unread].reverse().map((m) => textOf(m, voiceLang)).join(" ... ");
-    void speak(text, voiceLang, rich ? "warm" : "device");
+    void speak(text, voiceLang, "fairy");
     void markHeard(unread.map((m) => m.id));
   }
 

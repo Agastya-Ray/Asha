@@ -46,6 +46,21 @@ if (isNative) {
   }).catch(() => undefined);
 }
 
+/**
+ * Can her face be seen? Only her feet showing above the tab bar, or her wings under the header, is not seeing her:
+ * the upper part of her picture must be clear of both. Only what scrolls with the page slides under them; her corner,
+ * her trips and the speaking peek float above. (The intro's garden fills the screen, so any of it will do.)
+ */
+function faceShown(el: HTMLElement, r: DOMRect) {
+  if (r.height > window.innerHeight * 0.6) return true;
+  if (!el.closest("main")) return r.top + r.height * 0.5 <= window.innerHeight && r.top + r.height * 0.2 >= 0;
+  const nav = document.querySelector("nav.dock")?.getBoundingClientRect();
+  const header = document.querySelector("header")?.getBoundingClientRect();
+  const floor = nav && nav.height > 0 ? Math.min(nav.top, window.innerHeight) : window.innerHeight;
+  const roof = header && header.bottom > 0 ? header.bottom : 0;
+  return r.top + r.height * 0.5 <= floor && r.top + r.height * 0.2 >= roof;
+}
+
 /** Is a fairy (any Pixie: the dock, a roaming trip, the tour, the intro, a sheet, or the speaking peek) drawn and visible? */
 export function fairyDrawn(notPeek = false) {
   if (typeof document === "undefined") return true;
@@ -55,6 +70,7 @@ export function fairyDrawn(notPeek = false) {
     // a little picture of her on a card ("Ask me how") is not her speaking: she must be fairy-sized (the dock's smallest is 96px)
     if (r.width < 40 || r.height < 88) continue;
     if (r.bottom <= 0 || r.right <= 0 || r.top >= window.innerHeight || r.left >= window.innerWidth) continue;
+    if (!faceShown(el, r)) continue;
     const st = window.getComputedStyle(el);
     if (st.visibility === "hidden" || st.display === "none") continue;
     let o = 1;

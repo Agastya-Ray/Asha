@@ -30,7 +30,6 @@ export function Card({ className, children }: { className?: string; children: Re
 export function Hear({ say, label, round = false }: { say: string; label: string; round?: boolean }) {
   const voiceLang = useAsha((s) => s.voiceLang);
   const voiceOn = useAsha((s) => s.voiceOn);
-  const rich = useAsha((s) => s.richVoice);
   if (!voiceOn) return null;
   // round: just the speaker, beside the words it reads out (the label stays for screen readers)
   if (round)
@@ -38,7 +37,7 @@ export function Hear({ say, label, round = false }: { say: string; label: string
       <button
         type="button"
         aria-label={label}
-        onClick={() => void speak(say, voiceLang, rich ? "warm" : "device")}
+        onClick={() => void speak(say, voiceLang, "fairy")}
         className="hear-round inline-flex size-12 shrink-0 items-center justify-center rounded-full active:scale-[0.95]"
       >
         <Volume2 className="size-6" aria-hidden />
@@ -47,7 +46,7 @@ export function Hear({ say, label, round = false }: { say: string; label: string
   return (
     <button
       type="button"
-      onClick={() => void speak(say, voiceLang, rich ? "warm" : "device")}
+      onClick={() => void speak(say, voiceLang, "fairy")}
       className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line bg-linen px-4 text-base font-bold text-ink active:scale-[0.97]"
     >
       <Volume2 className="size-5" aria-hidden />

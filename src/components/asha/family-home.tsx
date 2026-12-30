@@ -191,7 +191,6 @@ function Join() {
 function Joined() {
   const lang = useAsha((s) => s.lang);
   const voiceLang = useAsha((s) => s.voiceLang);
-  const rich = useAsha((s) => s.richVoice);
   const myName = useAsha((s) => s.name);
   const circles = useFamily((s) => s.circles);
   const messages = useFamily((s) => s.messages);
@@ -221,7 +220,7 @@ function Joined() {
           label={t(lang, { en: "Tap the fairy to hear updates", hi: "अपडेट सुनने के लिए परी को छुएँ" })}
           onTap={() => {
             if (!unread.length) return;
-            void speak([...unread].reverse().map((m) => textOf(m, voiceLang)).join(" ... "), voiceLang, rich ? "warm" : "device");
+            void speak([...unread].reverse().map((m) => textOf(m, voiceLang)).join(" ... "), voiceLang, "fairy");
             void markHeard(unread.map((m) => m.id));
           }}
         />

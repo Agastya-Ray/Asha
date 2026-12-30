@@ -5,6 +5,7 @@ import { setDeviceId } from "@/lib/asha/api";
 import { isNative } from "@/lib/asha/native";
 import { buildAgenda, shouldSpeak } from "@/lib/asha/schedule";
 import { backLine, isQuiet } from "@/lib/asha/quiet";
+import { helpFirst } from "@/lib/asha/calm";
 import { greeting } from "@/lib/asha/speech";
 import { useAsha } from "@/lib/asha/store";
 import { setHush, speak, useSpeech } from "@/lib/asha/voice";
@@ -22,7 +23,7 @@ async function webTick() {
   if (isNative || !s.hydrated || !s.onboarded || s.appRole !== "elder" || !s.voiceOn) return;
   // while she is showing the person round, nothing else speaks over her
   if (!s.tourDone) return;
-  if (useSpeech.getState().active) return;
+  if (useSpeech.getState().active || helpFirst()) return;
   const items = buildAgenda(s);
   if (isQuiet(s)) {
     // quiet mode: a silent card and a buzz, once; not marked as said, so it is said when quiet ends

@@ -4,9 +4,12 @@
 #   LIST: a .json list of {"lang", "text", "file"} (file is relative to PACK), or a .csv with the columns
 #         id, language, text and file (time-lines.csv as ChatGPT sends it back, see README.md)
 # The text is the line as the app writes it ("सुबह 8 बजकर 5 मिनट"), which is what the app looks up; how it was
-# said may differ (the take says "पाँच"). Clips are re-encoded to the app's size (mono 24 kHz, 64 kbps) and numbered
+# said may differ (the take says "पाँच"). Clips are re-encoded to the app's size (mono 24 kHz, 64 kbps), trimmed of silence at both ends (trim.py), and numbered
 # after the last one. A line that already has a clip keeps it unless REPLACE=1.
 import csv, json, os, re, subprocess, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from trim import trim
 
 pack, list_path = sys.argv[1:3]
 clips = "public/fairy-clips"
@@ -39,6 +42,7 @@ for r in rows:
     n += 1
     out = f"{n:04d}.mp3"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", "24000", "-b:a", "64k", f"{clips}/{out}"], check=True)
+    trim(f"{clips}/{out}")
     index[f"{r['lang']}|{r['text'].strip()}"] = out
     have[k] = f"{r['lang']}|{r['text'].strip()}"
     added += 1

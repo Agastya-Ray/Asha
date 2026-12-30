@@ -152,9 +152,10 @@ function Header() {
   const openSettings = useAsha((s) => s.openSettings);
   const now = useNow();
   return (
-    <header className="safe-top sticky top-0 z-20 border-b border-line bg-linen/95 px-4 py-3 backdrop-blur-sm">
+    <header className="safe-top sticky top-0 z-20 border-b border-line bg-linen/95 @container px-4 py-3 backdrop-blur-sm">
+      {/* a small phone with the largest letters: her picture gives its place to the name and date, or they stack letter by letter */}
       <div className="mx-auto flex w-full max-w-lg items-center gap-3">
-        <span className="inline-flex size-11 shrink-0 items-center justify-center overflow-hidden logo-badge rounded-full bg-sage text-paper">
+        <span className="inline-flex @max-[16rem]:hidden size-11 shrink-0 items-center justify-center overflow-hidden logo-badge rounded-full bg-sage text-paper">
           <img src={logo} alt="" className="size-full object-cover" draggable={false} />
         </span>
         <div className="min-w-0 flex-1">
@@ -175,7 +176,7 @@ function Header() {
               data-tour="settings"
               onClick={() => openSettings()}
               className={cn(
-                "inline-flex size-12 items-center justify-center rounded-full border border-line",
+                "inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-line",
                 tab === "settings" ? "bg-sage text-paper" : "bg-paper text-ink",
               )}
             >

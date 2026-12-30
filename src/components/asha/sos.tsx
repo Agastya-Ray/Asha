@@ -3,6 +3,7 @@ import { MessageSquare, Phone } from "lucide-react";
 import { Geolocation } from "@capacitor/geolocation";
 import { Button } from "@/components/ui/button";
 import { Card, t } from "@/components/asha/bits";
+import { helpCalled, helpOpened } from "@/lib/asha/calm";
 import { familyAlert } from "@/lib/asha/family";
 import { AshaNative, isNative } from "@/lib/asha/native";
 import { digits, latinDigits, smsHref, telHref, todayCheckin } from "@/lib/asha/schedule";
@@ -58,7 +59,10 @@ export function SosScreen() {
   const holdTimer = useRef<number | undefined>(undefined);
   const start = useRef(0);
 
-  useEffect(() => () => window.clearInterval(holdTimer.current), []);
+  useEffect(() => {
+    helpOpened();
+    return () => window.clearInterval(holdTimer.current);
+  }, []);
 
   // she heard "I'm not well" (or "call Riya"): no button to find or hold, the call starts now
   const sosNow = useSosNow((q) => q.pending);
@@ -72,6 +76,7 @@ export function SosScreen() {
   const log = (line: string) => setSteps((s) => [...s, line]);
 
   async function runHelp(person?: Contact) {
+    helpCalled();
     setRunning(true);
     setSteps([]);
     const first = person?.phone || (hasEmergency ? emergency : people[0]?.phone);
@@ -81,7 +86,8 @@ export function SosScreen() {
         ? `मैं यहीं हूँ. ${calling ? `${calling} को फ़ोन कर रही हूँ.` : "आपके अपनों को बुला रही हूँ."} जहाँ हैं वहीं रहिए.`
         : `I'm right here. ${calling ? `I'm calling ${calling} now.` : "I'm getting your people now."} Stay where you are.`,
       voiceLang,
-      "device",
+      "fairy",
+      { offline: true }, // her recorded words and the phone's voice only: help never waits for the internet
     );
     log(t(lang, { en: "Finding where you are…", hi: "आपकी जगह ढूँढ रही हूँ…" }));
     // the call must not wait long for a location: a few seconds, then go without it

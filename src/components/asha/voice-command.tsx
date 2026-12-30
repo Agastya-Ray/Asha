@@ -204,7 +204,7 @@ export function actOnSpoken(said: string) {
   }
   // a short ask is read from the saved page, even offline; a longer question goes to Talk, which knows the page too
   if (want === "doctor" && !(s.pro && said.split(/\s+/).length > 6)) {
-    void speak(rxSpoken(s.prescriptions[0], v), v, s.richVoice ? "warm" : "device");
+    void speak(rxSpoken(s.prescriptions[0], v), v, "fairy");
     return;
   }
   if (s.pro) {

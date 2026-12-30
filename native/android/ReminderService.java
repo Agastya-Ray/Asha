@@ -83,7 +83,7 @@ public class ReminderService extends Service {
         }
 
         final int id = startId;
-        if (!cfg.optBoolean("speak", true)) { finish(id); return START_NOT_STICKY; }
+        if (!cfg.optBoolean("speak", true) || inCall(this)) { finish(id); return START_NOT_STICKY; }
         main.postDelayed(() -> finish(id), 60_000); // safety stop
         final String cardKey = t.optString("key");
         Speaker.get(this).speakWhenSeen(sentence(t, attempt, maxRepeats), t.optString("lang", "en"),
@@ -105,9 +105,18 @@ public class ReminderService extends Service {
     /** A reminder that waited its turn is on her card now: say it. */
     static void say(Context ctx, JSONObject t, int attempt) {
         JSONObject cfg = AlarmStore.config(ctx);
-        if (t == null || !cfg.optBoolean("speak", true) || AlarmStore.quiet(ctx)) return;
+        if (t == null || !cfg.optBoolean("speak", true) || AlarmStore.quiet(ctx) || inCall(ctx)) return;
         Speaker.get(ctx).speak(sentence(t, attempt, cfg.optInt("repeats", 2)), t.optString("lang", "en"),
             (float) cfg.optDouble("rate", 0.92), 1.0f, cfg.optBoolean("clips", false), null);
+    }
+
+    /** A phone call is going on (someone may be asking for help): the reminder's card shows, and she stays silent. */
+    static boolean inCall(Context ctx) {
+        android.media.AudioManager am = (android.media.AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+        if (am == null) return false;
+        int mode = am.getMode();
+        return mode == android.media.AudioManager.MODE_IN_CALL || mode == android.media.AudioManager.MODE_IN_COMMUNICATION
+            || mode == android.media.AudioManager.MODE_RINGTONE;
     }
 
     /** How long the voice waits for her to fly onto the screen (her fly-in takes about a second). */

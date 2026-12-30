@@ -54,7 +54,6 @@ export { ago };
 export function Feed({ messages, emptyText }: { messages: FamilyMsg[]; emptyText: string }) {
   const lang = useAsha((s) => s.lang);
   const voiceLang = useAsha((s) => s.voiceLang);
-  const rich = useAsha((s) => s.richVoice);
   const role = useAsha((s) => s.appRole);
   const heardLocal = useFamily((s) => s.heardLocal);
   const [playing, setPlaying] = useState<number | null>(null);
@@ -123,7 +122,7 @@ export function Feed({ messages, emptyText }: { messages: FamilyMsg[]; emptyText
                     type="button"
                     className="ml-auto inline-flex min-h-11 items-center gap-1 rounded-full border border-line bg-paper px-3 font-bold text-ink"
                     onClick={() => {
-                      void speak(textOf(m, voiceLang), voiceLang, rich ? "warm" : "device");
+                      void speak(textOf(m, voiceLang), voiceLang, "fairy");
                       void markHeard([m.id]);
                     }}
                   >

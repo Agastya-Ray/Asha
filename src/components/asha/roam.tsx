@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { t } from "@/components/asha/bits";
 import { Pixie, type PixieMood } from "@/components/asha/pixie";
 import type { Localized } from "@/lib/asha/plans";
+import { helpFirst } from "@/lib/asha/calm";
+import { isEditing } from "@/lib/asha/room";
 import { fairySound } from "@/lib/asha/sfx";
 import { useAsha } from "@/lib/asha/store";
 import { speak, useSpeech } from "@/lib/asha/voice";
@@ -109,6 +111,8 @@ function pick(seen: Set<string>, first: boolean) {
 function free() {
   const s = useAsha.getState();
   if (s.quietUntil > Date.now() || !awake(s.wakeTime, s.sleepTime, new Date())) return false;
+  // Help is no place to play, and she never flies over a form being filled in
+  if (s.tab === "sos" || helpFirst() || isEditing()) return false;
   if (useSpeech.getState().active) return false;
   if (document.querySelector('[role="dialog"], [data-quiet-sheet]')) return false;
   const dock = document.querySelector<HTMLElement>(".fairy-dock, .fairy-perched");
