@@ -1,4 +1,4 @@
-# Transcribes every clip of Titli pack 3 with faster-whisper large-v3, shard i of n. (redo takes) 2
+# Transcribes every clip of Titli pack 3 with faster-whisper large-v3, shard i of n. (redo takes) 2 3
 import csv, glob, json, os, subprocess, sys
 import numpy as np
 from faster_whisper import WhisperModel
