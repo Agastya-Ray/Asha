@@ -21,7 +21,8 @@ for m in re.finditer(r"<node [^>]*>", x):
         a,b,c,e=map(int,re.search(r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", n).groups()); print((a+c)//2,(b+e)//2); break
 ' "$1"
 }
-run_flow() { (cd "$OUT" && maestro test --test-output-dir "$OUT/maestro-${1%.yaml}" "$FLOWS/$1" >> "$OUT/maestro.log" 2>&1); }
+# Maestro can hang while it starts its driver (run 209: 39 minutes, app never opened), so a flow gets 8 minutes, then the retry
+run_flow() { (cd "$OUT" && timeout -k 10 480 maestro test --test-output-dir "$OUT/maestro-${1%.yaml}" "$FLOWS/$1" >> "$OUT/maestro.log" 2>&1); }
 # one retry: the emulator sometimes misses a launch, which is not a test failure
 flow() { log "flow $1"; run_flow "$1" || { log "flow $1 had a failing step, retrying once"; run_flow "$1" || { FAILED=1; log "flow $1 had a failing step (see maestro.log)"; shot "fail-${1%.yaml}"; maestro hierarchy > "$OUT/hierarchy-${1%.yaml}.json" 2>/dev/null; }; }; }
 # the Expand chevron on the row whose title starts with $1 (the group may list other reminders first)

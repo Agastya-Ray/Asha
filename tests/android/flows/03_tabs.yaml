@@ -19,19 +19,23 @@ appId: com.agastyaray.asha
 - takeScreenshot: 32-meds
 # Care is no longer a tab: it opens from the "Meals and my chart" card on Today
 - tapOn: "Today"
+# centred: an element behind the floating tab bar counts as visible, and tapping it opens a tab instead
 - scrollUntilVisible:
     element: "Open meals and my chart"
+    centerElement: true
     direction: DOWN
     timeout: 60000
 - tapOn: "Open meals and my chart"
 - takeScreenshot: 33-care-top
 - scrollUntilVisible:
     element: "Okay"
+    centerElement: true
     direction: DOWN
     timeout: 20000
 - tapOn: "Okay"
 - scrollUntilVisible:
     element: "Fasting sugar"
+    centerElement: true
     direction: DOWN
     timeout: 20000
 - tapOn: "Fasting sugar"
