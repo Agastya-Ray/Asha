@@ -393,7 +393,7 @@ export function FairyDock() {
       kind = "checkin";
       bubble = nudgeBubble(n, lang);
       mood = "asking";
-      label = t(lang, { en: "Tell Asha how you feel", hi: "आशा को बताएँ, आज तबीयत कैसी है" });
+      label = t(lang, { en: `Tell ${fairyName || "your fairy"} how you feel`, hi: `${fairyName || "परी"} को बताएँ, आज तबीयत कैसी है` });
       onTap = () => {
         say(checkinQuestion(voiceLang, name));
         setTab("care");

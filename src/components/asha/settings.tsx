@@ -3,10 +3,12 @@ import { deleteFace } from "@/lib/asha/faces";
 import { FacePicker } from "@/components/asha/ideas/call-faces";
 import { Button } from "@/components/ui/button";
 import { AskHowButton } from "@/components/asha/ideas/ask-how";
-import { Card, Choice, FieldLabel, LangSwitch, SpeakField, t } from "@/components/asha/bits";
+import { Card, Choice, FieldLabel, LangSwitch, SpeakField, t, useFairyName } from "@/components/asha/bits";
 import { useQuietSheet } from "@/components/asha/quiet";
 import { ReminderHealth } from "@/components/asha/reminder-health";
 import { VoicePicker } from "@/components/asha/voice-picker";
+import { BrainSettings } from "@/components/asha/brain-settings";
+import { useBrain } from "@/lib/asha/brain";
 import { CONDITIONS } from "@/lib/asha/plans";
 import { AshaNative, isNative } from "@/lib/asha/native";
 import { forgetMe, testPush, useFamily } from "@/lib/asha/family";
@@ -16,6 +18,7 @@ import { newId, useAsha } from "@/lib/asha/store";
 import type { Lang, TextSize } from "@/lib/asha/types";
 
 export function SettingsScreen() {
+  const me = useFairyName();
   const s = useAsha();
   const lang = s.lang;
   const [confirm, setConfirm] = useState(false);
@@ -63,7 +66,7 @@ export function SettingsScreen() {
         <LangSwitch value={s.lang} onChange={(l: Lang) => s.setLang(l)} />
       </div>
       <div className="mt-3">
-        <FieldLabel>{t(lang, { en: "Asha speaks and listens in", hi: "आशा बोलती और सुनती है" })}</FieldLabel>
+        <FieldLabel>{t(lang, { en: `${me} speaks and listens in`, hi: `${me} बोलती और सुनती है` })}</FieldLabel>
         <LangSwitch value={s.voiceLang} onChange={(l: Lang) => s.setVoiceLang(l)} />
         <p className="mt-2 text-base text-quiet">
           {t(lang, {
@@ -121,7 +124,6 @@ export function SettingsScreen() {
         {!isNative ? (
           <Toggle on={s.keepAwake} lang={lang} label={t(lang, { en: "Keep the screen awake. Uses more battery.", hi: "स्क्रीन जगाए रखें. बैटरी ज़्यादा लगेगी." })} onClick={() => s.setPrefs({ keepAwake: !s.keepAwake })} />
         ) : null}
-        <Toggle on={s.pro} lang={lang} label={t(lang, { en: "Pro on this phone — talk freely", hi: "इस फ़ोन पर प्रो — खुलकर बात" })} onClick={() => s.setPrefs({ pro: !s.pro })} />
       </div>
       {!isNative ? (
         <div className="mt-3">
@@ -131,11 +133,13 @@ export function SettingsScreen() {
         </div>
       ) : null}
 
+      <BrainSettings />
+
       <h2 className="mt-6 text-2xl font-bold">{t(lang, { en: "Help and family", hi: "मदद और परिवार" })}</h2>
       <div className="mt-3 flex flex-col gap-2">
         <p className="text-base text-quiet">
           {t(lang, {
-            en: "How a reminder goes: on time, again after 10 minutes, a gentle check after 20, then family on Asha (if shared). A missed dose is never added to the next one: the next morning Asha only says to take today's doses on time.",
+            en: "How a reminder goes: on time, again after 10 minutes, a gentle check after 20, then family on Asha (if shared). A missed dose is never added to the next one: the next morning I only say to take today's doses on time.",
             hi: "याद ऐसे दिलाती हूँ: समय पर, 10 मिनट बाद फिर, 20 मिनट बाद प्यार से पूछना, फिर Asha पर परिवार (अगर साझा है). छूटी दवा अगली में नहीं जोड़ी जाती: अगली सुबह बस आज की दवा समय पर लेने को कहती हूँ.",
           })}
         </p>
@@ -201,7 +205,7 @@ export function SettingsScreen() {
       <h2 className="mt-8 text-2xl font-bold">{t(lang, { en: "About Asha", hi: "आशा के बारे में" })}</h2>
       <div className="mt-3">
         <Button variant="quiet" onClick={() => s.replayIntro()}>
-          {t(lang, { en: "Meet Asha again", hi: "आशा से फिर मिलें" })}
+          {t(lang, { en: `Meet ${me.replace(/^Your/, "your")} again`, hi: `${me} से फिर मिलें` })}
         </Button>
       </div>
 
@@ -211,7 +215,13 @@ export function SettingsScreen() {
       </p>
       {confirm ? (
         <div className="mt-3 flex flex-col gap-2">
-          <Button variant="sos" onClick={() => s.eraseAll()}>
+          <Button
+            variant="sos"
+            onClick={() => {
+              useBrain.getState().save(null);
+              s.eraseAll();
+            }}
+          >
             {t(lang, { en: "Yes, erase", hi: "हाँ, मिटाएँ" })}
           </Button>
           <Button variant="quiet" onClick={() => setConfirm(false)}>

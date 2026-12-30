@@ -99,10 +99,10 @@ export const TOPICS: HowTopic[] = [
       },
       {
         tab: "today",
-        find: { text: { en: /^Tell Asha$/, hi: /^आशा को बताएँ$/ } },
+        find: { text: { en: /^Tell \S.{0,30}$/, hi: /^\S.{0,30} को बताएँ$/ } },
         line: {
-          en: "Or press Tell Asha and just say: I took it.",
-          hi: "या आशा को बताएँ दबाइए और बस बोलिए: ले ली.",
+          en: "Or press this microphone button and just say: I took it.",
+          hi: "या यह माइक वाला बटन दबाइए और बस बोलिए: ले ली.",
         },
         mood: "talk",
       },

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Mic } from "lucide-react";
 import { create } from "zustand";
-import { t } from "@/components/asha/bits";
+import { t, useFairyName } from "@/components/asha/bits";
 import { canListen, listenOnce } from "@/lib/asha/listen";
 import { QUIET, minutesSaid } from "@/lib/asha/quiet";
 import { buildAgenda, digits } from "@/lib/asha/schedule";
@@ -83,6 +83,7 @@ export function intentOf(said: string): Heard {
  */
 export function VoiceCommand() {
   const lang = useAsha((s) => s.lang);
+  const me = useFairyName();
   const [busy, setBusy] = useState(false);
   const [heard, setHeard] = useState("");
   if (!canListen()) return null;
@@ -117,7 +118,7 @@ export function VoiceCommand() {
         className={`flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl text-xl font-bold ${busy ? "listening bg-sage text-paper" : "tell-asha border-2 border-sage bg-paper text-sage"}`}
       >
         <Mic className="size-7" aria-hidden />
-        {busy ? t(lang, { en: "Listening… speak now", hi: "सुन रही हूँ… अब बोलें" }) : t(lang, { en: "Tell Asha", hi: "आशा को बताएँ" })}
+        {busy ? t(lang, { en: "Listening… speak now", hi: "सुन रही हूँ… अब बोलें" }) : t(lang, { en: `Tell ${me.replace(/^Your/, "your")}`, hi: `${me} को बताएँ` })}
       </button>
       <p className="mt-2 text-base text-quiet">
         {heard ||
@@ -203,17 +204,10 @@ export function actOnSpoken(said: string) {
     return;
   }
   // a short ask is read from the saved page, even offline; a longer question goes to Talk, which knows the page too
-  if (want === "doctor" && !(s.pro && said.split(/\s+/).length > 6)) {
+  if (want === "doctor" && said.split(/\s+/).length <= 6) {
     void speak(rxSpoken(s.prescriptions[0], v), v, "fairy");
     return;
   }
-  if (s.pro) {
-    useTalkHandoff.getState().set(said);
-    s.setTab("talk");
-    return;
-  }
-  reply(
-    "I can mark a medicine or a meal, count water, or open Help. Free talking is part of Pro.",
-    "मैं दवा या खाना लिख सकती हूँ, पानी गिन सकती हूँ, या मदद खोल सकती हूँ. खुलकर बातें करना प्रो में है.",
-  );
+  useTalkHandoff.getState().set(said);
+  s.setTab("talk");
 }

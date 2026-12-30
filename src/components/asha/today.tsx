@@ -2,7 +2,7 @@ import { VisitSoon } from "@/components/asha/ideas/prescriptions";
 import { useState } from "react";
 import { Droplets, HeartPulse } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, Hear, t, useNow } from "@/components/asha/bits";
+import { Card, Hear, t, useFairyName, useNow } from "@/components/asha/bits";
 import { ReminderHealth } from "@/components/asha/reminder-health";
 import { FairyStayAsk } from "@/components/asha/fairy-stay";
 import { VoiceCommand } from "@/components/asha/voice-command";
@@ -20,6 +20,7 @@ import type { AgendaItem } from "@/lib/asha/types";
 import { Remembered } from "@/components/asha/ideas/remember";
 
 export function TodayScreen() {
+  const me = useFairyName();
   const now = useNow();
   const lang = useAsha((s) => s.lang);
   const voiceLang = useAsha((s) => s.voiceLang);
@@ -290,7 +291,7 @@ export function TodayScreen() {
           {t(lang, { en: "How today works", hi: "आज कैसे चलता है" })}
         </summary>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-lg">
-          <li>{t(lang, { en: "When a dose is due, Asha speaks the sentence on the card.", hi: "जब दवा का समय हो, आशा कार्ड वाला वाक्य बोलती है." })}</li>
+          <li>{t(lang, { en: `When a dose is due, ${me.replace(/^Your/, "your")} speaks the sentence on the card.`, hi: `जब दवा का समय हो, ${me} कार्ड वाला वाक्य बोलती है.` })}</li>
           <li>{t(lang, { en: "Press the big button after it is taken.", hi: "ले लेने के बाद बड़ा बटन दबाएँ." })}</li>
           <li>{t(lang, { en: "Help stays at the top and opens the numbers you saved.", hi: "मदद ऊपर रहती है और सहेजे नंबर खोलती है." })}</li>
         </ol>
@@ -325,6 +326,7 @@ export function TodayScreen() {
 }
 
 function AgendaCard({ item, perch = false }: { item: AgendaItem; perch?: boolean }) {
+  const me = useFairyName();
   const lang = useAsha((s) => s.lang);
   const logDose = useAsha((s) => s.logDose);
   const logMeal = useAsha((s) => s.logMeal);
@@ -352,7 +354,7 @@ function AgendaCard({ item, perch = false }: { item: AgendaItem; perch?: boolean
         </p>
       ) : null}
       {item.state === "snoozed" ? (
-        <p className="mt-2 text-base font-bold">{t(lang, { en: "Asha will speak again in a few minutes.", hi: "आशा कुछ मिनट में फिर बोलेगी." })}</p>
+        <p className="mt-2 text-base font-bold">{t(lang, { en: `${me} will speak again in a few minutes.`, hi: `${me} कुछ मिनट में फिर बोलेगी.` })}</p>
       ) : null}
       {item.state === "open" ? (
         <p className="mt-2 text-base font-bold">{t(lang, { en: "Still open from earlier. No scolding.", hi: "पहले से खुली है. कोई डाँट नहीं." })}</p>

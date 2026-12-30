@@ -148,7 +148,6 @@ function WhenPicker({ m, onPick }: { m: Memory; onPick: (at: number) => void }) 
 export function RememberSheet() {
   const lang = useAsha((s) => s.lang);
   const name = useAsha((s) => s.name.trim());
-  const pro = useAsha((s) => s.pro);
   const { step, id, open, close } = useRemember();
   const m = useAsha((s) => s.memories.find((x) => x.id === id));
   const update = useAsha((s) => s.updateMemory);
@@ -371,7 +370,7 @@ export function RememberSheet() {
       <p className="mt-1 text-lg leading-snug">{line && t(lang, line)}</p>
       {after ? (
         <div className="mt-3 flex flex-col gap-2">
-          {after === "bad" && pro ? (
+          {after === "bad" ? (
             <Button
               onClick={() => {
                 useAsha.getState().setTab("talk");
@@ -381,7 +380,7 @@ export function RememberSheet() {
               {t(lang, { en: "Talk to me", hi: "मुझसे बात करें" })}
             </Button>
           ) : null}
-          <Button variant={after === "bad" && pro ? "quiet" : "primary"} onClick={close}>
+          <Button variant={after === "bad" ? "quiet" : "primary"} onClick={close}>
             {t(lang, { en: "Thank you", hi: "शुक्रिया" })}
           </Button>
         </div>

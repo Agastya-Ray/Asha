@@ -25,7 +25,7 @@ import { SettingsScreen } from "@/components/asha/settings";
 import { SosScreen } from "@/components/asha/sos";
 import { TalkScreen } from "@/components/asha/talk";
 import { TodayScreen } from "@/components/asha/today";
-import { t, useNow } from "@/components/asha/bits";
+import { t, useFairyName, useNow } from "@/components/asha/bits";
 import { cn } from "@/lib/cn";
 import { isNative } from "@/lib/asha/native";
 import { clockLabel, dateLabel } from "@/lib/asha/time";
@@ -239,6 +239,7 @@ function Nav() {
  * there is no tab bar and the main button sits at the bottom, so the bar goes under the header instead of covering it.
  */
 function Speaking({ docked }: { docked: boolean }) {
+  const me = useFairyName();
   const lang = useAsha((s) => s.lang);
   const active = useSpeech((s) => s.active);
   // just above the tab bar, however tall it is (big text and the phone's own bar make it taller than it looks)
@@ -255,7 +256,7 @@ function Speaking({ docked }: { docked: boolean }) {
       style={docked ? { bottom: above } : undefined}
     >
       <div className="mx-auto flex w-full max-w-lg items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-paper">
-        <p className="text-lg">{t(lang, { en: "Asha is speaking", hi: "आशा बोल रही हैं" })}</p>
+        <p className="text-lg">{t(lang, { en: `${me} is speaking`, hi: `${me} बोल रही है` })}</p>
         <button type="button" onClick={() => stopSpeaking()} className="min-h-11 rounded-xl bg-paper px-4 font-bold text-ink">
           {t(lang, { en: "Stop", hi: "रोकें" })}
         </button>

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { MedPhotoRow, PhotoAsk } from "@/components/asha/ideas/med-photo";
 import { Button } from "@/components/ui/button";
-import { Card, FieldLabel, SpeakField, t } from "@/components/asha/bits";
+import { Card, FieldLabel, SpeakField, t, useFairyName } from "@/components/asha/bits";
 import { apiReadPrescription } from "@/lib/asha/api";
 import { normTime, speakClock, todayKey } from "@/lib/asha/time";
 import { PrescriptionList, RxDetailsEditor, type RxDraft } from "@/components/asha/ideas/prescriptions";
@@ -81,6 +81,7 @@ export function MedEditor({
   onCancel?: () => void;
 }) {
   const lang = useAsha((s) => s.lang);
+  const me = useFairyName();
   const saveMed = useAsha((s) => s.saveMed);
   const [med, setMed] = useState(initial);
   const [hint, setHint] = useState("");
@@ -237,7 +238,7 @@ export function MedEditor({
           }}
         />
         <p className="mt-2 text-base text-quiet">
-          {t(lang, { en: "Asha mentions a refill when 7 or fewer are left.", hi: "7 या कम बचें तो आशा रिफिल कहेगी." })}
+          {t(lang, { en: `${me} mentions a refill when 7 or fewer are left.`, hi: `7 या कम बचें तो ${me} नई दवा लाने को कहेगी.` })}
         </p>
       </div>
       {med.dose.trim() && (often === "asNeeded" || med.times.some(Boolean)) ? (
@@ -307,6 +308,7 @@ async function fileToJpeg(file: File) {
 type Draft = Med & { keep: boolean; noTime: boolean };
 
 export function MedsScreen() {
+  const me = useFairyName();
   const lang = useAsha((s) => s.lang);
   const meds = useAsha((s) => s.meds);
   const removeMed = useAsha((s) => s.removeMed);
@@ -507,8 +509,8 @@ export function MedsScreen() {
           )}
           <p className="text-base text-quiet">
             {t(lang, {
-              en: "One page, in daylight, lying flat. Asha suggests names. She does not add them until you say so.",
-              hi: "एक पन्ना, दिन की रोशनी में, सीधा रखकर. आशा नाम सुझाएगी. आप कहें तब जोड़ेगी.",
+              en: `One page, in daylight, lying flat. ${me} suggests names, and adds them only when you say so.`,
+              hi: `एक पन्ना, दिन की रोशनी में, सीधा रखकर. ${me} नाम सुझाएगी. आप कहें तभी जोड़ेगी.`,
             })}
           </p>
         </div>

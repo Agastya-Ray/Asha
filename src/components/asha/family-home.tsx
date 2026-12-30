@@ -294,14 +294,6 @@ function FamilySettings({ onClose }: { onClose: () => void }) {
           <input type="time" className="field" value={s.wakeTime} onChange={(e) => e.target.value && s.setPrefs({ wakeTime: e.target.value })} />
         </div>
       </div>
-      <div className="mt-4">
-        <Choice
-          selected={s.pro}
-          onClick={() => s.setPrefs({ pro: !s.pro })}
-          title={t(lang, { en: s.pro ? "Pro is on" : "Turn on Pro (free in this test copy)", hi: s.pro ? "प्रो चालू है" : "प्रो चालू करें (इस टेस्ट कॉपी में मुफ़्त)" })}
-          detail={t(lang, { en: "Your own words and voice notes.", hi: "अपने शब्द और आवाज़ वाले संदेश." })}
-        />
-      </div>
       {isNative ? (
         <div className="mt-4">
           <Button
