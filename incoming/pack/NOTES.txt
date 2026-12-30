@@ -1,0 +1,22 @@
+Titli • Pack 3
+
+All requested files are present. Extract the ZIP before importing the voice and art folders. Paths are case-sensitive.
+
+VOICE
+The two unchanged CSVs map to 622 MP3s. The 295 time rows and 327 extra rows include 402 English and 220 Hindi clips. The two additional English recordings are voice/names/Friend.mp3 and voice/names/companion.mp3.
+
+All 624 clips were newly synthesized with Kokoro 1.0 ONNX int8, hf_alpha, speed 0.94 and pitch factor 1.38. No old audio is included. Files are mono 24 kHz MP3, normalized to approximately −19 dBFS RMS. Each end has about 50 ms of quiet. Use a decoder that respects MP3 delay and padding when joining clips.
+
+BEFORE LIVE USE
+Have a fluent Hindi speaker and an Indian pharmacist check the following recordings in the app. Speech recognition gave inconsistent readings even after alternate takes. These are review flags, not confirmed transcription errors. Do not use unverified audio for a live dose or emergency call.
+
+• hi/hi-x003.mp3 and hi/hi-x001.mp3 together should say “एक एक दो को फ़ोन कर रही हूँ. जहाँ हैं वहीं रहिए.” The number uses separately articulated digits. Also check en/en-x004.mp3 for “one one two”.
+• Check each Hindi strength against the say column, especially hi-x073 (30 mg), hi-x076 (60 mg), hi-x081 (150 mg, डेढ़ सौ), hi-x083 (250 mg, ढाई सौ), hi-x089 (650 mg, साढ़े छह सौ), hi-x090 (850 mg, साढ़े आठ सौ) and the millilitres in hi-x092 through hi-x094.
+• Check the medicine names in en-x105 through en-x206. Priority examples include Glimepiride, Telmisartan, Torsemide, Ticagrelor, Paracetamol, Etoricoxib, Sulfasalazine, Levocetirizine, Clopilet and Pan. Several have phonetic readings to aid pronunciation.
+• Check short pieces in context. Hindi बजकर and मिनट endings, isolated date numbers, the English “oh” minutes and some names were hard for automatic transcription to distinguish. The supplied wording in hi-t110 uses “एक गोलियाँ” and has been retained.
+
+CHECKS
+Every MP3 was decoded and checked for signal, sample rate, channel count, peak and average level. Five randomly selected recordings were additionally screened with speech recognition (en-x109, hi-t059, en-x200, hi-x023 and en-x169). The checks do not include human listening approval or playback inside the app.
+
+ART
+All 41 PNGs were visually inspected. The 16 face files preserve the original canvas and alpha. Mouth variants change only the mouth area. Blinks retain the original mouth and replace the eyes, including the small areas where the old lashes covered hair. The seven flowers, four Chintu poses, eight medicine pictures and five meal pictures have transparent backgrounds. The garden is opaque. Its upper 1440 × 2049 pixels match the scaled original exactly.
