@@ -1,5 +1,5 @@
-import type { AgendaItem, Checkin, DoseLog, Meal, MealLog, Med, Persist } from "@/lib/asha/types";
-import { doseSentence, mealSentence } from "@/lib/asha/speech";
+import type { AgendaItem, Checkin, DoseLog, Lang, Meal, MealLog, Med, Persist } from "@/lib/asha/types";
+import { doseSentence, lateDoseSentence, lateMealSentence, mealSentence } from "@/lib/asha/speech";
 import { mealNote, mealTitle } from "@/lib/asha/speech";
 import { minutesNow, todayKey, toMin } from "@/lib/asha/time";
 
@@ -39,6 +39,7 @@ export function buildAgenda(
       else if (log?.status === "skipped") agendaState = "skipped";
       else if (snoozeUntil && snoozeUntil > nowMs) agendaState = "snoozed";
       else if (nowMin >= minutes) agendaState = nowMin - minutes <= 45 ? "now" : "open";
+      const dose = (l: Lang) => (agendaState === "open" ? lateDoseSentence(l, state.name, med) : doseSentence(l, state.name, med, time));
       items.push({
         key,
         kind: "med",
@@ -47,8 +48,8 @@ export function buildAgenda(
         minutes,
         title: med.name,
         detail: `${med.dose}${med.note ? ` · ${med.note}` : ""}`,
-        sentence: doseSentence(state.lang, state.name, med, time),
-        say: doseSentence(state.voiceLang, state.name, med, time),
+        sentence: dose(state.lang),
+        say: dose(state.voiceLang),
         state: agendaState,
       });
     }
@@ -64,6 +65,7 @@ export function buildAgenda(
     else if (snoozeUntil && snoozeUntil > nowMs) agendaState = "snoozed";
     else if (nowMin >= minutes) agendaState = nowMin - minutes <= 45 ? "now" : "open";
     const note = mealNote(meal, state.lang);
+    const eat = (l: Lang) => (agendaState === "open" ? lateMealSentence(l, state.name, meal) : mealSentence(l, state.name, meal, meal.time));
     items.push({
       key,
       kind: "meal",
@@ -72,8 +74,8 @@ export function buildAgenda(
       minutes,
       title: mealTitle(meal, state.lang),
       detail: note,
-      sentence: mealSentence(state.lang, state.name, meal, meal.time),
-      say: mealSentence(state.voiceLang, state.name, meal, meal.time),
+      sentence: eat(state.lang),
+      say: eat(state.voiceLang),
       state: agendaState,
     });
   }

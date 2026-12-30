@@ -30,6 +30,18 @@ export function doseSentence(lang: Lang, name: string, med: Med, time: string) {
   return `${who}, it's ${when}. Time for your ${med.name}, ${med.dose}. ${food} When you have taken it, press the big button.`;
 }
 
+/** A dose still open long after its time: the clock has moved on, so she says it is waiting, not "it's eight".
+ * Built from lines she has recorded (againSentence), with how to take it at the end. */
+export function lateDoseSentence(lang: Lang, name: string, med: Med) {
+  const food = foodSentence(med.food, lang);
+  if (lang === "hi") return `${againSentence(lang, name, `${med.name}, ${med.dose},`)} ${food}`;
+  return `${againSentence(lang, name, `your ${med.name}, ${med.dose},`)} ${food}`;
+}
+
+export function lateMealSentence(lang: Lang, name: string, meal: Meal) {
+  return `${againSentence(lang, name, mealTitle(meal, lang))} ${mealNote(meal, lang)}`.trim();
+}
+
 const PRESET_NAME: Record<MealPreset, { en: string; hi: string }> = {
   breakfast: { en: "breakfast", hi: "नाश्ता" },
   lunch: { en: "lunch", hi: "दोपहर का खाना" },

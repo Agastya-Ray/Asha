@@ -26,7 +26,6 @@ export function TalkScreen() {
   const conditions = useAsha((s) => s.conditions);
   const meds = useAsha((s) => s.meds);
   const voiceOn = useAsha((s) => s.voiceOn);
-  const rich = useAsha((s) => s.richVoice);
   const setTab = useAsha((s) => s.setTab);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -71,7 +70,7 @@ export function TalkScreen() {
       return;
     }
     push({ role: "asha", text: res.show, say: res.say });
-    if (voiceOn) void speak(res.say, voiceLang, rich ? "warm" : "device");
+    if (voiceOn) void speak(res.say, voiceLang, "fairy");
   }
 
   // Words said with "Tell Asha" on Today arrive here and are sent straight away.
@@ -186,7 +185,7 @@ export function TalkScreen() {
               <p className="text-base font-bold text-quiet">{turn.role === "user" ? name || t(lang, { en: "You", hi: "आप" }) : "Asha"}</p>
               <p className="mt-1">{turn.text}</p>
               {turn.role === "asha" && voiceOn ? (
-                <button type="button" className="mt-1 min-h-11 text-base font-bold text-sage" onClick={() => void speak(turn.say ?? turn.text, voiceLang, rich ? "warm" : "device")}>
+                <button type="button" className="mt-1 min-h-11 text-base font-bold text-sage" onClick={() => void speak(turn.say ?? turn.text, voiceLang, "fairy")}>
                   {t(lang, { en: "Hear again", hi: "फिर सुनें" })}
                 </button>
               ) : null}

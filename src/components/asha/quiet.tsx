@@ -43,7 +43,7 @@ export function QuietSheet() {
     return true;
   }, open);
   const sayV = (en: string, hi: string, loud = false) =>
-    void speak(s.voiceLang === "hi" ? hi : en, s.voiceLang, "fairy", loud);
+    void speak(s.voiceLang === "hi" ? hi : en, s.voiceLang, "fairy", { loud });
 
   useEffect(() => {
     if (!open) return;

@@ -159,7 +159,7 @@ async function stitched(text: string, lang: Lang) {
 }
 
 let fairyRestUntil = 0;
-async function warmClip(text: string, lang: Lang, fairy?: { id: string; owner: string }) {
+async function warmClip(text: string, lang: Lang, fairy?: { id: string; owner: string }, offline = false) {
   const key = `${fairy?.id ?? "asha"}|${lang}|${text}`;
   const hit = cache.get(key) ?? (fairy ? await kept(key) : null);
   if (hit) return hit;
@@ -171,6 +171,7 @@ async function warmClip(text: string, lang: Lang, fairy?: { id: string; owner: s
       return shipped;
     }
   }
+  if (offline) throw new Error("offline");
   if (Date.now() < (fairy ? fairyRestUntil : warmRestUntil) || !warmAllowed(!!fairy, text.length)) throw new Error("rest");
   const res = await apiTts(text, lang, fairy);
   if (!res.ok) {
@@ -280,7 +281,11 @@ function report(what: string, text: string) {
 // shows it; out loud it is her recorded sound, then the words.
 const ACTION_SFX: Record<string, Sfx> = { yawn: "yawn", stretch: "stretch", sniff: "sad", giggle: "giggle" };
 
-export async function speak(text: string, lang: Lang, prefer: "warm" | "device" | "fairy", loud = false) {
+export async function speak(text: string, lang: Lang, prefer: "warm" | "device" | "fairy", opts: { loud?: boolean; offline?: boolean } = {}) {
+  const { loud = false } = opts;
+  // offline: only what is already on the phone, so nothing waits for the internet (Help), and nothing is sent out
+  // when "Use the warmer voice when online" is off
+  const offline = !!opts.offline || !useAsha.getState().richVoice;
   const { words, acts } = spokenPart(text);
   if (prefer === "fairy") for (const a of acts) fairySound(ACTION_SFX[a]);
   const clean = words;
@@ -324,7 +329,7 @@ export async function speak(text: string, lang: Lang, prefer: "warm" | "device" 
       const clips = await Promise.all(
         pieces.map((p) =>
           (p.file ? shippedFile(p.file) : Promise.resolve(null))
-            .then((b64) => b64 ?? warmClip(p.text, lang, fairyVoice ?? undefined))
+            .then((b64) => b64 ?? warmClip(p.text, lang, fairyVoice ?? undefined, offline))
             .catch((e: unknown) => (fairyVoice ? null : Promise.reject(e))),
         ),
       );

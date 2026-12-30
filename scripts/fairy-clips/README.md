@@ -52,3 +52,6 @@ files (`asha/titli-time-pack/chatgpt-prompt.md`). When `Titli-Time-Pack.zip` arr
 the new clips up by their text.
 
 Note: `build-pack.py` rebuilds from one full pack and drops clips added this way; run add-clips.py again after it.
+
+Silence at the ends of each clip is trimmed on import (`trim.py`). After `build-pack.py`, run `python3 scripts/fairy-clips/trim.py`
+once; it cuts whole mp3 frames without re-encoding and is safe to run again.
