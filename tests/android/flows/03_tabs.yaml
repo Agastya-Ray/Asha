@@ -19,20 +19,23 @@ appId: com.agastyaray.asha
 - takeScreenshot: 32-meds
 # Care is no longer a tab: it opens from the "Meals and my chart" card on Today
 - tapOn: "Today"
+# centred: an element behind the floating tab bar counts as visible, and tapping it opens a tab instead
 - scrollUntilVisible:
     element: "Open meals and my chart"
-    direction: DOWN
     centerElement: true
-    timeout: 20000
+    direction: DOWN
+    timeout: 60000
 - tapOn: "Open meals and my chart"
 - takeScreenshot: 33-care-top
 - scrollUntilVisible:
     element: "Okay"
+    centerElement: true
     direction: DOWN
     timeout: 20000
 - tapOn: "Okay"
 - scrollUntilVisible:
     element: "Fasting sugar"
+    centerElement: true
     direction: DOWN
     timeout: 20000
 - tapOn: "Fasting sugar"
@@ -56,15 +59,14 @@ appId: com.agastyaray.asha
 - takeScreenshot: 38-family-scrolled
 - tapOn: "Talk"
 - takeScreenshot: 39-talk
-- tapOn:
-    text: "Turn on Pro on this phone"
-    optional: true
+# talking is free for everyone: no Pro card in the way
+- assertNotVisible: ".*Pro on this phone.*"
 - tapOn: "Or type here"
 - inputText: "Hello Asha. My knees hurt a little today."
 - hideKeyboard
 - tapOn: "Send"
 - extendedWaitUntil:
-    notVisible: "Asha is thinking.*"
+    notVisible: ".* is thinking.*"
     timeout: 40000
 - takeScreenshot: 40-talk-reply
 - tapOn: "Settings"

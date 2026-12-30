@@ -21,7 +21,8 @@ for m in re.finditer(r"<node [^>]*>", x):
         a,b,c,e=map(int,re.search(r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", n).groups()); print((a+c)//2,(b+e)//2); break
 ' "$1"
 }
-run_flow() { (cd "$OUT" && maestro test --test-output-dir "$OUT/maestro-${1%.yaml}" "$FLOWS/$1" >> "$OUT/maestro.log" 2>&1); }
+# Maestro can hang while it starts its driver (run 209: 39 minutes, app never opened), so a flow gets 8 minutes, then the retry
+run_flow() { (cd "$OUT" && timeout -k 10 480 maestro test --test-output-dir "$OUT/maestro-${1%.yaml}" "$FLOWS/$1" >> "$OUT/maestro.log" 2>&1); }
 # one retry: the emulator sometimes misses a launch, which is not a test failure
 flow() { log "flow $1"; run_flow "$1" || { log "flow $1 had a failing step, retrying once"; run_flow "$1" || { FAILED=1; log "flow $1 had a failing step (see maestro.log)"; shot "fail-${1%.yaml}"; maestro hierarchy > "$OUT/hierarchy-${1%.yaml}.json" 2>/dev/null; }; }; }
 # the Expand chevron on the row whose title starts with $1 (the group may list other reminders first)
@@ -180,8 +181,14 @@ if [ -z "$xy" ]; then
   xy=$(center "Expand|Show more")
   if [ -n "$xy" ]; then adb shell input tap $xy; log "expanded the Asha group at $xy"; sleep 3; shot 27b-notification-expanded; fi
   # the group lists each reminder collapsed too; expand the Metformin one to show its buttons
-  xy=$(expand_row "^Metformin")
-  if [ -n "$xy" ]; then adb shell input tap $xy; log "expanded the Metformin reminder at $xy"; sleep 3; shot 27c-reminder-expanded; adb exec-out cat /sdcard/ui.xml > "$OUT/shade-expanded-ui.xml"; xy=$(center "Taken"); fi
+  # the reminder can sit inside a second bundle (with "The fairy is on your screen"), so open
+  # whichever arrow is nearest Metformin until its Taken button shows, up to three times
+  for i in 1 2 3; do
+    xy=$(expand_row "^Metformin")
+    [ -n "$xy" ] || break
+    adb shell input tap $xy; log "expanded the Metformin reminder at $xy (try $i)"; sleep 3; shot 27c-reminder-expanded-$i
+    adb exec-out cat /sdcard/ui.xml > "$OUT/shade-expanded-ui.xml"; xy=$(center "Taken"); [ -n "$xy" ] && break
+  done
 fi
 if [ -n "$xy" ]; then adb shell input tap $xy; log "tapped Taken on the notification at $xy"; sleep 3; else FAILED=1; log "no Taken button found in the shade"; fi
 shot 28-after-tapping-taken
@@ -216,6 +223,9 @@ sleep 5; shot 74-help-call
 adb shell input keyevent KEYCODE_BACK; sleep 2
 adb shell am force-stop com.google.android.dialer; adb shell input keyevent KEYCODE_WAKEUP; sleep 2
 shot 75-back-in-asha
+
+# --- Titli's brain: an own AI key reaches Claude (from the WebView) and Gemini (native HTTP) ---
+flow 09_own_ai.yaml
 
 # --- Quiet mode: "I'm going to an event, be quiet" ---
 log "quiet mode test"
@@ -333,13 +343,13 @@ alive 2-no-exact-alarms
 adb shell pm revoke $PKG android.permission.RECORD_AUDIO && log "stress: microphone permission reset"
 relaunch
 # Tell Asha sits below the reminders now, so it can take more than one round of scrolling to reach
-xy=$(find_above_nav "^(Tell Asha|आशा को बताएँ)$")
+xy=$(find_above_nav "^(Tell (your fairy|[^ ]+)|[^ ]+( परी)? को बताएँ)$")
 if [ -n "$xy" ]; then
   adb shell input tap $xy; sleep 3; shot s3a-mic-prompt
   xy=$(center "(?i)don.t allow"); [ -n "$xy" ] && { adb shell input tap $xy; log "stress 3: said Don't allow to the microphone"; } || log "stress 3: no microphone prompt shown"
   sleep 3; shot s3b-after-mic-refused
   # and again: Android stops asking after two refusals, so the app must explain it by itself
-  xy=$(find_webview "^(Tell Asha|आशा को बताएँ)$"); [ -n "$xy" ] && adb shell input tap $xy; sleep 3
+  xy=$(find_webview "^(Tell (your fairy|[^ ]+)|[^ ]+( परी)? को बताएँ)$"); [ -n "$xy" ] && adb shell input tap $xy; sleep 3
   xy=$(center "(?i)don.t allow"); [ -n "$xy" ] && adb shell input tap $xy
   sleep 3; shot s3c-mic-refused-twice
 else FAILED=1; log "stress 3: no Tell Asha button"; fi
@@ -371,7 +381,7 @@ adb shell svc wifi enable; adb shell svc data enable; log "stress: phone online 
 
 # 7. rapid taps: 15 quick taps on the fairy in the app, then on the floating fairy over the home screen
 relaunch
-xy=$(find_webview "^(Chintu$|Hear the reminder|Tell Asha how you feel|Talk to the fairy|Talk to family|Hear family messages|Well done|याद दिलाना सुनें|आशा को बताएँ आप कैसी हैं|परी से बात करें|परिवार से बात करें|परिवार के संदेश सुनें|शाबाश)")
+xy=$(find_webview "^(Chintu$|Hear the reminder|Tell .* how you feel|Talk to the fairy|Talk to family|Hear family messages|Well done|याद दिलाना सुनें|.* को बताएँ, आज तबीयत|परी से बात करें|परिवार से बात करें|परिवार के संदेश सुनें|शाबाश)")
 if [ -n "$xy" ]; then for i in $(seq 15); do adb shell input tap $xy; done; sleep 3; shot s7a-after-rapid-taps-app; log "stress 7: tapped the fairy 15 times at $xy"
 else log "stress 7: fairy not found in the app (she may be away)"; shot s7a-no-fairy; fi
 alive 7a-rapid-taps-app

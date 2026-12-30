@@ -10,7 +10,7 @@ import { useAsha } from "@/lib/asha/store";
 /** Family side: add a photo for each of the elder's medicines. Her phone asks her before using it. */
 export function FamilyMedPhotos({ circle }: { circle: CircleInfo }) {
   const lang = useAsha((s) => s.lang);
-  const label = circle.label || "Maa";
+  const label = circle.label || t(lang, { en: "Your loved one", hi: "आपके अपने" });
   const meds = circle.meds ?? [];
   const input = useRef<HTMLInputElement>(null);
   const [forMed, setForMed] = useState("");

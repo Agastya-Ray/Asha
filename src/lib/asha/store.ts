@@ -49,7 +49,8 @@ export const initialPersist = (): Persist => ({
   doseLogs: [],
   mealLogs: [],
   checkins: [],
-  pro: false,
+  // free talking and own words are for everyone now; the family server still asks for this flag
+  pro: true,
   voiceOn: true,
   richVoice: true,
   fairySounds: true,
@@ -183,6 +184,7 @@ function sanitize(raw: unknown): Persist {
   return {
     ...base,
     ...r,
+    pro: true,
     lang: r.lang === "hi" ? "hi" : "en",
     voiceLang: r.voiceLang === "hi" ? "hi" : r.voiceLang === "en" ? "en" : r.lang === "hi" ? "hi" : "en",
     textSize: r.textSize === "large" || r.textSize === "xl" ? r.textSize : "normal",

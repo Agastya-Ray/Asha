@@ -1,8 +1,9 @@
 import { VisitSoon } from "@/components/asha/ideas/prescriptions";
-import { useState } from "react";
-import { Droplets, HeartPulse } from "lucide-react";
+import { Fragment, useState } from "react";
+import { HeartPulse } from "lucide-react";
+import { mealPicture, waterPicture } from "@/lib/asha/pictures";
 import { Button } from "@/components/ui/button";
-import { Card, Hear, t, useNow } from "@/components/asha/bits";
+import { Card, Hear, t, useFairyName, useNow } from "@/components/asha/bits";
 import { ReminderHealth } from "@/components/asha/reminder-health";
 import { FairyStayAsk } from "@/components/asha/fairy-stay";
 import { VoiceCommand } from "@/components/asha/voice-command";
@@ -20,6 +21,7 @@ import type { AgendaItem } from "@/lib/asha/types";
 import { Remembered } from "@/components/asha/ideas/remember";
 
 export function TodayScreen() {
+  const me = useFairyName();
   const now = useNow();
   const lang = useAsha((s) => s.lang);
   const voiceLang = useAsha((s) => s.voiceLang);
@@ -60,21 +62,15 @@ export function TodayScreen() {
   const low = meds.filter((m) => m.pillsLeft !== null && m.pillsLeft <= 7);
   const hour = now.getHours();
 
-  return (
-    <div className="py-5">
-      <div className="hero flex items-start gap-3">
-        <div className="min-w-0 flex-1">
-          <h1 className="display text-4xl leading-tight">{hello.title}</h1>
-          <p className="mt-2 text-lg text-quiet">{hello.line}</p>
-        </div>
-        <Hear round say={`${helloSay.title} ${helloSay.line}`} label={t(lang, { en: "Hear this", hi: "इसे सुनें" })} />
-      </div>
-
+  const topPart = (
+    <>
       <DayRitual />
       <ReminderHealth />
       <FairyStayAsk />
-
-      {conditions.includes("heart") && checkin?.chestOk !== true ? (
+    </>
+  );
+  const chestPart =
+    conditions.includes("heart") && checkin?.chestOk !== true ? (
         <Card className="mt-5 border-sos bg-sos-soft">
           <p className="text-lg font-bold">
             {checkin?.chestOk === false
@@ -104,8 +100,9 @@ export function TodayScreen() {
             ) : null}
           </div>
         </Card>
-      ) : null}
-
+      ) : null;
+  const nowPart = (
+    <>
       <div className="mt-7 flex items-center justify-between gap-3">
         <h2 className="text-xl font-bold">{t(lang, { en: "Right now", hi: "अभी" })}</h2>
         {progress.total > 0 ? (
@@ -154,6 +151,23 @@ export function TodayScreen() {
         </div>
       ) : null}
       </section>
+    </>
+  );
+
+  return (
+    <div className="py-5">
+      <div className="hero flex items-start gap-3">
+        <div className="min-w-0 flex-1">
+          <h1 className={`display leading-tight ${first ? "text-2xl" : "text-4xl"}`}>{hello.title}</h1>
+          {first ? null : <p className="mt-2 text-lg text-quiet">{hello.line}</p>}
+        </div>
+        {first ? null : <Hear round say={`${helloSay.title} ${helloSay.line}`} label={t(lang, { en: "Hear this", hi: "इसे सुनें" })} />}
+      </div>
+
+      {/* something is due: that comes first, and everything else waits below it (tightness in the chest still leads) */}
+      {(checkin?.chestOk === false ? ["chest", "now", "top"] : first ? ["now", "top", "chest"] : ["top", "chest", "now"]).map((k) => (
+        <Fragment key={k}>{k === "now" ? nowPart : k === "chest" ? chestPart : topPart}</Fragment>
+      ))}
 
       <Remembered />
       <FamilyPhotoOffer />
@@ -207,9 +221,9 @@ export function TodayScreen() {
 
       <Card className="mt-5">
         <div data-pet="water" className="flex flex-wrap items-center gap-3">
-          <Droplets className="size-7 shrink-0 text-sage" aria-hidden />
+          <img src={waterPicture} alt="" draggable={false} className="size-12 shrink-0 object-contain" />
           <p className="min-w-0 flex-1 text-lg font-bold">
-            {t(lang, { en: "Water", hi: "पानी" })} · {checkin?.water ?? 0} / 8
+            {t(lang, { en: "Water", hi: "पानी" })} · <span className="whitespace-nowrap">{checkin?.water ?? 0} / 8</span>
             <span className="block text-base font-normal text-quiet">{t(lang, { en: "Eight glasses is plenty.", hi: "आठ गिलास काफ़ी हैं." })}</span>
           </p>
           <Button variant="quiet" className="w-auto px-5" onClick={() => addWater()}>
@@ -290,7 +304,7 @@ export function TodayScreen() {
           {t(lang, { en: "How today works", hi: "आज कैसे चलता है" })}
         </summary>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-lg">
-          <li>{t(lang, { en: "When a dose is due, Asha speaks the sentence on the card.", hi: "जब दवा का समय हो, आशा कार्ड वाला वाक्य बोलती है." })}</li>
+          <li>{t(lang, { en: `When a dose is due, ${me.replace(/^Your/, "your")} speaks the sentence on the card.`, hi: `जब दवा का समय हो, ${me} कार्ड वाला वाक्य बोलती है.` })}</li>
           <li>{t(lang, { en: "Press the big button after it is taken.", hi: "ले लेने के बाद बड़ा बटन दबाएँ." })}</li>
           <li>{t(lang, { en: "Help stays at the top and opens the numbers you saved.", hi: "मदद ऊपर रहती है और सहेजे नंबर खोलती है." })}</li>
         </ol>
@@ -325,10 +339,13 @@ export function TodayScreen() {
 }
 
 function AgendaCard({ item, perch = false }: { item: AgendaItem; perch?: boolean }) {
+  const me = useFairyName();
   const lang = useAsha((s) => s.lang);
   const logDose = useAsha((s) => s.logDose);
   const logMeal = useAsha((s) => s.logMeal);
   const snoozeKey = useAsha((s) => s.snoozeKey);
+  const meal = useAsha((s) => (item.kind === "meal" ? s.meals.find((m) => m.id === item.id) : undefined));
+  const pic = meal ? mealPicture(meal) : undefined;
   const primary =
     item.kind === "med"
       ? t(lang, { en: "I took it", hi: "ले ली" })
@@ -341,6 +358,7 @@ function AgendaCard({ item, perch = false }: { item: AgendaItem; perch?: boolean
         {item.kind === "med" ? t(lang, { en: "Medicine", hi: "दवा" }) : t(lang, { en: "Meal", hi: "खाना" })} ·{" "}
         {speakClock(lang, item.time)}
       </p>
+      {pic ? <img src={pic} alt="" draggable={false} className="mt-2 h-24 w-24 object-contain" /> : null}
       <h3 className="display mt-1 text-3xl first-letter:uppercase">{item.title}</h3>
       {item.detail ? <p className="mt-1 text-base text-quiet">{item.detail}</p> : null}
       {item.state === "later" ? (
@@ -352,7 +370,7 @@ function AgendaCard({ item, perch = false }: { item: AgendaItem; perch?: boolean
         </p>
       ) : null}
       {item.state === "snoozed" ? (
-        <p className="mt-2 text-base font-bold">{t(lang, { en: "Asha will speak again in a few minutes.", hi: "आशा कुछ मिनट में फिर बोलेगी." })}</p>
+        <p className="mt-2 text-base font-bold">{t(lang, { en: `${me} will speak again in a few minutes.`, hi: `${me} कुछ मिनट में फिर बोलेगी.` })}</p>
       ) : null}
       {item.state === "open" ? (
         <p className="mt-2 text-base font-bold">{t(lang, { en: "Still open from earlier. No scolding.", hi: "पहले से खुली है. कोई डाँट नहीं." })}</p>

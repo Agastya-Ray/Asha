@@ -39,13 +39,29 @@ import idleOpen from "@/assets/fairy/face/idle-mouth-open.webp";
 import talkBlink from "@/assets/fairy/face/talk-blink.webp";
 import talkClosed from "@/assets/fairy/face/talk-mouth-closed.webp";
 import talkHalf from "@/assets/fairy/face/talk-mouth-half.webp";
+import pointBlink from "@/assets/fairy/face/point-blink.webp";
+import pointClosed from "@/assets/fairy/face/point-mouth-closed.webp";
+import pointHalf from "@/assets/fairy/face/point-mouth-half.webp";
+import pointOpen from "@/assets/fairy/face/point-mouth-open.webp";
+import waveBlink from "@/assets/fairy/face/wave-blink.webp";
+import waveClosed from "@/assets/fairy/face/wave-mouth-closed.webp";
+import waveHalf from "@/assets/fairy/face/wave-mouth-half.webp";
+import waveOpen from "@/assets/fairy/face/wave-mouth-open.webp";
+import askingBlink from "@/assets/fairy/face/asking-blink.webp";
+import askingClosed from "@/assets/fairy/face/asking-mouth-closed.webp";
+import askingHalf from "@/assets/fairy/face/asking-mouth-half.webp";
+import askingOpen from "@/assets/fairy/face/asking-mouth-open.webp";
+import thinkingBlink from "@/assets/fairy/face/thinking-blink.webp";
+import thinkingClosed from "@/assets/fairy/face/thinking-mouth-closed.webp";
+import thinkingHalf from "@/assets/fairy/face/thinking-mouth-half.webp";
+import thinkingOpen from "@/assets/fairy/face/thinking-mouth-open.webp";
 import { FACE_BOX, POSE_BOX } from "@/lib/asha/pixie-art";
 import { useSpeech } from "@/lib/asha/voice";
 
 /**
  * Asha's fairy: a chibi girl with big teal eyes, long golden hair, a flower crown, a red dress and
  * teal butterfly wings, one picture per mood or pose (Agastya's ChatGPT poses). The wings are their own layer
- * behind her (four drawn frames that flap), and on her idle and talking pictures her eyes blink and her mouth moves
+ * behind her (four drawn frames that flap), and on her idle, talking, waving, pointing, asking and thinking pictures her eyes blink and her mouth moves
  * while she speaks: waving hello,
  * flying, pointing at a reminder, jumping for joy, sitting down to rest, stretching in the morning, tired at bedtime,
  * blushing, bringing a flower, reading, chasing a butterfly, carrying the family's love notes in her bag. Sleepy or shy she
@@ -124,6 +140,10 @@ const FACES: Partial<Record<PixieMood, { blink: string; mouth: Record<"closed" |
   // idle's own picture has her mouth closed; talk's has it open
   idle: { blink: idleBlink, mouth: { closed: null, half: idleHalf, open: idleOpen } },
   talk: { blink: talkBlink, mouth: { closed: talkClosed, half: talkHalf, open: null } },
+  point: { blink: pointBlink, mouth: { closed: pointClosed, half: pointHalf, open: pointOpen } },
+  wave: { blink: waveBlink, mouth: { closed: waveClosed, half: waveHalf, open: waveOpen } },
+  asking: { blink: askingBlink, mouth: { closed: askingClosed, half: askingHalf, open: askingOpen } },
+  thinking: { blink: thinkingBlink, mouth: { closed: thinkingClosed, half: thinkingHalf, open: thinkingOpen } },
 };
 
 /** Her mouth while a line plays: open, half, closed in a loose syllable rhythm, so it never looks like a metronome. */
@@ -161,7 +181,6 @@ function PoseArt({ mood, className, live }: { mood: PixieMood; className?: strin
     return { x: x * box.w, y: y * box.h, width: w * box.w, height: h * box.h };
   };
   const mouthPic = face && mouth ? face.mouth[mouth] : null;
-  const prefix = mood === "idle" ? "idle" : "talk";
   return (
     <svg
       viewBox={`0 0 ${box.w} ${box.h}`}
@@ -182,8 +201,8 @@ function PoseArt({ mood, className, live }: { mood: PixieMood; className?: strin
       <image href={ART[mood]} x={0} y={0} width={box.w} height={box.h} />
       {face ? (
         <>
-          <image href={face.blink} className="pose-blink" {...at(`${prefix}-blink`)} />
-          {mouthPic ? <image href={mouthPic} {...at(`${prefix}-mouth-${mouth}`)} /> : null}
+          <image href={face.blink} className="pose-blink" {...at(`${mood}-blink`)} />
+          {mouthPic ? <image href={mouthPic} {...at(`${mood}-mouth-${mouth}`)} /> : null}
         </>
       ) : null}
     </svg>

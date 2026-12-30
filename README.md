@@ -116,7 +116,7 @@ Chat and prescription reading try xAI first, then Google Gemini.
 ## Server setup (Vercel) — one time
 
 The app works without the server (reminders, Help, chart, phone voice). The server adds the warm
-voice, Talk (Pro) and prescription reading.
+voice, Talk and prescription reading.
 
 1. Go to **vercel.com/new**, import `Agastya-Ray/asha`, press **Deploy** (settings are already in `vercel.json`).
 2. In the project → **Settings → Environment Variables**, add any of these (each one is optional):

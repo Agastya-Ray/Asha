@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FieldLabel, LangSwitch, SpeakField, t } from "@/components/asha/bits";
 import { FairyFlipbook, JOY, type Frame } from "@/components/asha/fairy-flipbook";
+import gardenBelow from "@/assets/fairy/garden/below.webp";
 import gardenFirst from "@/assets/fairy/garden/first.webp";
 import gardenLast from "@/assets/fairy/garden/last.webp";
 import sleepMp4 from "@/assets/fairy/garden/sleep.mp4";
@@ -260,6 +261,7 @@ export function FairyIntro() {
             </>
           )}
         </button>
+        <img src={gardenBelow} alt="" draggable={false} className="fi-garden-below" />
         {step === "asleep" ? (
           <div className="relative z-10 mx-4 mt-4">
             <LangSwitch value={lang} onChange={(l) => setBoth(l)} />

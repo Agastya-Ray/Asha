@@ -30,7 +30,6 @@ export function sendError(r: CallFail, lang: "en" | "hi") {
     offline: { en: "No internet right now. Try again when you're online.", hi: "अभी इंटरनेट नहीं है. ऑनलाइन होने पर फिर कोशिश करें." },
     network: { en: "Couldn't reach Asha's server. Try again in a moment.", hi: "आशा के सर्वर तक नहीं पहुँच पाए. थोड़ी देर में फिर कोशिश करें." },
     limit: { en: "That's a lot of messages today. Try again tomorrow — or call! 😊", hi: "आज बहुत संदेश हो गए. कल फिर भेजें — या फ़ोन कर लें! 😊" },
-    "pro-only": { en: "Your own words and voice notes are part of Pro.", hi: "अपने शब्द और आवाज़ वाले संदेश प्रो में हैं." },
     "voice-needs-setup": { en: "Voice notes switch on once the safety checker is set up (see README).", hi: "आवाज़ वाले संदेश सुरक्षा जाँच सेट होने पर चालू होंगे." },
     "bad-code": { en: "That code didn't work. Check the 6 digits, or ask for a new code.", hi: "यह कोड नहीं चला. 6 अंक जाँचें, या नया कोड माँगें." },
     "too-many-tries": { en: "Too many tries. Please wait an hour and try again.", hi: "बहुत बार कोशिश हुई. एक घंटे बाद फिर करें." },
@@ -291,21 +290,13 @@ export function HeartButton() {
   );
 }
 
-/** Pro: your own words, checked before sending. */
+/** Your own words, checked before sending. */
 export function CustomComposer() {
   const lang = useAsha((s) => s.lang);
-  const pro = useAsha((s) => s.pro);
   const caps = useFamily((s) => s.caps);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
-  if (!pro) {
-    return (
-      <p className="text-base text-quiet">
-        {t(lang, { en: "Writing your own words and voice notes is part of Pro (Settings → Pro).", hi: "अपने शब्द और आवाज़ वाले संदेश प्रो में हैं (सेटिंग → प्रो)." })}
-      </p>
-    );
-  }
   return (
     <div>
       <div className="flex items-start gap-2">
@@ -377,13 +368,12 @@ function whenWords(iso: string, lang: "en" | "hi") {
 }
 
 /**
- * Pro: a 20-second voice note. Press to start, press to stop.
+ * A 20-second voice note. Press to start, press to stop.
  * Family can hold it for a time on the elder's clock ("play it for Maa in the morning").
  */
 export function VoiceNote({ schedule = false }: { schedule?: boolean }) {
   const lang = useAsha((s) => s.lang);
   const [at, setAt] = useState("now");
-  const pro = useAsha((s) => s.pro);
   const caps = useFamily((s) => s.caps);
   const [state, setState] = useState<"idle" | "rec" | "sending">("idle");
   const [secs, setSecs] = useState(0);
@@ -391,7 +381,7 @@ export function VoiceNote({ schedule = false }: { schedule?: boolean }) {
   const rec = useRef<MediaRecorder | null>(null);
   const tick = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearInterval(tick.current), []);
-  if (!pro || typeof MediaRecorder === "undefined") return null;
+  if (typeof MediaRecorder === "undefined") return null;
   if (!caps.ai) {
     return (
       <p className="text-sm text-quiet">

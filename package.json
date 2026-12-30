@@ -9,10 +9,12 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit && tsc --noEmit -p api/tsconfig.json",
+    "test": "node --test tests/phrases.test.mjs",
     "android:prepare": "node scripts/prepare-android.mjs",
     "android:sync": "vite build && npx cap sync android"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "0.133.0",
     "@capacitor/android": "^7.0.0",
     "@capacitor/app": "^7.0.0",
     "@capacitor/core": "^7.0.0",

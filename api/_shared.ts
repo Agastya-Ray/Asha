@@ -75,7 +75,10 @@ export function toBase64(bytes: Uint8Array) {
 }
 
 export const XAI_MODEL = () => process.env.XAI_MODEL || "grok-4.5";
-export const GEMINI_MODEL = () => process.env.GEMINI_MODEL || "gemini-2.5-flash";
+// a key made today can't use the 2.5 models any more. Chat: the quick one (it barely "thinks", so replies come fast).
+// Photos: the stronger reader. Both count their thinking inside maxOutputTokens, so the limits leave room for it.
+export const GEMINI_MODEL = () => process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+export const GEMINI_VISION_MODEL = () => process.env.GEMINI_VISION_MODEL || "gemini-3.8-flash";
 
 type Msg = { role: "system" | "user" | "assistant"; content: string };
 
@@ -113,7 +116,7 @@ export async function chatText(messages: Msg[], maxTokens: number, temperature: 
           body: JSON.stringify({
             systemInstruction: system ? { parts: [{ text: system }] } : undefined,
             contents,
-            generationConfig: { maxOutputTokens: maxTokens, temperature },
+            generationConfig: { maxOutputTokens: maxTokens + 1000, temperature },
           }),
         },
       );
@@ -166,13 +169,13 @@ export async function visionText(prompt: string, dataUrl: string): Promise<strin
       const m = dataUrl.match(/^data:(image\/[a-z+]+);base64,(.+)$/);
       if (!m) return null;
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL()}:generateContent?key=${encodeURIComponent(gem)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_VISION_MODEL()}:generateContent?key=${encodeURIComponent(gem)}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             contents: [{ role: "user", parts: [{ text: prompt }, { inline_data: { mime_type: m[1], data: m[2] } }] }],
-            generationConfig: { maxOutputTokens: 900, temperature: 0 },
+            generationConfig: { maxOutputTokens: 6000, temperature: 0, thinkingConfig: { thinkingLevel: "low" } },
           }),
         },
       );
@@ -185,9 +188,9 @@ export async function visionText(prompt: string, dataUrl: string): Promise<strin
 }
 
 function geminiText(body: unknown) {
-  const b = body as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+  const b = body as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
   return (b.candidates?.[0]?.content?.parts ?? [])
-    .map((p) => p.text ?? "")
+    .map((p) => (p.thought ? "" : (p.text ?? "")))
     .join("")
     .trim();
 }

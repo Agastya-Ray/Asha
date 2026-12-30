@@ -5,8 +5,8 @@ import { Pixie, type PixieMood } from "@/components/asha/pixie";
 import type { Localized } from "@/lib/asha/plans";
 import { digits } from "@/lib/asha/schedule";
 import { useAsha } from "@/lib/asha/store";
-import { aimAt, aimRect } from "@/lib/asha/aim";
-import { apiChat } from "@/lib/asha/api";
+import { aimAt, aimRect, covers, wordsNear } from "@/lib/asha/aim";
+import { titliChat } from "@/lib/asha/brain";
 import { canListen, listenOnce } from "@/lib/asha/listen";
 import { useBack } from "@/lib/asha/back";
 import { speak, stopSpeaking } from "@/lib/asha/voice";
@@ -305,6 +305,7 @@ export function FairyTour() {
   const [rect, setRect] = useState<DOMRect | null>(null);
   // the words on the thing, which her finger touches (the spotlight still lights the whole thing)
   const [aim, setAim] = useState<DOMRect | null>(null);
+  const [words, setWords] = useState<DOMRect[]>([]);
   const [vp, setVp] = useState(() => ({ w: window.innerWidth, h: window.innerHeight }));
   const [arrived, setArrived] = useState(false);
   const step = TOUR[i];
@@ -332,6 +333,7 @@ export function FairyTour() {
     const measure = (el: HTMLElement | null) => {
       setRect(el ? el.getBoundingClientRect() : null);
       setAim(el ? aimRect(el) : null);
+      setWords(el ? wordsNear(el) : []);
       setVp({ w: window.innerWidth, h: window.innerHeight });
     };
     let el: HTMLElement | null = null;
@@ -435,7 +437,7 @@ export function FairyTour() {
       return replay(room);
     }
     setEar("thinking");
-    const res = await apiChat({ show: lang, say: voiceLang, context: TOUR_CONTEXT, turns: [{ role: "user", content: said }] });
+    const res = await titliChat({ show: lang, say: voiceLang, context: TOUR_CONTEXT, turns: [{ role: "user", content: said }], fairy: useAsha.getState().fairyName });
     if (mine !== asked.current) return;
     setEar("");
     if (!res.ok)
@@ -460,15 +462,28 @@ export function FairyTour() {
   let fy = 8;
   let flip = false;
   if (rect && aim) {
+    // full size when there is free room beside the words. Otherwise smaller, a little higher, or further along the
+    // thing, whichever keeps her off other words and buttons best (the closest and biggest spot wins a tie).
     let at = aimAt(aim, fw, fh, TIP_Y, vp.w);
-    // a wide card (a medicine, a note): beside its words there is no room, so she would cover the rest of the card.
-    // Then she comes smaller, so most of it stays readable.
-    const over = Math.max(0, Math.min(at.x + fw, rect.right) - Math.max(at.x, rect.left));
-    if (over > fw * 0.4) {
-      fw = Math.round(FW * 0.72);
-      fh = Math.round(FH * 0.72);
-      at = aimAt(aim, fw, fh, TIP_Y, vp.w);
-    }
+    let least = Infinity;
+    for (const k of [1, 0.72, 0.56])
+      for (const lift of [0, aim.height / 2])
+        for (const along of [0, 40, 80, 120, 160]) {
+          const w = Math.round(FW * k);
+          const h = Math.round(FH * k);
+          const a = aimAt(aim, w, h, TIP_Y, vp.w);
+          const x = a.x + (a.flip ? -along : along);
+          // her fingertip stays on the thing itself
+          if (along && (a.flip ? x + w < rect.left + 8 || x < 4 : x > rect.right - 24 || x + w * 0.9 > vp.w)) continue;
+          const y = Math.max(8, Math.min(vp.h - h - 8, a.y - lift));
+          const cost = covers(words, x, y, w, h) + (1 - k) * 900 + along * 4 + lift * 8;
+          if (cost < least) {
+            least = cost;
+            at = { ...a, x, y };
+            fw = w;
+            fh = h;
+          }
+        }
     fx = at.x;
     flip = at.flip;
     fy = Math.max(8, Math.min(vp.h - fh - 8, at.y));

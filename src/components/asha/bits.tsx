@@ -22,6 +22,13 @@ export function t(lang: Lang, copy: Localized) {
   return text(copy, lang);
 }
 
+/** What to call her on screen: the name they gave her, else "Your fairy" ("Asha" is only the app, her home). */
+export function useFairyName() {
+  const lang = useAsha((s) => s.lang);
+  const name = useAsha((s) => s.fairyName).trim();
+  return name || (lang === "hi" ? "आपकी परी" : "Your fairy");
+}
+
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
   return <section className={cn("rounded-3xl border border-line bg-paper p-4", className)}>{children}</section>;
 }

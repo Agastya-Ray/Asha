@@ -398,9 +398,6 @@ html[data-size="xl"] .tour-pixie {
     transform: rotate(-18deg);
   }
 }
-.pet-glow {
-  animation: halo 1.4s ease-in-out infinite;
-}
 .pet-peek {
   animation: pet-peek 0.9s ease-out both;
 }
@@ -428,8 +425,8 @@ html[data-size="xl"] .tour-pixie {
     transform: translate(0, 0) rotate(-360deg);
   }
 }
-.pet-envelope .pet-body,
-.pet-envelope {
+.pet-envelope,
+.pet-happy {
   animation: pet-wiggle 1.6s ease-in-out infinite;
   transform-origin: 50% 90%;
 }
@@ -443,20 +440,6 @@ html[data-size="xl"] .tour-pixie {
   }
   75% {
     transform: rotate(6deg);
-  }
-}
-.pet-ear-l,
-.pet-ear-r {
-  transform-box: fill-box;
-  transform-origin: bottom center;
-  animation: ear 2.2s ease-in-out infinite;
-}
-.pet-ear-r {
-  animation-delay: 0.4s;
-}
-@keyframes ear {
-  50% {
-    transform: rotate(10deg);
   }
 }
 .fairy-dock {
@@ -995,9 +978,10 @@ header.sticky {
 /* Her flower garden: the drawn clip fills the top of the screen at full width, and the grass carries on below it
    where her words appear, so the speech bubble never covers her. */
 .fi-garden {
+  container-type: inline-size;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(#5f8a3a 60%, #4f7a31);
+  background: #4f7a31;
 }
 .fi-garden-scene {
   position: absolute;
@@ -1007,6 +991,17 @@ header.sticky {
   aspect-ratio: 784 / 1116;
   max-height: 100%;
   margin: 0 auto;
+}
+/* the same garden carrying on below her (pack 3): it starts where the clip ends, a little under it so the edge melts away */
+.fi-garden-below {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100cqw * 1116 / 784 - 6.25cqw);
+  width: 100%;
+  -webkit-mask-image: linear-gradient(transparent, #000 6cqw);
+  mask-image: linear-gradient(transparent, #000 6cqw);
 }
 .fi-garden-scene > video,
 .fi-garden-scene > img {
@@ -1022,16 +1017,6 @@ header.sticky {
 .fi-garden-scene > video::-webkit-media-controls-start-playback-button {
   display: none !important;
   -webkit-appearance: none;
-}
-.fi-garden-scene::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 64px;
-  background: linear-gradient(rgba(95, 138, 58, 0), #5f8a3a);
-  pointer-events: none;
 }
 .fi-garden-hint {
   position: relative;

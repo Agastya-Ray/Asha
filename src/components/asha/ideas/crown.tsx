@@ -3,36 +3,19 @@ import { Button } from "@/components/ui/button";
 import { t } from "@/components/asha/bits";
 import { Pixie, type PixieMood } from "@/components/asha/pixie";
 import { CROWNS, FLOWERS, MILESTONES, SLOTS, flowersFor, togetherToday } from "@/lib/asha/crown";
+import pinkBlossom from "@/assets/fairy/flowers/pink-blossom.webp";
+import lavender from "@/assets/fairy/flowers/lavender.webp";
+import forgetMeNot from "@/assets/fairy/flowers/blue-forget-me-not.webp";
+import coralFlower from "@/assets/fairy/flowers/coral-flower.webp";
+import whiteDaisy from "@/assets/fairy/flowers/white-daisy.webp";
+import marigold from "@/assets/fairy/flowers/golden-marigold.webp";
+import lotus from "@/assets/fairy/flowers/magenta-lotus.webp";
 import { useAsha } from "@/lib/asha/store";
 import { todayKey } from "@/lib/asha/time";
 import { speak } from "@/lib/asha/voice";
 
-function Flower({ petal, heart, fresh }: { petal: string; heart: string; fresh: boolean }) {
-  return (
-    <svg
-      viewBox="-12 -12 24 24"
-      className={`crown-flower h-full w-full overflow-visible ${fresh ? "crown-fresh" : ""}`}
-      aria-hidden
-    >
-      <ellipse cx="7" cy="7" rx="4.2" ry="2" fill="#4caf50" transform="rotate(35 7 7)" />
-      {[0, 72, 144, 216, 288].map((a) => (
-        <ellipse
-          key={a}
-          cx="0"
-          cy="-5.2"
-          rx="3.9"
-          ry="5.4"
-          fill={petal}
-          stroke="#fff"
-          strokeWidth="0.9"
-          transform={`rotate(${a})`}
-        />
-      ))}
-      <circle r="3.1" fill={heart} stroke="#fff" strokeWidth="0.6" />
-      <circle cx="-1" cy="-1.1" r="0.9" fill="#fff" opacity="0.8" />
-    </svg>
-  );
-}
+// in the order of FLOWERS (crown.ts)
+const PICTURES = [pinkBlossom, lavender, forgetMeNot, coralFlower, whiteDaisy, marigold, lotus];
 
 /** The flowers she has grown, sitting on top of her crown in whatever picture she is in. */
 export function CrownFlowers({ mood }: { mood: PixieMood }) {
@@ -52,7 +35,7 @@ export function CrownFlowers({ mood }: { mood: PixieMood }) {
           aspectRatio: `${crown.w} / ${crown.h}`,
         }}
       >
-        {FLOWERS.slice(0, count).map((f, i) => {
+        {FLOWERS.slice(0, count).map((_, i) => {
           const s = SLOTS[i];
           // along the crown's curve: the middle sits a little higher
           const dx = s * crown.span * crown.w;
@@ -71,7 +54,7 @@ export function CrownFlowers({ mood }: { mood: PixieMood }) {
                 transform: `translate(-50%, -50%) rotate(${s * 18 + crown.tilt}deg)`,
               }}
             >
-              <Flower petal={f.petal} heart={f.heart} fresh={i >= seen} />
+              <img src={PICTURES[i]} alt="" draggable={false} className={`crown-flower h-full w-full object-contain ${i >= seen ? "crown-fresh" : ""}`} />
             </span>
           );
         })}
@@ -140,7 +123,10 @@ export function CrownKeeper() {
     >
       <div className="fixed inset-0 bg-ink/55" onClick={close} />
       <div className="fi-bubble relative w-full max-w-md rounded-3xl border-2 border-[#f3c4d0] bg-paper p-5 text-center shadow-lg">
-        <Pixie mood="blush" className="mx-auto h-72 w-60" />
+        <div className="relative mx-auto h-72 w-60">
+          <Pixie mood="blush" className="h-full w-full" />
+          <img src={PICTURES[count - 1]} alt="" draggable={false} className="crown-fresh absolute -right-4 bottom-2 size-24" />
+        </div>
         <p className="mt-2 text-sm font-bold uppercase tracking-wide text-[#d9506f]">
           {t(lang, { en: "A new flower", hi: "नया फूल" })}
         </p>

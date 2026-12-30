@@ -32,6 +32,34 @@ export function aimRect(el: Element): DOMRect {
   return box;
 }
 
+/** The words and buttons in and just around a thing, so she can stand beside them and not on them. */
+export function wordsNear(el: Element): DOMRect[] {
+  const box = el.getBoundingClientRect();
+  const out: DOMRect[] = [];
+  const range = document.createRange();
+  const root = el.closest("main, header, nav") ?? el;
+  for (const b of root.querySelectorAll("button, a, input, img")) {
+    const r = b.getBoundingClientRect();
+    if (r.width > 4 && r.bottom > box.top - 60 && r.top < box.bottom + 160) out.push(r);
+  }
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    if (!n.textContent?.trim() || n.parentElement?.closest("button, a")) continue;
+    range.selectNodeContents(n);
+    for (const r of range.getClientRects()) if (r.width > 4 && r.bottom > box.top - 60 && r.top < box.bottom + 160) out.push(r);
+  }
+  return out;
+}
+
+/** How much of `words` a box covers, in square pixels (her picture is narrower than its box, so its edges are free). */
+export function covers(words: DOMRect[], x: number, y: number, w: number, h: number) {
+  const l = x + w * 0.12;
+  const r = x + w * 0.88;
+  let sum = 0;
+  for (const t of words) sum += Math.max(0, Math.min(r, t.right) - Math.max(l, t.left)) * Math.max(0, Math.min(y + h, t.bottom) - Math.max(y, t.top));
+  return sum;
+}
+
 /**
  * Her place when pointing: fingertip just after the words, at their middle (her picture's fingertip is on its
  * left edge, `tipY` of the way down). With no room on the right she comes from the left, turned round.
