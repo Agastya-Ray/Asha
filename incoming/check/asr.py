@@ -4,7 +4,7 @@ import numpy as np
 from faster_whisper import WhisperModel
 i, n = int(sys.argv[1]), int(sys.argv[2])
 root = os.path.dirname(glob.glob("incoming/pack/**/time-lines.csv", recursive=True)[0])
-rows = [r for f in ("time-lines.csv", "extra-lines.csv") for r in csv.DictReader(open(f"{root}/{f}", encoding="utf-8-sig"))][i::n]
+rows = [r for r in csv.DictReader(open("incoming/check/stitch.csv", encoding="utf-8-sig"))][i::n]
 m = WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=4)
 out = []
 for r in rows:

@@ -1,7 +1,7 @@
 name: Check Titli clips with Whisper (incoming)
 
 # Scratch helper, only on incoming/* branches: transcribes every distinct clip in incoming/audio
-# and commits incoming/check/asr.json, so each take can be compared with its line.
+# and commits incoming/check/stitch-asr.json, so each take can be compared with its line.
 on:
   push:
     branches: ["incoming/**"]
@@ -37,9 +37,9 @@ jobs:
           path: parts
           merge-multiple: true
       - run: |
-          python -c "import json,glob; json.dump(sum((json.load(open(f)) for f in sorted(glob.glob('parts/*.json'))), []), open('incoming/check/asr.json','w'), ensure_ascii=False, indent=0)"
+          python -c "import json,glob; json.dump(sum((json.load(open(f)) for f in sorted(glob.glob('parts/*.json'))), []), open('incoming/check/stitch-asr.json','w'), ensure_ascii=False, indent=0)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add incoming/check/asr.json
+          git add incoming/check/stitch-asr.json
           git commit -m "Whisper check of Titli clips"
           git pull --rebase -q && git push
