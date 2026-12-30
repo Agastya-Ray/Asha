@@ -115,7 +115,7 @@ Return ONLY JSON: {"ok":true|false,"reason":"unsafe"}`,
 type Part = { text: string } | { inline_data: { mime_type: string; data: string } };
 
 async function gemini(key: string, parts: Part[]): Promise<Record<string, unknown> | null> {
-  const model = Deno.env.get("GEMINI_MODEL") || "gemini-2.5-flash";
+  const model = Deno.env.get("GEMINI_MODEL") || "gemini-3.5-flash-lite";
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
       method: "POST",

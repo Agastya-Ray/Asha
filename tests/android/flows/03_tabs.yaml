@@ -55,9 +55,8 @@ appId: com.agastyaray.asha
 - takeScreenshot: 38-family-scrolled
 - tapOn: "Talk"
 - takeScreenshot: 39-talk
-- tapOn:
-    text: "Turn on Pro on this phone"
-    optional: true
+# talking is free for everyone: no Pro card in the way
+- assertNotVisible: ".*Pro on this phone.*"
 - tapOn: "Or type here"
 - inputText: "Hello Asha. My knees hurt a little today."
 - hideKeyboard

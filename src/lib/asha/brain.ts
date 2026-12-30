@@ -38,7 +38,7 @@ export const PROVIDERS: Provider[] = [
     id: "openai",
     name: "ChatGPT (OpenAI)",
     base: "https://api.openai.com/v1",
-    model: "gpt-4.1-mini",
+    model: "gpt-6-luna",
     keyUrl: "https://platform.openai.com/api-keys",
     cost: { en: "Paid per message. A chatty day costs about ₹1–2.", hi: "हर संदेश का पैसा. बातूनी दिन लगभग ₹1–2." },
   },
@@ -46,9 +46,12 @@ export const PROVIDERS: Provider[] = [
     id: "gemini",
     name: "Gemini (Google)",
     base: "https://generativelanguage.googleapis.com/v1beta/openai",
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
     keyUrl: "https://aistudio.google.com/apikey",
-    cost: { en: "Has a free daily allowance. Easiest to start.", hi: "रोज़ का कुछ हिस्सा मुफ़्त. शुरू करना सबसे आसान." },
+    cost: {
+      en: "Has a free daily allowance. On the free plan, Google may use the messages to improve its products.",
+      hi: "रोज़ का कुछ हिस्सा मुफ़्त. मुफ़्त वाले में Google संदेशों से अपने प्रोडक्ट सुधार सकता है.",
+    },
   },
   {
     id: "grok",
@@ -221,7 +224,7 @@ async function openaiStyle(own: OwnAi, p: Provider, model: string, system: strin
   if (!/^https:\/\//.test(base)) throw new HttpFail(0, "address must start with https://");
   const body: Record<string, unknown> = { model, messages: [{ role: "system", content: system }, ...turns] };
   // OpenAI's newer models want max_completion_tokens; everyone else understands max_tokens
-  if (own.provider === "openai") body.max_completion_tokens = 1500;
+  if (own.provider === "openai") body.max_completion_tokens = 3000;
   else body.max_tokens = 1500;
   if (own.provider === "openai" || own.provider === "gemini" || own.provider === "grok") body.response_format = { type: "json_object" };
   const headers: Record<string, string> = { "content-type": "application/json", authorization: `Bearer ${own.key.trim()}` };

@@ -342,13 +342,13 @@ alive 2-no-exact-alarms
 adb shell pm revoke $PKG android.permission.RECORD_AUDIO && log "stress: microphone permission reset"
 relaunch
 # Tell Asha sits below the reminders now, so it can take more than one round of scrolling to reach
-xy=$(find_above_nav "^(Tell Asha|आशा को बताएँ)$")
+xy=$(find_above_nav "^(Tell (your fairy|[^ ]+)|[^ ]+( परी)? को बताएँ)$")
 if [ -n "$xy" ]; then
   adb shell input tap $xy; sleep 3; shot s3a-mic-prompt
   xy=$(center "(?i)don.t allow"); [ -n "$xy" ] && { adb shell input tap $xy; log "stress 3: said Don't allow to the microphone"; } || log "stress 3: no microphone prompt shown"
   sleep 3; shot s3b-after-mic-refused
   # and again: Android stops asking after two refusals, so the app must explain it by itself
-  xy=$(find_webview "^(Tell Asha|आशा को बताएँ)$"); [ -n "$xy" ] && adb shell input tap $xy; sleep 3
+  xy=$(find_webview "^(Tell (your fairy|[^ ]+)|[^ ]+( परी)? को बताएँ)$"); [ -n "$xy" ] && adb shell input tap $xy; sleep 3
   xy=$(center "(?i)don.t allow"); [ -n "$xy" ] && adb shell input tap $xy
   sleep 3; shot s3c-mic-refused-twice
 else FAILED=1; log "stress 3: no Tell Asha button"; fi
@@ -380,7 +380,7 @@ adb shell svc wifi enable; adb shell svc data enable; log "stress: phone online 
 
 # 7. rapid taps: 15 quick taps on the fairy in the app, then on the floating fairy over the home screen
 relaunch
-xy=$(find_webview "^(Chintu$|Hear the reminder|Tell Asha how you feel|Talk to the fairy|Talk to family|Hear family messages|Well done|याद दिलाना सुनें|आशा को बताएँ आप कैसी हैं|परी से बात करें|परिवार से बात करें|परिवार के संदेश सुनें|शाबाश)")
+xy=$(find_webview "^(Chintu$|Hear the reminder|Tell .* how you feel|Talk to the fairy|Talk to family|Hear family messages|Well done|याद दिलाना सुनें|.* को बताएँ, आज तबीयत|परी से बात करें|परिवार से बात करें|परिवार के संदेश सुनें|शाबाश)")
 if [ -n "$xy" ]; then for i in $(seq 15); do adb shell input tap $xy; done; sleep 3; shot s7a-after-rapid-taps-app; log "stress 7: tapped the fairy 15 times at $xy"
 else log "stress 7: fairy not found in the app (she may be away)"; shot s7a-no-fairy; fi
 alive 7a-rapid-taps-app

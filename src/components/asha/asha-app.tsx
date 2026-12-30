@@ -155,7 +155,7 @@ function Header() {
     <header className="safe-top sticky top-0 z-20 border-b border-line bg-linen/95 @container px-4 py-3 backdrop-blur-sm">
       {/* a small phone with the largest letters: her picture gives its place to the name and date, or they stack letter by letter */}
       <div className="mx-auto flex w-full max-w-lg items-center gap-3 @max-[21rem]:gap-2">
-        <span className="inline-flex @max-[16rem]:hidden size-11 @max-[21rem]:size-9 shrink-0 items-center justify-center overflow-hidden logo-badge rounded-full bg-sage text-paper">
+        <span className="inline-flex @max-[18.5rem]:hidden size-11 @max-[21rem]:size-9 shrink-0 items-center justify-center overflow-hidden logo-badge rounded-full bg-sage text-paper">
           <img src={logo} alt="" className="size-full object-cover" draggable={false} />
         </span>
         <div className="min-w-0 flex-1">

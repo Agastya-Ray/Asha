@@ -438,7 +438,7 @@ function PlanBlock({ id }: { id: ConditionId }) {
     `${t(voiceLang, { en: "Tell the doctor.", hi: "डॉक्टर को बताएँ." })} ${text(plan.watch, voiceLang)}`,
   ].join(" ");
   return (
-    <details className="border-b border-line py-3">
+    <details className="mt-2 rounded-3xl bg-paper px-4 py-3">
       <summary className="min-h-12 cursor-pointer text-xl font-bold">{known ? text(known.title, lang) : id}</summary>
       <div className="mt-3 space-y-3 text-lg">
         <Hear say={say} label={t(lang, { en: "Read this to me", hi: "मुझे पढ़कर सुनाएँ" })} />
